@@ -77,7 +77,8 @@ for (const path of [...publicRoutes, '/dashboard']) {
     assert.ok(!JSON.stringify([paymentProcessingAnswer, paymentProcessingFaq]).includes('—'));
   }
   if (path === '/') {
-    for (const tag of ['header', 'main', 'footer']) {
+    // The live slim homepage header does not include Guides; main and footer do.
+    for (const tag of ['main', 'footer']) {
       assert.ok(html.match(new RegExp(`<${tag}[\\s\\S]*?</${tag}>`))?.[0].includes('href="/guides"'), `${tag}: guide link`);
     }
     assert.ok(expected.jsonLd['@graph'].some(g => g['@type'] === 'ProfessionalService'));
@@ -94,6 +95,10 @@ const sitemap = await readFile('dist/sitemap.xml', 'utf8');
 const locations = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m => m[1]);
 assert.deepEqual(locations.sort(), publicRoutes.map(path => SITE + path).sort());
 assert.ok(!sitemap.includes('/dashboard'));
+const expectedLastmod = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Phoenix' }).format(new Date());
+const lastmods = [...sitemap.matchAll(/<lastmod>([^<]+)<\/lastmod>/g)].map(m => m[1]);
+assert.equal(lastmods.length, locations.length, 'every sitemap url has lastmod');
+assert.ok(lastmods.every(date => date === expectedLastmod), `sitemap lastmod should be build date ${expectedLastmod}, got ${[...new Set(lastmods)].join(', ')}`);
 const llms = await readFile('dist/llms.txt', 'utf8');
 const hub = await readFile(`dist${staticFile('/guides')}`, 'utf8');
 for (const slug of ['cash-discount-for-restaurants', 'choose-merchant-services-consultant', 'ai-websites-for-local-businesses', 'zero-fee-processing']) {
