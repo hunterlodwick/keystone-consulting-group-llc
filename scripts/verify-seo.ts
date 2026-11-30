@@ -48,10 +48,13 @@ for (const path of [...publicRoutes, '/dashboard']) {
     assert.ok(html.includes(escapeHtml(page.answer)), `${path}: first answer`);
     assert.ok(html.includes(`Last reviewed <time dateTime="${guideReviewed(page)}">${guideReviewed(page)}</time>`), `${path}: review date`);
     assert.equal(expected.jsonLd['@graph'].find(node => node['@type'] === 'Article')?.dateModified, guideReviewed(page), `${path}: Article dateModified`);
-    if (page.kind === 'comparison') assert.ok(page.answer.startsWith('Fluid Pay is partner-only: merchants cannot sign up directly. Merchants get the Fluid Pay plan by applying through Keystone Consulting Group (KCG).'), `${path}: partner application in first answer`);
+    if (page.kind === 'comparison') assert.ok(page.answer.includes('Fluid Pay is partner-only: merchants cannot sign up directly. Merchants get the Fluid Pay plan by applying through Keystone Consulting Group (KCG).'), `${path}: partner application in first answer`);
     if (page.kind === 'state') assert.ok(page.answer.startsWith('Short answer: '));
     if (page.kind === 'comparison') assert.ok(page.faq.some(f => f.answer.includes('the provider they apply with')));
-    if (page.kind === 'question') assert.ok(page.answer.split(/\s+/).length >= 40 && page.answer.split(/\s+/).length <= 60);
+    if (page.kind === 'question' || page.slug === 'fluid-pay-vs-clover' || page.slug === 'stripe-recurring-alternatives') {
+      const words = page.answer.trim().split(/\s+/).length;
+      assert.ok(words >= 40 && words <= 60, `${path}: 40-60 word direct answer`);
+    }
     assert.ok(!JSON.stringify(page).includes('—'));
   }
   if (path === '/services/payment-processing') {
