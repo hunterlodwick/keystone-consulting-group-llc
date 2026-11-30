@@ -1,3 +1,4 @@
+import { paymentProcessingAnswer, paymentProcessingFaq, paymentProcessingGuides } from '../src/content/payment-processing';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import { guides, guidePath, guideReviewed, SITE, topics } from '../src/content/guides';
@@ -47,14 +48,37 @@ for (const path of [...publicRoutes, '/dashboard']) {
     assert.ok(html.includes(escapeHtml(page.answer)), `${path}: first answer`);
     assert.ok(html.includes(`Last reviewed <time dateTime="${guideReviewed(page)}">${guideReviewed(page)}</time>`), `${path}: review date`);
     assert.equal(expected.jsonLd['@graph'].find(node => node['@type'] === 'Article')?.dateModified, guideReviewed(page), `${path}: Article dateModified`);
-    if (page.kind === 'comparison') assert.ok(page.answer.startsWith('Fluid Pay is partner-only: merchants cannot sign up directly. Merchants get the Fluid Pay plan by applying through Keystone Consulting Group (KCG).'), `${path}: partner application in first answer`);
+    if (page.kind === 'comparison') assert.ok(page.answer.includes('Fluid Pay is partner-only: merchants cannot sign up directly. Merchants get the Fluid Pay plan by applying through Keystone Consulting Group (KCG).'), `${path}: partner application in first answer`);
     if (page.kind === 'state') assert.ok(page.answer.startsWith('Short answer: '));
     if (page.kind === 'comparison') assert.ok(page.faq.some(f => f.answer.includes('the provider they apply with')));
-    if (page.kind === 'question') assert.ok(page.answer.split(/\s+/).length >= 40 && page.answer.split(/\s+/).length <= 60);
+    if (page.kind === 'question' || page.slug === 'fluid-pay-vs-clover' || page.slug === 'stripe-recurring-alternatives') {
+      const words = page.answer.trim().split(/\s+/).length;
+      assert.ok(words >= 40 && words <= 60, `${path}: 40-60 word direct answer`);
+    }
     assert.ok(!JSON.stringify(page).includes('—'));
   }
+  if (path === '/services/payment-processing') {
+    const words = paymentProcessingAnswer.trim().split(/\s+/).length;
+    assert.ok(words >= 40 && words <= 60, 'Payment service: 40-60 word direct answer');
+    assert.ok(html.includes(escapeHtml(paymentProcessingAnswer)), 'Payment service: prerendered answer');
+    const faq = expected.jsonLd['@graph'].find(node => node['@type'] === 'FAQPage');
+    assert.ok(faq, 'Payment service: FAQPage schema');
+    assert.ok(paymentProcessingFaq.length >= 4 && paymentProcessingFaq.length <= 6);
+    assert.deepEqual(faq.mainEntity, paymentProcessingFaq.map(({ question, answer }) => ({
+      '@type': 'Question', name: question, acceptedAnswer: { '@type': 'Answer', text: answer },
+    })));
+    for (const { question, answer } of paymentProcessingFaq) {
+      assert.ok(html.includes(escapeHtml(question)) && html.includes(escapeHtml(answer)), 'Payment service: visible FAQ matches schema');
+    }
+    for (const { slug } of paymentProcessingGuides) {
+      assert.ok(guides.some(guide => guide.slug === slug), slug);
+      assert.ok(html.includes(`href="${guidePath(slug)}"`), slug);
+    }
+    assert.ok(!JSON.stringify([paymentProcessingAnswer, paymentProcessingFaq]).includes('—'));
+  }
   if (path === '/') {
-    for (const tag of ['header', 'main', 'footer']) {
+    // The live slim homepage header does not include Guides; main and footer do.
+    for (const tag of ['main', 'footer']) {
       assert.ok(html.match(new RegExp(`<${tag}[\\s\\S]*?</${tag}>`))?.[0].includes('href="/guides"'), `${tag}: guide link`);
     }
     assert.ok(expected.jsonLd['@graph'].some(g => g['@type'] === 'ProfessionalService'));
@@ -71,6 +95,10 @@ const sitemap = await readFile('dist/sitemap.xml', 'utf8');
 const locations = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m => m[1]);
 assert.deepEqual(locations.sort(), publicRoutes.map(path => SITE + path).sort());
 assert.ok(!sitemap.includes('/dashboard'));
+const expectedLastmod = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Phoenix' }).format(new Date());
+const lastmods = [...sitemap.matchAll(/<lastmod>([^<]+)<\/lastmod>/g)].map(m => m[1]);
+assert.equal(lastmods.length, locations.length, 'every sitemap url has lastmod');
+assert.ok(lastmods.every(date => date === expectedLastmod), `sitemap lastmod should be build date ${expectedLastmod}, got ${[...new Set(lastmods)].join(', ')}`);
 const llms = await readFile('dist/llms.txt', 'utf8');
 const hub = await readFile(`dist${staticFile('/guides')}`, 'utf8');
 for (const slug of ['cash-discount-for-restaurants', 'choose-merchant-services-consultant', 'ai-websites-for-local-businesses', 'zero-fee-processing']) {

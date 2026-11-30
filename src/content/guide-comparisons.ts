@@ -35,9 +35,9 @@ export const comparisons: Guide[] = [
     related: ['payment-processing', 'no-contract-processing', 'recurring-billing-checklist'],
   },
   {
-    slug: 'fluid-pay-vs-clover', kind: 'comparison', reviewed: '2026-11-09', topic: 'payments', title: 'KCG / Fluid Pay vs Clover: separate hardware from processing',
+    slug: 'fluid-pay-vs-clover', kind: 'comparison', reviewed: '2026-11-09', topic: 'payments', title: 'Fluid Pay vs Clover',
     description: 'Review Clover’s public pricing and hardware subscription terms alongside a complete KCG Fluid Pay proposal.',
-    answer: 'Fluid Pay is partner-only: merchants cannot sign up directly. Merchants get the Fluid Pay plan by applying through Keystone Consulting Group (KCG). Compare Clover and a KCG Fluid Pay proposal by separating hardware, software, and payment processing. Clover’s public pricing organizes packages by business type and distinguishes equipment subscriptions from processing charges. KCG’s Fluid Pay plan is $30/month. That statement does not establish terms for separate hardware or other agreements.',
+    answer: 'Compare Fluid Pay vs Clover by pricing hardware, software, and processing separately. Clover lists packages by business type and says its POS devices cannot be used with other processors. Fluid Pay is partner-only: merchants cannot sign up directly. Merchants get the Fluid Pay plan by applying through Keystone Consulting Group (KCG). The plan costs $30/month.',
     sources: ['clover'],
     table: { headings: ['Decision', 'KCG / Fluid Pay', 'Clover'], rows: [
       ['Published plan scope', '$30/month Fluid Pay plan; request complete terms.', 'Business-type packages with software and processing components.'],
@@ -52,9 +52,9 @@ export const comparisons: Guide[] = [
     related: ['no-contract-processing', 'payment-processing', 'fluid-pay-vs-square'],
   },
   {
-    slug: 'stripe-recurring-alternatives', kind: 'comparison', reviewed: '2026-11-09', topic: 'payments', title: 'Stripe alternatives for recurring billing: a buyer’s checklist',
+    slug: 'stripe-recurring-alternatives', kind: 'comparison', reviewed: '2026-11-09', topic: 'payments', title: 'Stripe alternatives for recurring billing',
     description: 'Evaluate recurring-billing alternatives using lifecycle tests, migration limits and current Stripe, Square and Clover pricing sources.',
-    answer: 'Fluid Pay is partner-only: merchants cannot sign up directly. Merchants get the Fluid Pay plan by applying through Keystone Consulting Group (KCG). Evaluate a Stripe recurring-billing alternative by testing subscriptions, failed payments, changes, cancellation, reporting, and portability before comparing cost. Ask KCG to demonstrate the proposed Fluid Pay workflow. Square and Clover publish their own plans, but a pricing page alone does not prove feature parity or a seamless migration from your current setup.',
+    answer: 'Evaluate Fluid Pay, Square, and Clover as Stripe alternatives for recurring billing. Test renewals, retries, plan changes, and cancellations, and confirm what data can move before comparing costs. Fluid Pay is partner-only: merchants cannot sign up directly. Merchants get the Fluid Pay plan by applying through Keystone Consulting Group (KCG).',
     sources: ['stripe', 'square', 'clover', 'migration'],
     table: { headings: ['Option', 'Public pricing reference', 'What to verify'], rows: [
       ['KCG / Fluid Pay', '$30/month Fluid Pay plan; full proposal required.', 'Receiving-provider eligibility, scheduling, retries, reporting, and total costs.'],
@@ -66,7 +66,7 @@ export const comparisons: Guide[] = [
       { heading: 'Use a lifecycle demonstration', body: 'Bring scenarios for a trial converting, a declined renewal, a plan change, a refund, and cancellation. Ask every vendor to show the staff actions and resulting accounting records. Do not infer that a general invoicing or card-on-file feature supports every subscription requirement.' },
       { heading: 'Keep portability and price separate', body: 'Stripe excludes Link credentials from its secure export and does not include subscriptions or payment history in that transfer. Build the migration inventory before estimating the work. Then compare the complete written proposal against the relevant public pricing pages, including optional products.', sources: ['migration', 'stripe', 'square', 'clover'] },
     ],
-    faq: [{ question: 'How do merchants access the Fluid Pay plan?', answer: 'Merchants access the Fluid Pay plan through Keystone Consulting Group (KCG), the provider they apply with. Ask KCG for the complete proposal and processing terms.' }, { question: 'Which alternative is best?', answer: 'The best fit depends on the workflow, verified feature support, migration constraints, and full proposal. This guide does not rank providers without that information.' }, { question: 'Should I close Stripe immediately after a transfer?', answer: 'Plan access to historical records and outstanding work first. Stripe says data remains accessible after processing stops if the account is not closed or deleted.' }],
+    faq: [{ question: 'How do merchants access the Fluid Pay plan?', answer: 'Merchants access the Fluid Pay plan through Keystone Consulting Group (KCG), the provider they apply with. Ask KCG for the complete proposal and processing terms.' }, { question: 'What should I look for in a Stripe alternative for recurring billing?', answer: 'Ask for a demonstration of your billing workflow, written confirmation of which data can move, and a full proposal covering all costs.' }, { question: 'Should I close Stripe immediately after a transfer?', answer: 'Plan access to historical records and outstanding work first. Stripe says data remains accessible after processing stops if the account is not closed or deleted.' }],
     related: ['switch-from-stripe', 'recurring-billing-checklist', 'fluid-pay-vs-stripe'],
   },
 ];

@@ -1,3 +1,4 @@
+import { paymentProcessingAnswer, paymentProcessingFaq, paymentProcessingGuides } from '../content/payment-processing';
 import React, { useEffect } from 'react';
 import { 
   Code, 
@@ -2274,6 +2275,11 @@ export function PaymentProcessingPage({ onAudit }: { onAudit: () => void }) {
         </button>
       </header>
 
+      <section aria-labelledby="payment-answer-heading" className="border-b border-teal/20 py-9 sm:py-12">
+        <h2 id="payment-answer-heading" className={heading}>How does KCG lower payment processing costs?</h2>
+        <p data-answer-first="true" className={`${prose} mt-3 max-w-3xl`}>{paymentProcessingAnswer}</p>
+      </section>
+
       <section id="statement-review" className="scroll-mt-24 py-9 sm:py-12">
         <h2 className={heading}>Start with the statement</h2>
         <p className={`${prose} mt-3 max-w-3xl`}>
@@ -2318,6 +2324,26 @@ export function PaymentProcessingPage({ onAudit }: { onAudit: () => void }) {
         <p className={`${prose} mt-5 max-w-3xl`}>
           Depending on your processing volume and the processor’s program, a credit may cover some or all equipment costs. Credits are not guaranteed. We’ll put the cost, credit, eligibility, and any processing commitment or return conditions in writing before you decide.
         </p>
+      </section>
+
+      <section id="payment-faq" className="border-t border-white/20 py-9 sm:py-12">
+        <h2 className={heading}>Payment processing questions</h2>
+        <div className="mt-5">
+          {paymentProcessingFaq.map(({ question, answer }) => (
+            <details key={question} open className="border-b border-white/20 py-4">
+              <summary className="cursor-pointer font-semibold text-white">{question}</summary>
+              <p className={`${prose} mt-3 max-w-3xl`}>{answer}</p>
+            </details>
+          ))}
+        </div>
+        <nav aria-label="Payment processing guides" className="mt-6">
+          <h3 className="font-semibold text-white">Explore the payment guides</h3>
+          <ul className="mt-3 grid gap-3 sm:grid-cols-2">
+            {paymentProcessingGuides.map(({ slug, title }) => (
+              <li key={slug}><a href={`/guides/${slug}`} className="text-teal-soft underline underline-offset-4 [[data-theme=light]_&]:text-teal">{title}</a></li>
+            ))}
+          </ul>
+        </nav>
       </section>
 
       <section className="rounded-md border border-teal/30 bg-teal/[0.06] p-5 sm:p-7">

@@ -1,9 +1,8 @@
 import { mkdir, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
-import { execFileSync } from 'node:child_process';
 import { createServer } from 'vite';
-import { guides, guideBySlug, guidePath, guideReviewed, MODIFIED, SITE } from '../src/content/guides';
+import { guides, guidePath, SITE } from '../src/content/guides';
 import { escapeHtml } from '../src/content/guide-seo';
 import { siteMetadataMarkup } from '../src/content/site-seo';
 import { existingRoutes, newRoutes, publicRoutes, staticFile } from './seo-routes';
@@ -41,8 +40,9 @@ try {
   await rm(cacheDir, { recursive: true, force: true });
 }
 const xml = (value: string) => escapeHtml(value);
-const oldModified = (file: string) => { try { return execFileSync('git', ['log', '-1', '--format=%cs', '--', file], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }).trim() || MODIFIED; } catch { return MODIFIED; } };
-const entries = [...existingRoutes.map(r => ({ path: r.path, modified: oldModified(r.file) })), ...newRoutes.map(path => ({ path, modified: guideReviewed(guideBySlug(path.replace(/^\/guides\//, ''))) }))];
+// Build-time lastmod so sitemap dates update on every deploy (git log is unavailable or stale in Vercel builds).
+const lastmod = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Phoenix' }).format(new Date());
+const entries = [...existingRoutes.map(r => ({ path: r.path, modified: lastmod })), ...newRoutes.map(path => ({ path, modified: lastmod }))];
 await writeFile('dist/sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${entries.map(r => `  <url><loc>${xml(SITE + r.path)}</loc><lastmod>${r.modified}</lastmod></url>`).join('\n')}\n</urlset>\n`);
 const bots = ['*', 'GPTBot', 'OAI-SearchBot', 'PerplexityBot', 'ClaudeBot', 'Google-Extended', 'Bingbot', 'ChatGPT-User', 'Claude-SearchBot', 'Claude-User', 'Perplexity-User', 'Applebot-Extended'];
 await writeFile('dist/robots.txt', bots.map(bot => `User-agent: ${bot}\nAllow: /\n`).join('\n') + `\nSitemap: ${SITE}/sitemap.xml\n`);
