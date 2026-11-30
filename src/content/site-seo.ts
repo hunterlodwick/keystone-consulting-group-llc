@@ -1,3 +1,4 @@
+import { paymentProcessingFaq } from './payment-processing';
 import { SITE } from './guides';
 import { guideMetadata, renderMetadata } from './guide-seo';
 import { AI_AGENTS, AI_HUB } from './ai-agents';
@@ -145,6 +146,14 @@ export function siteMetadata(path: string) {
     crumbs.push({ name, item: canonical });
     graph.push({ '@type': 'BreadcrumbList', itemListElement: crumbs.map((c, i) => ({ '@type': 'ListItem', position: i + 1, ...c })) });
   }
+  if (path === '/services/payment-processing') graph.push({
+    '@type': 'FAQPage',
+    '@id': canonical + '#payment-faq',
+    mainEntity: paymentProcessingFaq.map(({ question, answer }) => ({
+      '@type': 'Question', name: question,
+      acceptedAnswer: { '@type': 'Answer', text: answer },
+    })),
+  });
   return { title: `${name} | KCG`, description, canonical, type: 'website', jsonLd: { '@context': 'https://schema.org', '@graph': graph } };
 }
 export function siteMetadataMarkup(path: string) {

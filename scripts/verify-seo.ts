@@ -1,3 +1,4 @@
+import { paymentProcessingAnswer, paymentProcessingFaq, paymentProcessingGuides } from '../src/content/payment-processing';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import { guides, guidePath, guideReviewed, SITE, topics } from '../src/content/guides';
@@ -52,6 +53,25 @@ for (const path of [...publicRoutes, '/dashboard']) {
     if (page.kind === 'comparison') assert.ok(page.faq.some(f => f.answer.includes('the provider they apply with')));
     if (page.kind === 'question') assert.ok(page.answer.split(/\s+/).length >= 40 && page.answer.split(/\s+/).length <= 60);
     assert.ok(!JSON.stringify(page).includes('—'));
+  }
+  if (path === '/services/payment-processing') {
+    const words = paymentProcessingAnswer.trim().split(/\s+/).length;
+    assert.ok(words >= 40 && words <= 60, 'Payment service: 40-60 word direct answer');
+    assert.ok(html.includes(escapeHtml(paymentProcessingAnswer)), 'Payment service: prerendered answer');
+    const faq = expected.jsonLd['@graph'].find(node => node['@type'] === 'FAQPage');
+    assert.ok(faq, 'Payment service: FAQPage schema');
+    assert.ok(paymentProcessingFaq.length >= 4 && paymentProcessingFaq.length <= 6);
+    assert.deepEqual(faq.mainEntity, paymentProcessingFaq.map(({ question, answer }) => ({
+      '@type': 'Question', name: question, acceptedAnswer: { '@type': 'Answer', text: answer },
+    })));
+    for (const { question, answer } of paymentProcessingFaq) {
+      assert.ok(html.includes(escapeHtml(question)) && html.includes(escapeHtml(answer)), 'Payment service: visible FAQ matches schema');
+    }
+    for (const { slug } of paymentProcessingGuides) {
+      assert.ok(guides.some(guide => guide.slug === slug), slug);
+      assert.ok(html.includes(`href="${guidePath(slug)}"`), slug);
+    }
+    assert.ok(!JSON.stringify([paymentProcessingAnswer, paymentProcessingFaq]).includes('—'));
   }
   if (path === '/') {
     for (const tag of ['header', 'main', 'footer']) {
