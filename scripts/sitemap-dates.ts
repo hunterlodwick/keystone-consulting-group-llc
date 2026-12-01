@@ -1,4 +1,7 @@
 import { execFileSync } from 'node:child_process';
+import { readFileSync } from 'node:fs';
+import { dirname, join } from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { guides, guidePath, guideReviewed } from '../src/content/guides';
 import { existingRoutes, newRoutes } from './seo-routes';
 
@@ -7,6 +10,15 @@ export function isContentDate(value: string): boolean {
     && Number.isFinite(Date.parse(value))
     && new Date(value).toISOString().slice(0, 10) === value;
 }
+
+
+const bakedDates: Record<string, string> = JSON.parse(
+  readFileSync(join(dirname(fileURLToPath(import.meta.url)), 'sitemap-source-dates.json'), 'utf8')
+);
+const bakedDate = (file: string) => {
+  const date = bakedDates[file];
+  return date && isContentDate(date) ? date : undefined;
+};
 
 type GitReader = (args: string[]) => string;
 const readGit: GitReader = args => execFileSync('git', args, { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }).trim();
@@ -27,7 +39,7 @@ export function sourceDate(file: string, git: GitReader = readGit): string | und
 export function sitemapEntries() {
   const dates = new Map<string, string | undefined>();
   const fromSource = (file: string) => {
-    if (!dates.has(file)) dates.set(file, sourceDate(file));
+    if (!dates.has(file)) dates.set(file, sourceDate(file) ?? bakedDate(file));
     return dates.get(file);
   };
   return [
