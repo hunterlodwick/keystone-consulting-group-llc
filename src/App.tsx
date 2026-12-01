@@ -1,3 +1,4 @@
+import PricingPage from './pages/PricingPage';
 import LegalPage from './pages/LegalPage';
 import GuidesPage, { GuideHead } from './pages/GuidesPage';
 import { guideBySlug } from './content/guides';
@@ -2382,6 +2383,8 @@ export default function App({ initialPath }: { initialPath?: string } = {}) {
               window.scrollTo(0, 0);
             }}
           />
+        ) : currentPath === '/pricing' ? (
+          <PricingPage onBook={() => handleOpenModal('Book a Call', <ContactForm />)} />
         ) : currentPath === '/services' ? (
           <ServicesPage 
             onOpenModal={handleOpenModal}

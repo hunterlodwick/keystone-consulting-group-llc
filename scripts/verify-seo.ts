@@ -1,3 +1,4 @@
+import { isContentDate, sitemapEntries } from './sitemap-dates';
 import { paymentProcessingAnswer, paymentProcessingFaq, paymentProcessingGuides } from '../src/content/payment-processing';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
@@ -95,10 +96,16 @@ const sitemap = await readFile('dist/sitemap.xml', 'utf8');
 const locations = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m => m[1]);
 assert.deepEqual(locations.sort(), publicRoutes.map(path => SITE + path).sort());
 assert.ok(!sitemap.includes('/dashboard'));
-const expectedLastmod = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Phoenix' }).format(new Date());
-const lastmods = [...sitemap.matchAll(/<lastmod>([^<]+)<\/lastmod>/g)].map(m => m[1]);
-assert.equal(lastmods.length, locations.length, 'every sitemap url has lastmod');
-assert.ok(lastmods.every(date => date === expectedLastmod), `sitemap lastmod should be build date ${expectedLastmod}, got ${[...new Set(lastmods)].join(', ')}`);
+const expectedDates = new Map(sitemapEntries().map(entry => [SITE + entry.path, entry.modified]));
+for (const match of sitemap.matchAll(/<url><loc>([^<]+)<\/loc>(.*?)<\/url>/g)) {
+  const date = match[2].match(/^<lastmod>([^<]+)<\/lastmod>$/)?.[1];
+  assert.ok(match[2] === '' || (date && isContentDate(date)), `${match[1]}: valid optional lastmod`);
+  assert.equal(date, expectedDates.get(match[1]), `${match[1]}: lastmod comes from content or source history, never build time`);
+}
+const pricing = await readFile('dist/pricing.html', 'utf8');
+const home = await readFile('dist/index.html', 'utf8');
+assert.notEqual(pricing.match(/<h1[^>]*>[\s\S]*?<\/h1>/)?.[0], home.match(/<h1[^>]*>[\s\S]*?<\/h1>/)?.[0]);
+assert.ok(pricing.includes('$30/month') && pricing.includes('not an all-in processing claim'));
 const llms = await readFile('dist/llms.txt', 'utf8');
 const hub = await readFile(`dist${staticFile('/guides')}`, 'utf8');
 for (const slug of ['cash-discount-for-restaurants', 'choose-merchant-services-consultant', 'ai-websites-for-local-businesses', 'zero-fee-processing']) {

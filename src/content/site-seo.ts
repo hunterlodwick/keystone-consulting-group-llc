@@ -11,6 +11,10 @@ const pageCopy: Record<string, [string, string]> = {
     "Stop Losing Money to Hidden Fees",
     "We audit your processing statements, show you exactly where the money is leaking, and fix it. Then we reinvest those savings into websites and systems that make the phone ring."
   ],
+  "/pricing": [
+    "Pricing for Payments, Websites and Business Services",
+    "Explore KCG service pricing, the $30/month Fluid Pay plan and its processing caveats, and how to request a proposal for your website or business systems."
+  ],
   "/services": [
     "Services: Turn Savings Into Something That Pays You Back",
     "Once we find the money you're overpaying, these are the systems we put it into. One connected growth engine, not a random menu of add-ons."

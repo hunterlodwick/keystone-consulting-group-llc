@@ -1,3 +1,4 @@
+import { isContentDate, sitemapEntries } from './sitemap-dates';
 import assert from 'node:assert/strict';
 import { readFile, writeFile, mkdir } from 'node:fs/promises';
 import { execFileSync } from 'node:child_process';
@@ -16,7 +17,12 @@ const sitemap = await (await fetch(`${base}/sitemap.xml`)).text();
 const sitemapRoutes = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m => new URL(m[1]).pathname);
 assert.deepEqual(new Set(sitemapRoutes), new Set(allRoutes), 'Sitemap must list every canonical route exactly once');
 assert.equal(sitemapRoutes.length, allRoutes.length);
-assert.equal([...sitemap.matchAll(/<lastmod>\d{4}-\d{2}-\d{2}<\/lastmod>/g)].length, allRoutes.length);
+const expectedDates = new Map(sitemapEntries().map(entry => [entry.path, entry.modified]));
+for (const [, location, content] of sitemap.matchAll(/<url><loc>([^<]+)<\/loc>(.*?)<\/url>/g)) {
+  const date = content.match(/^<lastmod>([^<]+)<\/lastmod>$/)?.[1];
+  assert.ok(content === '' || (date && isContentDate(date)), 'Valid optional sitemap date');
+  assert.equal(date, expectedDates.get(new URL(location).pathname), 'Served date matches per-page source');
+}
 const robots = await (await fetch(`${base}/robots.txt`)).text();
 for (const bot of ['GPTBot', 'OAI-SearchBot', 'PerplexityBot', 'ClaudeBot', 'Google-Extended', 'Bingbot', 'ChatGPT-User', 'Claude-SearchBot', 'Claude-User', 'Perplexity-User', 'Applebot-Extended']) assert.ok(robots.includes(`User-agent: ${bot}\nAllow: /`));
 assert.ok(robots.includes(`${SITE}/sitemap.xml`));
