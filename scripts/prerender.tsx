@@ -5,7 +5,8 @@ import { createServer } from 'vite';
 import { guides, guidePath, SITE } from '../src/content/guides';
 import { escapeHtml } from '../src/content/guide-seo';
 import { siteMetadataMarkup } from '../src/content/site-seo';
-import { existingRoutes, newRoutes, publicRoutes, staticFile } from './seo-routes';
+import { sitemapEntries } from './sitemap-dates';
+import { publicRoutes, staticFile } from './seo-routes';
 
 const shell = await readFile('dist/index.html', 'utf8');
 const unique = new Set(guides.map(g => g.slug));
@@ -40,10 +41,8 @@ try {
   await rm(cacheDir, { recursive: true, force: true });
 }
 const xml = (value: string) => escapeHtml(value);
-// Build-time lastmod so sitemap dates update on every deploy (git log is unavailable or stale in Vercel builds).
-const lastmod = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Phoenix' }).format(new Date());
-const entries = [...existingRoutes.map(r => ({ path: r.path, modified: lastmod })), ...newRoutes.map(path => ({ path, modified: lastmod }))];
-await writeFile('dist/sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${entries.map(r => `  <url><loc>${xml(SITE + r.path)}</loc><lastmod>${r.modified}</lastmod></url>`).join('\n')}\n</urlset>\n`);
+const entries = sitemapEntries();
+await writeFile('dist/sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${entries.map(r => `  <url><loc>${xml(SITE + r.path)}</loc>${r.modified ? `<lastmod>${r.modified}</lastmod>` : ''}</url>`).join('\n')}\n</urlset>\n`);
 const bots = ['*', 'GPTBot', 'OAI-SearchBot', 'PerplexityBot', 'ClaudeBot', 'Google-Extended', 'Bingbot', 'ChatGPT-User', 'Claude-SearchBot', 'Claude-User', 'Perplexity-User', 'Applebot-Extended'];
 await writeFile('dist/robots.txt', bots.map(bot => `User-agent: ${bot}\nAllow: /\n`).join('\n') + `\nSitemap: ${SITE}/sitemap.xml\n`);
 await writeFile('dist/llms.txt', `# Keystone Consulting Group\n\n> KCG serves merchants and business owners nationwide with payment processing, websites, AI automation, and Google Business Profile / SEO services.\n\nThe Fluid Pay plan is $30/month. Request full processing, cancellation, and optional-service terms in writing. Next-day funding is available; confirm account eligibility and timing. Flexxbuy is an option for buy-now-pay-later and customer financing. No approval, savings, ranking, AI citation, or performance guarantee is made.\n\n## Start here\n\n- [Business guides](${SITE}/guides): Questions, comparisons, and sourced state guides.\n${guides.filter(g => g.kind === 'pillar').map(g => `- [${g.title}](${SITE}${guidePath(g.slug)}): ${g.description}`).join('\n')}\n\n## Practical decisions\n\n${['cash-discount-for-restaurants', 'choose-merchant-services-consultant', 'ai-websites-for-local-businesses', 'zero-fee-processing', 'dual-pricing-laws', 'switch-from-stripe', 'fluid-pay-vs-stripe', 'website-cost', 'ai-voice-agents', 'chatgpt-recommendations'].map(slug => { const g = guides.find(g => g.slug === slug)!; return `- [${g.title}](${SITE}${guidePath(slug)})`; }).join('\n')}\n\n## Contact and policies\n\n- [Book a call](${SITE}/#book-a-call)\n- [Services](${SITE}/services)\n- [Privacy](${SITE}/privacy)\n- [Terms](${SITE}/terms)\n\nLegal guides are general information, not legal advice. Sources and review dates are on each page. This optional reading list is not a guarantee of crawler use or AI citations.\n`);

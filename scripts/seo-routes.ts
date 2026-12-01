@@ -4,6 +4,7 @@ const industries = ['restaurants', 'grocery', 'healthcare', 'ecommerce', 'salons
 const services = ['payment-processing', 'web-design', 'crm', 'automations', 'consulting', 'prep-to-sell', 'seo', 'google-business', 'bpo', 'consumer-financing', 'business-loans', 'pos-placement'];
 export const existingRoutes = [
   { path: '/', file: 'src/App.tsx' },
+  { path: '/pricing', file: 'src/pages/PricingPage.tsx' },
   { path: '/services', file: 'src/pages/ServicesPage.tsx' },
   { path: '/work', file: 'src/pages/WorkPage.tsx' },
   { path: '/privacy', file: 'src/pages/LegalPage.tsx' },
