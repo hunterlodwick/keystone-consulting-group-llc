@@ -55,6 +55,8 @@ function StateTable() {
     return <tr key={name}><th scope="row" data-label="State or district">{state ? <a href={guidePath(`${state.slug}-dual-pricing`)}>{name}</a> : name}</th><td data-label="Verified distinction or review status">{state ? <>{state.summary}<Citations ids={[state.sources[0]]} /></> : 'Not separately reviewed. Check current state law and acquirer requirements before implementation.'}</td></tr>;
   })}</tbody></table></div></section>;
 }
+const reviewDateFormat = new Intl.DateTimeFormat('en-US', { dateStyle: 'long', timeZone: 'UTC' });
+
 export default function GuidesPage({ path }: { path: string }) {
   const page = guideBySlug(path.replace(/^\/guides\//, ''));
   return <div className="guides-layout">
@@ -74,7 +76,7 @@ export default function GuidesPage({ path }: { path: string }) {
         {Object.entries(topics).map(([id, topic]) => <section key={id} id={id} className="guide-topic"><div className="guide-topic-heading"><div><h2>{topic.title}</h2><p>{topic.description}</p></div><a href={topic.service}>Explore the service <ArrowRight size={16} aria-hidden="true" /></a></div><div className="guide-grid">{guides.filter(g => g.topic === id && g.kind !== 'pillar').map(g => <div key={g.slug} className="contents"><Card page={g} /></div>)}</div></section>)}
       </> : <div className="guide-body-grid">
         <article className="guide-article">
-          {page.legal && <aside className="guide-note"><strong>Not legal advice.</strong> This is general information from the linked sources, reviewed October 28, 2026. Laws and network rules can change. Have your legal adviser and acquirer review your actual pricing, locations, and checkout before implementation.</aside>}
+          {page.legal && <aside className="guide-note"><strong>Not legal advice.</strong> This is general information from the linked sources, reviewed {reviewDateFormat.format(new Date(guideReviewed(page)))}. Laws and network rules can change. Have your legal adviser and acquirer review your actual pricing and checkout at each location before implementation.</aside>}
           {page.kind === 'comparison' && <aside className="guide-note"><strong>As of Oct 2026, check current.</strong> Competitor details come from each provider’s public pricing page linked above. Features, eligibility, agreements, and fees vary. No comparative savings or performance guarantee is made.</aside>}
           {page.stateTable && <StateVerdicts />}
           {page.table && <div className="guide-table-scroll" tabIndex={0} role="region" aria-label={page.kind === 'comparison' ? 'Provider comparison' : 'Migration comparison'}><table><thead><tr>{page.table.headings.map(h => <th key={h} scope="col">{h}</th>)}</tr></thead><tbody>{page.table.rows.map(row => <tr key={row[0]}>{row.map((cell, i) => i === 0 ? <th key={i} scope="row" data-label={page.table!.headings[i]}>{cell}</th> : <td key={i} data-label={page.table!.headings[i]}>{cell}</td>)}</tr>)}</tbody></table></div>}

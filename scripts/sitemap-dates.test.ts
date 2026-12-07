@@ -24,5 +24,7 @@ test('only actual calendar dates are accepted', () => {
 test('editorial dates survive without relying on the build day', () => {
   const entries = sitemapEntries();
   assert.equal(entries.find(entry => entry.path === '/guides/payment-processing')?.modified, '2026-10-28');
+  assert.equal(entries.find(entry => entry.path === '/guides/dual-pricing-laws')?.modified, '2026-12-07');
+  assert.equal(entries.find(entry => entry.path === '/guides/connecticut-dual-pricing')?.modified, '2026-12-07');
   assert.ok(new Set(entries.map(entry => entry.modified).filter(Boolean)).size > 1);
 });

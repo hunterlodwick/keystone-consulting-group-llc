@@ -11,6 +11,7 @@
     "lint": "tsc --noEmit",
     "test:booking": "node --import tsx --test tests/booking/booking.test.ts",
     "test:booking-browser": "playwright test --config tests/booking/playwright.config.ts",
+    "check:guide-freshness": "node --import tsx scripts/check-guide-freshness.ts",
     "verify:seo": "node --import tsx scripts/verify-seo.ts",
     "verify:seo-browser": "tsx scripts/verify-seo-browser.ts",
     "widget:index": "NODE_OPTIONS=--max-old-space-size=4096 tsx scripts/build-widget-index.ts",
