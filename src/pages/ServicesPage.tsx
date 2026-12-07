@@ -2283,7 +2283,7 @@ export function PaymentProcessingPage({ onAudit }: { onAudit: () => void }) {
       <section id="statement-review" className="scroll-mt-24 py-9 sm:py-12">
         <h2 className={heading}>Start with the statement</h2>
         <p className={`${prose} mt-3 max-w-3xl`}>
-          We review your recent statements to separate underlying card costs from processor markup, monthly fees, and other charges. We look at your mix of debit, credit and rewards cards, how you accept them, and where transactions may be qualifying for a higher-cost interchange category.
+          We review your recent statements to separate underlying card costs from processor markup, monthly fees, and other charges. We look at your mix of debit cards, credit cards and rewards cards, how you accept them, and where transactions may be qualifying for a higher-cost interchange category.
         </p>
         <p className={`${prose} mt-3 max-w-3xl`}>
           You see what you pay today, which costs may be avoidable, and what we’d compare before you change anything.
