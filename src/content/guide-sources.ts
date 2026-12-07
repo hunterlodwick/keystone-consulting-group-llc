@@ -14,6 +14,11 @@ export const sources = {
     "url": "https://www.mastercard.com/us/en/business/support/merchant-surcharge-rules/form.html",
     "note": "Web registration temporarily not required; conflicts with older summary, confirm acquirer process."
   },
+  "settlement": {
+    "label": "Reuters: Visa, Mastercard urge approval of $38 billion swipe fee settlement (Nov 16, 2026)",
+    "url": "https://www.reuters.com/legal/litigation/visa-mastercard-urge-approval-38-billion-swipe-fee-settlement-2026-11-16/",
+    "note": "Preliminary approval June 9, 2026; final approval pending as of Dec 7, 2026."
+  },
   "ca": {
     "label": "California DOJ: SB 478 FAQ",
     "url": "https://oag.ca.gov/hiddenfees",
@@ -39,10 +44,20 @@ export const sources = {
     "url": "https://www.cga.ct.gov/current/pub/chap_739.htm#sec_42-133ff",
     "note": "Statutory source linked by DCP."
   },
+  "ctTotalPrice": {
+    "label": "Connecticut OLR summary of Public Act 25-44 (total price disclosure)",
+    "url": "https://www.cga.ct.gov/2025/sum/pdf/2025SUM00044-R02SB-00003-SUM.pdf",
+    "note": "Section 1, effective July 1, 2026; excludes prohibited payment-method surcharges."
+  },
   "ma": {
     "label": "Massachusetts General Laws 140D §28A",
     "url": "https://malegislature.gov/Laws/GeneralLaws/PartI/TitleXX/Chapter140D/Section28A",
     "note": "Surcharge prohibition; clearly disclosed discount offered to all prospective buyers."
+  },
+  "maFees": {
+    "label": "Massachusetts AG: 940 CMR 38.00 unfair and deceptive fees",
+    "url": "https://www.mass.gov/regulations/940-CMR-3800-unfair-and-deceptive-fees",
+    "note": "Total price disclosure; effective September 2, 2025."
   },
   "me": {
     "label": "Maine Title 9-A §8-509",
@@ -58,6 +73,11 @@ export const sources = {
     "label": "Colorado SB21-091: bill page and signed act",
     "url": "https://leg.colorado.gov/bills/sb21-091",
     "note": "Amended 5-2-212(1), added (3) and (4); effective July 1, 2022."
+  },
+  "coTotalPrice": {
+    "label": "Colorado HB25-1090: Protections Against Deceptive Pricing Practices",
+    "url": "https://leg.colorado.gov/bills/hb25-1090",
+    "note": "Effective January 1, 2026; C.R.S. §6-1-737; total price disclosure; does not name card payments."
   },
   "ny": {
     "label": "New York General Business Law §518",

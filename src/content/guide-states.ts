@@ -1,17 +1,19 @@
 import type { Guide } from './guides';
 import type { SourceId } from './guide-sources';
 type StateDetail = {
-  name: string; slug: string; summary: string;
+  name: string; slug: string; summary: string; metaDescription: string;
   /** Short table labels plus the primary law each rests on. */
   cashDiscount: string; surcharge: string; law: string;
   /** One-sentence explanations that open the state guide. */
   cashDetail: string; surchargeDetail: string;
-  answer: string; sources: SourceId[]; sections: Guide['sections']; faq: Guide['faq'];
+  answer: string; pricingFaqAnswer: string; sources: SourceId[]; sections: Guide['sections']; faq: Guide['faq'];
 };
 export const stateVerdict = (s: Pick<StateDetail, 'cashDiscount' | 'surcharge'>) => `Cash discount / dual pricing: ${s.cashDiscount}. Credit-card surcharge: ${s.surcharge}.`;
 export const stateDetails: StateDetail[] = [
   {
     name: 'California', slug: 'california', summary: 'Civil Code §1748.1 allows cash discounts offered to all buyers; its surcharge ban is limited by a 2018 ruling, and SB 478 governs advertised prices.',
+    metaDescription: 'Cash discounts and dual pricing are allowed in California if the discount is offered to all buyers. Credit-card surcharges are restricted. Reviewed Dec 2026.',
+    pricingFaqAnswer: 'Yes. California allows cash discounts offered to all prospective buyers and restricts credit-card surcharges.',
     cashDiscount: 'allowed', surcharge: 'restricted', law: 'Cal. Civ. Code §1748.1; SB 478',
     cashDetail: 'Civil Code §1748.1(a) lets a retailer offer a discount for paying by cash, check, or other non-credit means if the discount is offered to all prospective buyers.',
     surchargeDetail: 'The same subsection bars credit-card surcharges, but the Attorney General applies Italian Colors v. Becerra (9th Cir. 2018) to merchants similarly situated to that case’s plaintiffs.',
@@ -29,31 +31,39 @@ export const stateDetails: StateDetail[] = [
   },
   {
     name: 'Connecticut', slug: 'connecticut', summary: 'C.G.S. §42-133ff prohibits payment-method surcharges; the consumer agency names a posted cash discount or dual cash and card prices as ways to comply.',
+    metaDescription: 'Cash discounts are allowed in Connecticut with a posted notice. See what to disclose in person, online and by phone before a transaction. Reviewed Dec 2026.',
+    pricingFaqAnswer: 'Yes, with a posted notice. Connecticut recognizes posted cash and card prices. Disclose the discount before completing an online or oral transaction.',
     cashDiscount: 'allowed', surcharge: 'prohibited', law: 'Conn. Gen. Stat. §42-133ff',
     cashDetail: 'The Department of Consumer Protection names a posted cash discount from listed prices, or listing both a cash price and a card price, as ways to comply.',
     surchargeDetail: 'Section 42-133ff, as amended by Public Act 24-142, prohibits a surcharge for using one payment type over another, with exceptions for municipalities, government agencies, and courts.',
-    answer: 'A “processing fee”, “transaction fee”, or “non-cash adjustment” added to the listed price is a surcharge, whatever it is called.',
-    sources: ['ct', 'ctLaw', 'visa'],
+    answer: 'A cash, check, or debit discount requires notice in person, online, or by phone, depending on how the sale takes place. A processing fee added to the listed price is a surcharge. List the card price as the price.',
+    sources: ['ct', 'ctLaw', 'ctTotalPrice', 'visa'],
     sections: [
+      { heading: 'A cash discount needs a posted notice', body: 'C.G.S. §42-133ff(c)(1) allows a cash, check, or debit discount only if the business discloses it. For in-person sales, post a clear and conspicuous notice on the premises. For online sales, post it on the website or digital payment app before the customer completes the transaction. For any oral transaction, including by phone, give verbal notice before completing it. A violation is an unfair or deceptive trade practice under CUTPA (§42-110b). The Consumer Protection Commissioner may add a civil penalty of up to $500 per violation under §42-133ff(f).', sources: ['ctLaw', 'ct'] },
+      { heading: 'List the card price as the price', body: 'Public Act 25-44 §1, effective July 1, 2026, requires advertised prices to include all fees. The Office of Legislative Research summary says the rule excludes payment-method surcharges that are already prohibited. List the card price as the price.', sources: ['ctTotalPrice'] },
       { heading: 'A different name does not change an added fee', body: 'Connecticut DCP cites §42-133ff and its amendment by Public Act 24-142. It explains that adding a processing fee, transaction fee, or non-cash adjustment to the listed price is a surcharge. Start the review with the displayed price, not the terminal vendor’s program label.', sources: ['ct', 'ctLaw'] },
       { heading: 'Build the discount into the price presentation', body: 'DCP gives two compliant examples: a sign stating that all listed prices are discounted by a stated percentage for cash, or dual pricing that lists a cash price and a credit-card price. Check that shelves, menus, estimates, and web pages show the card price as the listed price.', sources: ['ct'] },
       { heading: 'Government exceptions do not cover private merchants', body: 'DCP identifies exceptions for municipalities, government agencies, courts, and certain tax collection. A private business cannot rely on those exceptions.', sources: ['ct'] },
     ],
     faq: [
+      { question: 'What must I post to offer a cash discount in Connecticut?', answer: 'Post a clear and conspicuous notice on your premises for in-person transactions. For online sales, disclose the discount on your website or digital payment app before the transaction is complete. For oral or telephone sales, disclose it verbally before completing the transaction.' },
       { question: 'Can I call the surcharge a non-cash adjustment?', answer: 'No. DCP says a fee added to the listed price is a surcharge even when it appears on the receipt as a non-cash adjustment.' },
       { question: 'Does Connecticut recognize dual pricing?', answer: 'Yes. DCP says listing a cash price and a credit-card price is one way a business can comply.' },
     ],
   },
   {
     name: 'Massachusetts', slug: 'massachusetts', summary: 'M.G.L. c.140D §28A bars seller credit-card surcharges and treats a clearly disclosed cash discount offered to all buyers as not a finance charge.',
+    metaDescription: 'Cash discounts are allowed in Massachusetts if clearly disclosed and offered to all buyers. Sellers cannot impose credit-card surcharges. Reviewed Dec 2026.',
+    pricingFaqAnswer: 'Yes. A clearly disclosed cash discount offered to all buyers is allowed, but card surcharges are prohibited.',
     cashDiscount: 'allowed', surcharge: 'prohibited', law: 'M.G.L. c.140D §28A',
     cashDetail: 'Section 28A(a)(1) bars card issuers from prohibiting cash discounts, and §28A(b) says a discount from the regular price for paying by cash or check is not a finance charge if it is offered to all prospective buyers and clearly and conspicuously disclosed.',
     surchargeDetail: 'Section 28A(a)(2) says no seller may impose a surcharge on a cardholder who pays by credit card.',
     answer: 'The statute frames the cash discount as a discount from the regular price, so the card price should be the price customers see.',
-    sources: ['ma', 'visa'],
+    sources: ['ma', 'maFees', 'visa'],
     sections: [
       { heading: 'The surcharge prohibition is in the statute', body: 'Section 28A(a)(2): “No seller in any sales transaction may impose a surcharge on a cardholder who elects to use a credit card in lieu of payment by cash, check or similar means.” A national provider’s statement that surcharging is available does not change that for Massachusetts locations.', sources: ['ma'] },
       { heading: 'How the statute treats a discount', body: 'Section 28A(b) covers a discount from the regular price offered to induce payment by cash, check, or other means not involving a credit card. It is not a finance charge if offered to all prospective buyers and its availability is disclosed clearly and conspicuously. Visa’s rules separately require the card price alone, or card and cash prices side by side, to be displayed.', sources: ['ma', 'visa'] },
+      { heading: 'Display the total price', body: 'The Attorney General’s 940 CMR 38.00 has been in force since September 2, 2025. It requires clear disclosure of the total price a consumer must pay. Display the card price as the price. The regulation does not change §28A.', sources: ['maFees', 'ma'] },
       { heading: 'Test every payment path', body: 'Run a card purchase at the posted price, a discounted cash payment, a refund, and an online order. Menus, invoices, terminal screens, and receipts should show the same prices.' },
     ],
     faq: [
@@ -63,6 +73,8 @@ export const stateDetails: StateDetail[] = [
   },
   {
     name: 'Maine', slug: 'maine', summary: '9-A M.R.S. §8-509 prohibits seller surcharges on credit and debit cards and says a reduction from the regular price is not a surcharge.',
+    metaDescription: 'Cash discounts are allowed in Maine as reductions from the regular price. Sellers cannot add surcharges to credit or debit card payments. Reviewed Dec 2026.',
+    pricingFaqAnswer: 'Yes. A reduction from the regular price is not a surcharge, but surcharges on credit and debit are prohibited.',
     cashDiscount: 'allowed', surcharge: 'prohibited (credit and debit)', law: '9-A M.R.S. §8-509',
     cashDetail: 'Section 8-509(1) says a discount or reduction from the regular price is not a surcharge.',
     surchargeDetail: 'The same subsection prohibits a seller from surcharging a customer who pays by credit or debit card; only governmental entities have a disclosed, cost-limited exception.',
@@ -80,15 +92,18 @@ export const stateDetails: StateDetail[] = [
   },
   {
     name: 'Colorado', slug: 'colorado', summary: 'C.R.S. §5-2-212 caps credit-card surcharges at 2% or the actual merchant discount fee and treats a disclosed cash discount offered to all buyers as not a finance charge.',
+    metaDescription: 'Colorado excludes clearly disclosed cash discounts offered to all buyers from finance charges. Its statute does not name dual pricing. Reviewed Dec 2026.',
+    pricingFaqAnswer: 'In Colorado, a clearly disclosed cash discount offered to all buyers does not count as a finance charge. The statute does not name dual pricing.',
     cashDiscount: 'not a finance charge if offered to all buyers and disclosed (the statute does not name dual pricing)', surcharge: 'allowed, capped at 2% or the actual merchant discount fee', law: 'C.R.S. §5-2-212',
     cashDetail: 'C.R.S. §5-2-212(2) says a discount for paying by cash, check, or other non-credit-card means is not a finance charge if it is offered to all prospective buyers and clearly and conspicuously disclosed; the statute does not use the terms “dual pricing” or “cash discount program”.',
     surchargeDetail: 'Since July 1, 2022, §5-2-212(1) allows a credit-card surcharge of up to 2% of the transaction or up to the merchant discount fee actually paid, with statutory signage, a separate receipt line, and no surcharge on cash, check, debit, or gift-card payments.',
     answer: 'Visa separately caps credit surcharges at the lower of the merchant discount rate or 3%.',
-    sources: ['coLaw', 'co', 'visa'],
+    sources: ['coLaw', 'co', 'coTotalPrice', 'visa'],
     sections: [
       { heading: 'Choose one of two surcharge caps', body: 'Section 5-2-212(1)(c) lets a seller charge either up to 2% of the total cost of the transaction or up to the merchant discount fee, defined as the actual fee the seller pays its processor or service provider to process the transaction. The statute prescribes different sign wording for each option.', sources: ['coLaw'] },
       { heading: 'Notice, receipts, and excluded payments', body: 'The statutory notice must be posted at the premises where customers can see it or, online, displayed before the customer completes the purchase. The receipt must show the surcharge as a separate line item, and only one surcharge is allowed per transaction. No surcharge may apply to cash, check, debit (with or without a PIN, or any payment processed as debit), or gift-card redemption. SB21-091 made these changes effective July 1, 2022.', sources: ['coLaw', 'co'] },
       { heading: 'What the statute says about cash discounts', body: 'Section 5-2-212(2), which SB21-091 left unchanged, covers a discount offered to induce payment by cash, check, or other means not involving a credit card: it is not a finance charge if offered to all prospective buyers and its availability is disclosed clearly and conspicuously under the administrator’s regulations. It does not set rules for displaying dual prices; Visa’s display rules for discount offers still apply.', sources: ['coLaw', 'visa'] },
+      { heading: "Colorado's total-price law also applies", body: 'C.R.S. §6-1-737 (HB25-1090), effective January 1, 2026, requires advertised prices to disclose the maximum total of all amounts a person must pay. The statute does not specifically address card payments and has not been applied to card pricing in the sources reviewed. Keep the card price as the displayed price and have counsel confirm how the law applies.', sources: ['coTotalPrice'] },
     ],
     faq: [
       { question: 'Does Colorado permit debit surcharges?', answer: 'No. Section 5-2-212(1)(f) bars a surcharge on debit card payments, whether or not a PIN is used, and on any payment processed as debit.' },
@@ -97,6 +112,8 @@ export const stateDetails: StateDetail[] = [
   },
   {
     name: 'New York', slug: 'new-york', summary: 'GBL §518 expressly permits two-tier cash and card pricing and requires the total credit-card price to be posted when a surcharge applies.',
+    metaDescription: 'New York allows two-tier pricing when the total credit-card price is posted alongside the cash price. A surcharge cannot exceed card cost. Reviewed Dec 2026.',
+    pricingFaqAnswer: 'Yes. New York expressly allows two-tier pricing with the total credit-card price posted alongside the cash price.',
     cashDiscount: 'allowed (two-tier pricing)', surcharge: 'allowed with the total card price posted, capped at card cost', law: 'N.Y. Gen. Bus. Law §518',
     cashDetail: 'General Business Law §518 expressly permits a “two-tier pricing system”: the credit-card price, including any surcharge, posted alongside the cash price.',
     surchargeDetail: 'A seller that surcharges must clearly and conspicuously post the total credit-card price, may not surcharge more than the card company charges the business, and may not charge more than the posted price.',
@@ -114,6 +131,8 @@ export const stateDetails: StateDetail[] = [
   },
   {
     name: 'New Jersey', slug: 'new-jersey', summary: 'N.J.S.A. 56:8-156.1 and -156.2 cap credit-card surcharges at actual processing cost with set disclosure rules; they do not address cash discounts.',
+    metaDescription: 'New Jersey’s surcharge law does not address dual pricing. It caps credit-card surcharges at actual processing cost and requires disclosure. Reviewed Dec 2026.',
+    pricingFaqAnswer: 'New Jersey’s surcharge statute does not address cash discounts or dual pricing. It limits credit-card surcharges to actual processing cost and requires advance disclosure.',
     cashDiscount: 'not addressed by the surcharge statute', surcharge: 'allowed up to actual processing cost, amount disclosed', law: 'N.J.S.A. 56:8-156.1 to -156.2',
     cashDetail: 'N.J.S.A. 56:8-156.1 and -156.2 regulate only credit-card surcharges and do not mention cash discounts or dual pricing; the Division of Consumer Affairs says any other fee must still be clearly and conspicuously disclosed at or near the point of sale before the transaction.',
     surchargeDetail: 'Section 56:8-156.2(a) caps a credit-card surcharge at the seller’s actual cost to process the payment, and the amount must be disclosed before the customer incurs any charge.',
@@ -131,9 +150,10 @@ export const stateDetails: StateDetail[] = [
   },
 ];
 export const stateGuides: Guide[] = stateDetails.map(s => ({
-  slug: `${s.slug}-dual-pricing`, topic: 'payments', kind: 'state', legal: true,
+  slug: `${s.slug}-dual-pricing`, topic: 'payments', kind: 'state', legal: true, reviewed: '2026-12-07',
   title: `Is dual pricing legal in ${s.name}?`, description: s.summary,
-  answer: `Short answer: ${stateVerdict(s)} ${s.cashDetail} ${s.surchargeDetail} ${s.answer}`, sections: s.sections, sources: s.sources, faq: s.faq,
+  answer: `Short answer: ${stateVerdict(s)} ${s.cashDetail} ${s.surchargeDetail} ${s.answer}`, sections: s.sections, sources: s.sources,
+  faq: [{ question: `Is dual pricing legal in ${s.name}?`, answer: s.pricingFaqAnswer }, ...s.faq],
   related: ['dual-pricing-laws', 'surcharge-vs-cash-discount', 'surcharge-debit-cards', 'surcharge-notice'],
 }));
 export const stateNames = 'Alabama|Alaska|Arizona|Arkansas|California|Colorado|Connecticut|Delaware|Florida|Georgia|Hawaii|Idaho|Illinois|Indiana|Iowa|Kansas|Kentucky|Louisiana|Maine|Maryland|Massachusetts|Michigan|Minnesota|Mississippi|Missouri|Montana|Nebraska|Nevada|New Hampshire|New Jersey|New Mexico|New York|North Carolina|North Dakota|Ohio|Oklahoma|Oregon|Pennsylvania|Rhode Island|South Carolina|South Dakota|Tennessee|Texas|Utah|Vermont|Virginia|Washington|West Virginia|Wisconsin|Wyoming|District of Columbia'.split('|');

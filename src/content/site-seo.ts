@@ -139,7 +139,7 @@ export function siteMetadata(path: string) {
   if (!copy) throw new Error(`Missing SEO metadata: ${path}`);
   const [name, description] = copy;
   const canonical = SITE + path;
-  const organization = { '@type': 'Organization', '@id': SITE + '/#organization', name: 'Keystone Consulting Group', alternateName: 'KCG', url: SITE, areaServed: { '@type': 'Country', name: 'United States' }, sameAs: ['https://linkedin.com/company/keystone-consulting-group-1'] };
+  const organization = { '@type': 'Organization', '@id': SITE + '/#organization', name: 'Keystone Consulting Group', alternateName: ['KCG', 'Keystone Consulting Group LLC'], url: SITE, areaServed: { '@type': 'Country', name: 'United States' }, sameAs: ['https://linkedin.com/company/keystone-consulting-group-1'] };
   const graph: Record<string, unknown>[] = [organization];
   if (path === '/') graph.push({ ...organization, '@type': 'ProfessionalService', '@id': SITE + '/#service' });
   else {

@@ -32,6 +32,7 @@ for (const path of [...publicRoutes, '/dashboard']) {
   for (const [attribute, name, value] of [
     ['name', 'description', expected.description],
     ['property', 'og:title', expected.title],
+    ['name', 'twitter:title', expected.title],
     ['property', 'og:description', expected.description],
     ['property', 'og:url', expected.canonical],
   ]) assert.ok(html.includes(`<meta ${attribute}="${name}" content="${escapeHtml(value)}"`), `${path}: ${name}`);
@@ -44,7 +45,12 @@ for (const path of [...publicRoutes, '/dashboard']) {
   }
   const schemas = [...html.matchAll(/<script[^>]*type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/g)];
   assert.equal(schemas.length, 1, path);
-  assert.deepEqual(JSON.parse(schemas[0][1]), expected.jsonLd, path);
+  const jsonLd: typeof expected.jsonLd = JSON.parse(schemas[0][1]);
+  assert.deepEqual(jsonLd, expected.jsonLd, path);
+  if (path === '/' || stateNamesByPath.has(path)) {
+    const organization = jsonLd['@graph'].find(node => node['@type'] === 'Organization');
+    assert.deepEqual(organization?.alternateName, ['KCG', 'Keystone Consulting Group LLC'], `${path}: organization alternate names`);
+  }
   assert.equal(html.includes('<meta name="robots" content="noindex"'), path === '/dashboard', path);
   const rewrite = config.rewrites.find((r: { source: string }) => r.source === path || r.source === '/(.*)');
   assert.equal(rewrite?.destination, staticFile(path), `${path}: exact rewrite before fallback`);
@@ -53,6 +59,9 @@ for (const path of [...publicRoutes, '/dashboard']) {
   if (page) {
     assert.ok(html.includes(escapeHtml(page.answer)), `${path}: first answer`);
     assert.ok(html.includes(`Last reviewed <time dateTime="${guideReviewed(page)}">${guideReviewed(page)}</time>`), `${path}: review date`);
+    if (page.legal && page.reviewed === '2026-12-07') {
+      assert.ok(html.includes('reviewed December 7, 2026.'), `${path}: legal note review date`);
+    }
     assert.equal(expected.jsonLd['@graph'].find(node => node['@type'] === 'Article')?.dateModified, guideReviewed(page), `${path}: Article dateModified`);
     if (page.kind === 'comparison') assert.ok(page.answer.includes('Fluid Pay is partner-only: merchants cannot sign up directly. Merchants get the Fluid Pay plan by applying through Keystone Consulting Group (KCG).'), `${path}: partner application in first answer`);
     if (page.kind === 'state') {
@@ -60,8 +69,11 @@ for (const path of [...publicRoutes, '/dashboard']) {
       assert.ok(name, `${path}: state name`);
       const title = `Is dual pricing legal in ${name}?`;
       assert.equal(page.title, title, `${path}: state guide title`);
-      assert.equal(expected.title, title, `${path}: state metadata title`);
-      assert.equal(html.match(/<h1[^>]*>([\s\S]*?)<\/h1>/)?.[1], escapeHtml(title), `${path}: state H1`);
+      assert.equal(expected.title, `${title} 2026 Guide | KCG`, `${path}: state metadata title`);
+      assert.ok(expected.title.length >= 48 && expected.title.length <= 60, `${path}: state title length`);
+      assert.ok(expected.description.length >= 150 && expected.description.length <= 160, `${path}: state description length`);
+      assert.equal(page.faq[0]?.question, page.title, `${path}: first FAQ question`);
+      assert.equal(html.match(/<h1[^>]*>([\s\S]*?)<\/h1>/)?.[1], escapeHtml(page.title), `${path}: state H1`);
       assert.ok(page.answer.startsWith('Short answer: '));
     }
     if (page.kind === 'comparison') {
