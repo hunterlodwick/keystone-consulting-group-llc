@@ -8,7 +8,7 @@ const pageCopy: Record<string, [string, string]> = {
   [AI_HUB.path]: [AI_HUB.title, AI_HUB.description],
   ...Object.fromEntries(AI_AGENTS.map((agent) => [agent.path, [agent.title, agent.description]] as const)),
   "/": [
-    "Stop Losing Money to Hidden Fees",
+    "Keystone Consulting Group: Stop Losing Money to Hidden Fees",
     "We audit your processing statements, show you exactly where the money is leaking, and fix it. Then we reinvest those savings into websites and systems that make the phone ring."
   ],
   "/pricing": [
@@ -139,7 +139,7 @@ export function siteMetadata(path: string) {
   if (!copy) throw new Error(`Missing SEO metadata: ${path}`);
   const [name, description] = copy;
   const canonical = SITE + path;
-  const organization = { '@type': 'Organization', '@id': SITE + '/#organization', name: 'Keystone Consulting Group', url: SITE, areaServed: { '@type': 'Country', name: 'United States' }, sameAs: ['https://linkedin.com/company/keystone-consulting-group-1'] };
+  const organization = { '@type': 'Organization', '@id': SITE + '/#organization', name: 'Keystone Consulting Group', alternateName: 'KCG', url: SITE, areaServed: { '@type': 'Country', name: 'United States' }, sameAs: ['https://linkedin.com/company/keystone-consulting-group-1'] };
   const graph: Record<string, unknown>[] = [organization];
   if (path === '/') graph.push({ ...organization, '@type': 'ProfessionalService', '@id': SITE + '/#service' });
   else {
@@ -158,7 +158,10 @@ export function siteMetadata(path: string) {
       acceptedAnswer: { '@type': 'Answer', text: answer },
     })),
   });
-  return { title: `${name} | KCG`, description, canonical, type: 'website', jsonLd: { '@context': 'https://schema.org', '@graph': graph } };
+  const title = path === '/' ? name
+    : path === '/services/payment-processing' ? 'Payment Processing | Keystone Consulting Group (KCG)'
+    : `${name} | KCG`;
+  return { title, description, canonical, type: 'website', jsonLd: { '@context': 'https://schema.org', '@graph': graph } };
 }
 export function siteMetadataMarkup(path: string) {
   return renderMetadata(siteMetadata(path)) + (path === '/dashboard' ? '\n<meta name="robots" content="noindex" />' : '');

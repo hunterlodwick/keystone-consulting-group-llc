@@ -132,7 +132,7 @@ export const stateDetails: StateDetail[] = [
 ];
 export const stateGuides: Guide[] = stateDetails.map(s => ({
   slug: `${s.slug}-dual-pricing`, topic: 'payments', kind: 'state', legal: true,
-  title: `${s.name}: dual pricing and credit-card surcharge rules`, description: s.summary,
+  title: `Is dual pricing legal in ${s.name}?`, description: s.summary,
   answer: `Short answer: ${stateVerdict(s)} ${s.cashDetail} ${s.surchargeDetail} ${s.answer}`, sections: s.sections, sources: s.sources, faq: s.faq,
   related: ['dual-pricing-laws', 'surcharge-vs-cash-discount', 'surcharge-debit-cards', 'surcharge-notice'],
 }));

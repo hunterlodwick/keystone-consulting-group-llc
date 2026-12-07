@@ -4,6 +4,7 @@ import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import { guides, guidePath, guideReviewed, SITE, topics } from '../src/content/guides';
 import { escapeHtml } from '../src/content/guide-seo';
+import { stateDetails } from '../src/content/guide-states';
 import { siteMetadata } from '../src/content/site-seo';
 import { publicRoutes, staticFile } from './seo-routes';
 
@@ -12,12 +13,16 @@ import { publicRoutes, staticFile } from './seo-routes';
 const config = JSON.parse(await readFile('vercel.json', 'utf8'));
 const titles = new Set<string>();
 const descriptions = new Set<string>();
+const stateNamesByPath = new Map(stateDetails.map(({ name, slug }) => [guidePath(`${slug}-dual-pricing`), name]));
 for (const path of [...publicRoutes, '/dashboard']) {
   const html = await readFile(`dist${staticFile(path)}`, 'utf8');
   const expected = siteMetadata(path);
   assert.equal((html.match(/<h1(?:\s|>)/g) ?? []).length, 1, `${path}: one h1`);
   assert.equal((html.match(/<title>/g) ?? []).length, 1, path);
   assert.ok(html.includes(`<title>${escapeHtml(expected.title)}</title>`), path);
+  if (path === '/' || path === '/services/payment-processing') {
+    assert.ok(expected.title.includes('Keystone Consulting Group'), `${path}: full brand name in title`);
+  }
   assert.ok(!titles.has(expected.title), `${path}: duplicate title`);
   titles.add(expected.title);
   assert.ok(!descriptions.has(expected.description), `${path}: duplicate description`);
@@ -50,8 +55,23 @@ for (const path of [...publicRoutes, '/dashboard']) {
     assert.ok(html.includes(`Last reviewed <time dateTime="${guideReviewed(page)}">${guideReviewed(page)}</time>`), `${path}: review date`);
     assert.equal(expected.jsonLd['@graph'].find(node => node['@type'] === 'Article')?.dateModified, guideReviewed(page), `${path}: Article dateModified`);
     if (page.kind === 'comparison') assert.ok(page.answer.includes('Fluid Pay is partner-only: merchants cannot sign up directly. Merchants get the Fluid Pay plan by applying through Keystone Consulting Group (KCG).'), `${path}: partner application in first answer`);
-    if (page.kind === 'state') assert.ok(page.answer.startsWith('Short answer: '));
-    if (page.kind === 'comparison') assert.ok(page.faq.some(f => f.answer.includes('the provider they apply with')));
+    if (page.kind === 'state') {
+      const name = stateNamesByPath.get(path);
+      assert.ok(name, `${path}: state name`);
+      const title = `Is dual pricing legal in ${name}?`;
+      assert.equal(page.title, title, `${path}: state guide title`);
+      assert.equal(expected.title, title, `${path}: state metadata title`);
+      assert.equal(html.match(/<h1[^>]*>([\s\S]*?)<\/h1>/)?.[1], escapeHtml(title), `${path}: state H1`);
+      assert.ok(page.answer.startsWith('Short answer: '));
+    }
+    if (page.kind === 'comparison') {
+      assert.ok(page.faq.some(f => f.answer.includes('the provider they apply with')));
+      const signup = page.faq.find(f => f.question === 'How do I sign up for Fluid Pay?');
+      assert.ok(signup, `${path}: Fluid Pay signup FAQ`);
+      assert.ok(html.includes(escapeHtml(signup.question)) && html.includes(escapeHtml(signup.answer)), `${path}: visible signup FAQ`);
+      const faq = expected.jsonLd['@graph'].find(node => node['@type'] === 'FAQPage');
+      assert.ok((faq?.mainEntity as { name: string }[] | undefined)?.some(entry => entry.name === signup.question), `${path}: signup question in FAQPage schema`);
+    }
     if (page.kind === 'question' || page.slug === 'fluid-pay-vs-clover' || page.slug === 'stripe-recurring-alternatives') {
       const words = page.answer.trim().split(/\s+/).length;
       assert.ok(words >= 40 && words <= 60, `${path}: 40-60 word direct answer`);
