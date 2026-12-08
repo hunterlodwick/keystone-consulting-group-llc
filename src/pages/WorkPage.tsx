@@ -56,14 +56,25 @@ const PROJECTS = [
     isConfidential: false
   },
   {
-    name: "Prism Silks",
-    label: "Prism Silks",
-    url: "https://www.prismsilks.com",
-    domain: "prismsilks.com",
-    screenshot: "prism-silks",
-    desc: "A 25-year fabric shop paying $38,000 to $48,000 a year in platform fees. We built her a real storefront, one catalog brain under Etsy, eBay, and the new shop, and an assistant that answers what she used to retype by hand. Oversells stopped. Cards clear without the marketplace cut.",
-    tags: ["E-commerce", "Inventory Sync", "Payment Savings", "AI Assistant"],
-    icon: Scissors,
+    name: "Collective Covet",
+    label: "Collective Covet",
+    url: "https://www.collectivecovet.com",
+    domain: "collectivecovet.com",
+    screenshot: "collective-covet",
+    desc: "To book a tattoo with Vanessa, clients used to fill out a Google Form and message her on Instagram. Now they book on her Lehi studio site. They pay the deposit and send Vanessa the design details there, too.",
+    tags: ["Tattoo Studio", "Online Booking", "Deposits"],
+    icon: PenTool,
+    isConfidential: false
+  },
+  {
+    name: "Gill Signs",
+    label: "Gill Signs",
+    url: "https://gillsigns.com",
+    domain: "gillsigns.com",
+    screenshot: "gill-signs",
+    desc: "Debbie's family sign shop in Sedalia has been around nearly 40 years. Custom jobs vary too much to post prices. We built the site around a quote request, with a page for each service and a gallery of past jobs. The assistant answers customer questions, so nobody has to call in.",
+    tags: ["Signs & Graphics", "Quote Requests", "Site Assistant"],
+    icon: Signpost,
     isConfidential: false
   },
   {
@@ -75,6 +86,28 @@ const PROJECTS = [
     desc: "An online showroom for arcade machines and pinball. Shoppers can compare cabinet dimensions, power needs, and delivery details before choosing a machine.",
     tags: ["E-commerce", "Product Catalog", "Product Details"],
     icon: ShoppingCart,
+    isConfidential: false
+  },
+  {
+    name: "My Christmas Lights Installation",
+    label: "My Christmas Lights",
+    url: "https://mychristmaslightinstallation.com",
+    domain: "mychristmaslightinstallation.com",
+    screenshot: "my-christmas-lights",
+    desc: "Anthony wanted a site of his own for his seasonal Christmas lights business, separate from his window cleaning company. We built it so homeowners and businesses can rent a setup or use the lights they already own, then request a quote.",
+    tags: ["Holiday Lighting", "Seasonal Site", "Quote Requests"],
+    icon: Snowflake,
+    isConfidential: false
+  },
+  {
+    name: "Prism Silks",
+    label: "Prism Silks",
+    url: "https://www.prismsilks.com",
+    domain: "prismsilks.com",
+    screenshot: "prism-silks",
+    desc: "A 25-year fabric shop paying $38,000 to $48,000 a year in platform fees. We built her a real storefront, one catalog brain under Etsy, eBay, and the new shop, and an assistant that answers what she used to retype by hand. Oversells stopped. Cards clear without the marketplace cut.",
+    tags: ["E-commerce", "Inventory Sync", "Payment Savings", "AI Assistant"],
+    icon: Scissors,
     isConfidential: false
   },
   {
@@ -141,39 +174,6 @@ const PROJECTS = [
     desc: "When referrals aren't enough, this site makes cold prospects feel like they already know you. Clean design that earns trust before the first conversation ever happens.",
     tags: ["Professional Services", "Web Design"],
     icon: Mountain,
-    isConfidential: false
-  },
-  {
-    name: "Gill Signs",
-    label: "Gill Signs",
-    url: "https://gillsigns.com",
-    domain: "gillsigns.com",
-    screenshot: "gill-signs",
-    desc: "Debbie's family sign shop in Sedalia has been around nearly 40 years. Custom jobs vary too much to post prices. We built the site around a quote request, with a page for each service and a gallery of past jobs. The assistant answers customer questions, so nobody has to call in.",
-    tags: ["Signs & Graphics", "Quote Requests", "Site Assistant"],
-    icon: Signpost,
-    isConfidential: false
-  },
-  {
-    name: "Collective Covet",
-    label: "Collective Covet",
-    url: "https://www.collectivecovet.com",
-    domain: "collectivecovet.com",
-    screenshot: "collective-covet",
-    desc: "To book a tattoo with Vanessa, clients used to fill out a Google Form and message her on Instagram. Now they book on her Lehi studio site. They pay the deposit and send Vanessa the design details there, too.",
-    tags: ["Tattoo Studio", "Online Booking", "Deposits"],
-    icon: PenTool,
-    isConfidential: false
-  },
-  {
-    name: "My Christmas Lights Installation",
-    label: "My Christmas Lights",
-    url: "https://mychristmaslightinstallation.com",
-    domain: "mychristmaslightinstallation.com",
-    screenshot: "my-christmas-lights",
-    desc: "Anthony wanted a site of his own for his seasonal Christmas lights business, separate from his window cleaning company. We built it so homeowners and businesses can rent a setup or use the lights they already own, then request a quote.",
-    tags: ["Holiday Lighting", "Seasonal Site", "Quote Requests"],
-    icon: Snowflake,
     isConfidential: false
   },
   {
