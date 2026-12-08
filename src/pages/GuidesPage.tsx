@@ -1,7 +1,8 @@
+import { landingPages } from '../content/landing-pages';
 import { useEffect, useState } from 'react';
 import { ArrowRight, BookOpen, CheckCircle } from 'lucide-react';
 import { ContactForm } from '../App';
-import { guideBySlug, guidePath, guideReviewed, guides, topics, type Guide } from '../content/guides';
+import { guideBySlug, guidePath, guideReviewed, guides, topics, type Guide, type GuideTable } from '../content/guides';
 import { sources, type SourceId } from '../content/guide-sources';
 import { stateDetails, stateNames } from '../content/guide-states';
 import { hubDescription, hubTitle } from '../content/guide-seo';
@@ -16,8 +17,7 @@ export function GuideHead({ path }: { path: string }) {
     previous.forEach(node => node.remove());
     const template = document.createElement('template');
     const canonicalPath = path === '/privacy-policy' ? '/privacy' : path === '/terms-of-service' ? '/terms' : path;
-    try { template.innerHTML = siteMetadataMarkup(canonicalPath); }
-    catch { template.innerHTML = siteMetadataMarkup('/'); }
+    template.innerHTML = siteMetadataMarkup(canonicalPath);
     const nodes = [...template.content.children];
     nodes.forEach(node => document.head.append(node));
     return () => { nodes.forEach(node => node.remove()); previous.forEach(node => document.head.append(node)); };
@@ -55,16 +55,36 @@ function StateTable() {
     return <tr key={name}><th scope="row" data-label="State or district">{state ? <a href={guidePath(`${state.slug}-dual-pricing`)}>{name}</a> : name}</th><td data-label="Verified distinction or review status">{state ? <>{state.summary}<Citations ids={[state.sources[0]]} /></> : 'Not separately reviewed. Check current state law and acquirer requirements before implementation.'}</td></tr>;
   })}</tbody></table></div></section>;
 }
+function GuideTableView({ table, label, reviewed }: { table: GuideTable; label: string; reviewed?: string }) {
+  return <div className="guide-table-scroll" tabIndex={0} role="region" aria-label={label}>
+    <table>
+      {reviewed && <caption>{label}, as of <time dateTime={reviewed}>{reviewed}</time></caption>}
+      <thead><tr>{table.headings.map(heading => <th key={heading} scope="col">{heading}</th>)}
+        {table.rowSources && <th scope="col">Sources</th>}
+      </tr></thead>
+      <tbody>{table.rows.map(([name, ...cells], index) => <tr key={name}>
+        <th scope="row" data-label={table.headings[0]}>{table.rowLinks?.[name] ? <a href={table.rowLinks[name]}>{name}</a> : name}</th>
+        {cells.map((cell, i) => <td key={table.headings[i + 1]} data-label={table.headings[i + 1]}>{cell}</td>)}
+        {table.rowSources && <td data-label="Sources"><Citations ids={table.rowSources[index]} /></td>}
+      </tr>)}</tbody>
+    </table>
+  </div>;
+}
 const reviewDateFormat = new Intl.DateTimeFormat('en-US', { dateStyle: 'long', timeZone: 'UTC' });
 
 export default function GuidesPage({ path }: { path: string }) {
   const page = guideBySlug(path.replace(/^\/guides\//, ''));
+  const pathLinks = page ? landingPages.filter(landing => landing.links.some(link => link.href === path))
+    .map(landing => ({ href: landing.path, label: landing.label })) : [];
+  const topTable = page?.verdict && page.kind !== 'comparison' ? page.tables?.[0] : undefined;
   return <div className="guides-layout">
     <div className="guides-container">
       <nav aria-label="Breadcrumb" className="guide-breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span>{page ? <><a href="/guides">Guides</a>{page.kind !== 'pillar' && <><span aria-hidden="true">/</span><a href={guidePath(topics[page.topic].slug)}>{topics[page.topic].title}</a></>}<span aria-hidden="true">/</span><span aria-current="page">{page.title}</span></> : <span aria-current="page">Guides</span>}</nav>
       <header className="guide-hero">
         <div className="guide-eyebrow"><BookOpen size={16} aria-hidden="true" /> KCG field guide · Nationwide</div>
         <h1>{page?.title ?? hubTitle}</h1>
+        {page?.verdict && <div className="guide-verdict"><strong>{page.verdict}</strong></div>}
+        {topTable && <GuideTableView table={topTable} label={topTable.title} reviewed={guideReviewed(page)} />}
         <p className="guide-answer" data-answer-first={Boolean(page)}>{page?.answer ?? hubDescription}</p>
         <Cta />
         <div className="guide-meta">By Keystone Consulting Group <span aria-hidden="true">·</span> Last reviewed <time dateTime={guideReviewed(page)}>{guideReviewed(page)}</time></div>
@@ -77,14 +97,19 @@ export default function GuidesPage({ path }: { path: string }) {
       </> : <div className="guide-body-grid">
         <article className="guide-article">
           {page.legal && <aside className="guide-note"><strong>Not legal advice.</strong> This is general information from the linked sources, reviewed {reviewDateFormat.format(new Date(guideReviewed(page)))}. Laws and network rules can change. Have your legal adviser and acquirer review your actual pricing and checkout at each location before implementation.</aside>}
-          {page.kind === 'comparison' && <aside className="guide-note"><strong>As of Oct 2026, check current.</strong> Competitor details come from each provider’s public pricing page linked above. Features, eligibility, agreements, and fees vary. No comparative savings or performance guarantee is made.</aside>}
+          {page.kind === 'comparison' && !page.tables && <aside className="guide-note"><strong>As of Oct 2026, check current.</strong> Competitor details come from each provider’s public pricing page linked above. Check the features and eligibility for your account. Agreements and charges vary. No comparative savings or performance guarantee is made.</aside>}
           {page.stateTable && <StateVerdicts />}
-          {page.table && <div className="guide-table-scroll" tabIndex={0} role="region" aria-label={page.kind === 'comparison' ? 'Provider comparison' : 'Migration comparison'}><table><thead><tr>{page.table.headings.map(h => <th key={h} scope="col">{h}</th>)}</tr></thead><tbody>{page.table.rows.map(row => <tr key={row[0]}>{row.map((cell, i) => i === 0 ? <th key={i} scope="row" data-label={page.table!.headings[i]}>{cell}</th> : <td key={i} data-label={page.table!.headings[i]}>{cell}</td>)}</tr>)}</tbody></table></div>}
+          {page.table && <GuideTableView table={page.table} label={page.kind === 'comparison' ? 'Provider comparison' : 'Migration comparison'} />}
+          {page.tables?.filter(table => table !== topTable).map(table => <div key={table.title}>
+            <GuideTableView table={table} label={table.title} reviewed={guideReviewed(page)} />
+          </div>)}
           {page.sections.map((section, i) => <div key={section.heading}><section id={`section-${i + 1}`} className="guide-section"><h2>{section.heading}</h2><p>{section.body}</p>{section.bullets && <ul>{section.bullets.map(b => <li key={b}>{b}</li>)}</ul>}<Citations ids={section.sources ?? []} /></section>{i === 1 && <Cta inline />}</div>)}
           {page.stateTable && <StateTable />}
           {page.kind === 'pillar' && <section className="guide-section"><h2>Questions to explore next</h2><ul className="guide-question-list">{guides.filter(g => g.topic === page.topic && g.kind === 'question').map(g => <li key={g.slug}><a href={guidePath(g.slug)}>{g.title} <ArrowRight size={16} aria-hidden="true" /></a></li>)}</ul></section>}
           <section id="faq" className="guide-section"><h2>Frequently asked questions</h2>{page.faq.map(f => <details key={f.question} className="guide-faq" open><summary>{f.question}</summary><p>{f.answer}</p></details>)}</section>
-          <section className="guide-section"><h2>Related reading</h2><ul className="guide-question-list">{page.related.map(slug => { const related = guideBySlug(slug)!; return <li key={slug}><a href={guidePath(slug)}>{related.title} <ArrowRight size={16} aria-hidden="true" /></a></li>; })}</ul></section>
+          <section className="guide-section"><h2>Related reading</h2><ul className="guide-question-list">{page.related.map(slug => { const related = guideBySlug(slug)!; return <li key={slug}><a href={guidePath(slug)}>{page.relatedLabels?.[slug] ?? related.title} <ArrowRight size={16} aria-hidden="true" /></a></li>; })}{[...(page.links ?? []), ...pathLinks].map(link =>
+            <li key={link.href}><a href={link.href}>{link.label} <ArrowRight size={16} aria-hidden="true" /></a></li>
+          )}</ul></section>
         </article>
         <aside className="guide-sidebar"><div className="guide-sidebar-inner"><span className="guide-eyebrow">In this guide</span><nav aria-label="On this page">{page.sections.map((section, i) => <a key={section.heading} href={`#section-${i + 1}`}>{section.heading}</a>)}<a href="#faq">Frequently asked questions</a></nav><div className="guide-sidebar-service"><CheckCircle size={22} aria-hidden="true" /><h2>Put the answer to work.</h2><p>Talk through the details for your business.</p><a href={topics[page.topic].service}>Explore KCG services <ArrowRight size={15} aria-hidden="true" /></a></div></div></aside>
       </div>}

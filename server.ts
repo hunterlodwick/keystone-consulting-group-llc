@@ -1,5 +1,6 @@
 import express from 'express';
 import { createServer as createViteServer } from 'vite';
+import { publicRoutes, staticFile } from './scripts/seo-routes';
 
 async function startServer() {
   const app = express();
@@ -54,10 +55,17 @@ async function startServer() {
     app.use(vite.middlewares);
   } else {
     // Serve static files in production
-    app.use(express.static('dist'));
-    // SPA fallback: serve index.html for all non-API routes
+    app.use(express.static('dist', { redirect: false }));
+    app.get('/privacy-policy', (_req, res) => res.redirect(308, '/privacy'));
+    app.get('/terms-of-service', (_req, res) => res.redirect(308, '/terms'));
+    for (const path of [...publicRoutes, '/dashboard']) {
+      app.get(path, (_req, res) => {
+        if (path === '/dashboard') res.set('X-Robots-Tag', 'noindex');
+        res.sendFile(staticFile(path).slice(1), { root: 'dist' });
+      });
+    }
     app.get('*', (_req, res) => {
-      res.sendFile('index.html', { root: 'dist' });
+      res.status(404).sendFile('404.html', { root: 'dist' });
     });
   }
 

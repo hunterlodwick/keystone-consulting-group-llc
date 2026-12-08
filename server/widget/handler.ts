@@ -69,7 +69,7 @@ export function createWidgetHandler(options: { env?: NodeJS.ProcessEnv; redis?: 
     if (method === 'GET') {
       let ready = false;
       if (config.hosted || config.lead) try { ready = await store.ready(); } catch { /* fail closed */ }
-      return send(res,200,{mode:'extractive',available:availablePassages().length === 254,
+      return send(res,200,{mode:'extractive',available:availablePassages().length === 264,
         hosted:{enabled:config.hosted,available:config.hosted && ready},leadBrief:false,leadDelivery:config.lead && ready,contactHref:CONTACT});
     }
     if (!sameOrigin(req)) return fail(res,403,'forbidden_origin','Requests must come from this site.');

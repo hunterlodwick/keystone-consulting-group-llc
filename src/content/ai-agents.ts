@@ -71,9 +71,9 @@ export const AI_AGENTS: AgentPage[] = [
     path: '/services/openai-dot',
     name: 'dots',
     maker: 'OpenAI',
-    eyebrow: 'Always-on follow-through',
+    eyebrow: 'Ongoing work',
     jobLine: 'Keeps chasing open work across connected apps until a named person decides.',
-    title: 'OpenAI dots for Always-On Follow-Through',
+    title: 'OpenAI dots for Ongoing Work',
     description:
       'A dot is an always-on assistant in ChatGPT with its own cloud computer and the apps you choose to connect. It keeps working between conversations, prepares the next packet, and stops for your rules before money moves or messages leave draft.',
     markSrc: '/images/agents/openai-dots-mark.svg',
@@ -142,7 +142,7 @@ export const AI_AGENTS: AgentPage[] = [
       },
     ],
     connectorCaveat:
-      'Dots can research, draft, and keep scheduled checks running, but permission to read is not permission to change or send. Asking for a draft does not authorize sending it. KCG does not invent equal send or CRM-write ability across every app you name.',
+      'Dots can research and draft material and keep scheduled checks running, but permission to read is not permission to change or send. Asking for a draft does not authorize sending it. KCG does not invent equal send or CRM-write ability across every app you name.',
     scenarios: [
       {
         title: 'Approved quote buried in email',
@@ -236,7 +236,7 @@ export const AI_AGENTS: AgentPage[] = [
       'Waitlist and plan eligibility checks for Pro, Max, or Ultra in supported regions',
       'Connector selection from tools your business already uses, with least-privilege defaults',
       'Brief preferences: what counts as urgent, who gets messaged, and how often Duet should check',
-      'Approval gates so outbound sends, payments, signatures, and deletes wait for a named person',
+      'Approval gates so outbound messages and payments, as well as signatures or deletions wait for a named person',
       'A written map of which decisions stay with the owner versus background prep work',
     ],
     takeaways: [
@@ -283,9 +283,9 @@ export const AI_AGENTS: AgentPage[] = [
       {
         name: 'DocuSign, Canva, Shopify, LinkedIn, Slack',
         mode: 'native',
-        timeRework: 'Keeps signatures, creative, store, and channel prep in one brief instead of four logins.',
+        timeRework: 'Keeps signatures and creative work in the same brief as store and channel preparation.',
         input: 'Only the connectors required for the first job.',
-        output: 'Prepared docs, creative, store, or channel drafts. Publish, send, sign, and delete stay behind approval.',
+        output: 'Prepared docs, creative, store, or channel drafts. Publishing and sending require approval, as do signatures and deletions.',
       },
       {
         name: 'Specialty CRM or field tools without a Duet connector',
@@ -328,7 +328,7 @@ export const AI_AGENTS: AgentPage[] = [
       {
         title: 'Payroll prep in Gusto',
         industry: 'Small retail / multi-location',
-        problem: 'Payroll eats owner hours gathering hours, bonuses, and reimbursements before the run.',
+        problem: 'Payroll eats owner hours checking hours and collecting bonus and reimbursement details before the run.',
         input: 'Connected Gusto plus the approved hours and exception notes for the period.',
         draft: 'Filled payroll package ready for review, with open questions flagged.',
         humanDecision: 'Owner confirms pay amounts and approves the run. Duet does not move money without confirmation.',
@@ -509,7 +509,7 @@ export const AI_AGENTS: AgentPage[] = [
       'Grok Bot needs an eligible plan and tool access. Team and Enterprise setups differ from an individual seat.',
       'Bots can take initiative, so review settings and narrow account access matter more than clever prompts.',
       'Teaching a task helps repeatability, but a bad demo teaches a bad routine. KCG records the steps before the Bot runs alone.',
-      'Slack, Teams, and meeting join are optional interfaces. We only enable what the team will actually use.',
+      'Slack and Teams are optional, as is joining meetings. We only enable what the team will actually use.',
       'KCG does not install Bots into production accounts during a sales walkthrough.',
     ],
     reviewer:
@@ -529,7 +529,7 @@ export const AI_AGENTS: AgentPage[] = [
     jobLine: 'Drafts replies and content from the channels you already run, then waits before publish, send, or spend.',
     title: 'Meta Muse for Messaging and Content You Still Approve',
     description:
-      'Muse for Small Business is Meta\'s agent for running a business with tools you already use, including professional Instagram, Facebook Pages, Meta ad accounts, and connectors such as Canva, Shopify, and Klaviyo. Per Meta, nothing publishes, sends, or spends without your approval.',
+      'Muse for Small Business is Meta\'s agent for running a business with tools you already use, including professional Instagram, Facebook Pages, Meta ad accounts, and connectors for tools including Canva and Shopify or Klaviyo. Per Meta, nothing publishes, sends, or spends without your approval.',
     markSrc: '/images/agents/muse-app-icon.svg',
     markAlt: 'Official Muse for Small Business app icon',
     ownerRequests: [
@@ -542,27 +542,27 @@ export const AI_AGENTS: AgentPage[] = [
     configures: [
       'Muse business connectors for the channels and commerce tools you already run',
       'Brand voice and inventory sources the offer or reply draft is allowed to read',
-      'Publish, send, and spend locks that require owner approval every time',
+      'Owner approval required for publishing and sending as well as spending',
       'A Canva-connected draft path when creative needs to stay editable in tools you own',
-      'A messaging-and-content checklist covering stock, price floor, claims, and named reviewer',
+      'A messaging-and-content checklist covering stock and the price floor along with claims and the assigned reviewer',
     ],
     takeaways: [
       'Muse connected only to the accounts the owner names',
-      'Approval settings confirmed so publish, send, and spend stay blocked without review',
+      'Approval settings confirmed for publishing and sending as well as spending',
       'One messaging or content workflow that starts from real channels and stock, not a generic promo template',
       'Editable Canva draft when that connector is in scope',
     ],
     onboarding: [
       'Confirm US or Canada availability and that the owner is 18+',
-      'Connect only the social, commerce, and creative accounts named in scope',
+      'Connect the named social and commerce accounts plus any named creative accounts',
       'Set brand voice, inventory source, and price floor for offer drafts',
-      'Verify publish, send, and spend remain blocked until owner approval',
+      'Verify that publishing and sending require owner approval, and check the same for spending',
       'Run one messaging or weekend-offer dry-run that stops before go-live',
     ],
     deliverables: [
       'Connector inventory the owner approved',
       'Brand voice and inventory source sheet',
-      'Publish, send, and spend approval checklist',
+      'Approval checklist for publishing and sending, plus spending',
       'One messaging or content workflow with a reviewed draft path',
     ],
     connectors: [
@@ -588,7 +588,7 @@ export const AI_AGENTS: AgentPage[] = [
         output: 'Offer drafts, campaign plans, or performance reads. Spend and customer sends still wait for approval.',
       },
       {
-        name: 'HighLevel, Notion, Slack, Zoom, and other listed Muse connectors',
+        name: 'HighLevel and Notion, Slack and Zoom, plus other listed Muse connectors',
         mode: 'native',
         timeRework: 'Pulls the owner\'s existing ops and messaging tools into one reviewable packet.',
         input: 'Only the connectors named in scope.',
@@ -636,7 +636,7 @@ export const AI_AGENTS: AgentPage[] = [
         title: 'Sales and campaign read for next week',
         industry: 'Local e-commerce',
         problem: 'The owner wants a growth plan but cannot pull sales, ads, and social into one view.',
-        input: 'Connected sales, campaign, and social sources Muse is allowed to read.',
+        input: 'Connected sales and campaign sources plus social accounts Muse is allowed to read.',
         draft: 'Short growth plan with flagged expenses and suggested content or ad changes in draft.',
         humanDecision: 'Owner accepts, edits, or rejects the plan. Ad spend still needs explicit approval.',
         businessBenefit: 'Planning starts from actual channel data without auto-spend.',
@@ -645,7 +645,7 @@ export const AI_AGENTS: AgentPage[] = [
     fit: [
       'You operate in the US or Canada, are 18+, and already run Meta business channels you want connected.',
       'The first job is customer messaging, offers, or content that can wait for owner approval.',
-      'You will keep publish, send, and spend behind a named owner every time.',
+      'A named owner approves publishing, sending or spending each time.',
     ],
     poorFit: [
       'You need availability outside Meta\'s current US and Canada rollout.',
@@ -667,7 +667,7 @@ export const AI_AGENTS: AgentPage[] = [
       'No live ad account work happens in a sales demo. Configuration waits for your go-ahead.',
     ],
     reviewer:
-      'Meta states that nothing publishes, sends, or spends without approval. Your named owner is the reviewer for every customer reply, offer, and content set before it leaves draft.',
+      'Meta states that nothing publishes, sends, or spends without approval. The named owner reviews every customer reply and offer as well as each content draft.',
     cta: 'Talk through a Muse messaging workflow',
     sources: [
       { label: 'Meta Newsroom: Muse for Small Business', url: 'https://about.fb.com/news/2026/09/introducing-muse-small-business/' },

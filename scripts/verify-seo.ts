@@ -1,3 +1,6 @@
+import { landingPages } from '../src/content/landing-pages';
+import { brandTitle } from '../src/content/organization';
+import { aboutFaq } from '../src/content/about';
 import { isContentDate, sitemapEntries } from './sitemap-dates';
 import { paymentProcessingAnswer, paymentProcessingFaq, paymentProcessingGuides } from '../src/content/payment-processing';
 import assert from 'node:assert/strict';
@@ -14,9 +17,20 @@ const config = JSON.parse(await readFile('vercel.json', 'utf8'));
 const titles = new Set<string>();
 const descriptions = new Set<string>();
 const stateNamesByPath = new Map(stateDetails.map(({ name, slug }) => [guidePath(`${slug}-dual-pricing`), name]));
+function verifyImages(html: string, path: string) {
+  for (const image of html.matchAll(/<img\b[^>]*>/g)) {
+    const alt = image[0].match(/\salt="([^"]*)"/)?.[1];
+    assert.ok(alt !== undefined && (alt.trim() || (alt === '' && /\saria-hidden="true"/.test(image[0]))), `${path}: invalid image alt in ${image[0]}`);
+  }
+}
+
 for (const path of [...publicRoutes, '/dashboard']) {
   const html = await readFile(`dist${staticFile(path)}`, 'utf8');
   const expected = siteMetadata(path);
+  verifyImages(html, path);
+  assert.match(html.match(/<header\b[\s\S]*?<\/header>/)?.[0] ?? '', /href="\/guides"/, `${path}: header must link to guides`);
+  assert.ok(expected.title.length >= 30 && expected.title.length <= 60, `${path}: title length`);
+  assert.match(expected.title, /Keystone Consulting Group|\bKCG\b/, `${path}: title brand`);
   assert.equal((html.match(/<h1(?:\s|>)/g) ?? []).length, 1, `${path}: one h1`);
   assert.equal((html.match(/<title>/g) ?? []).length, 1, path);
   assert.ok(html.includes(`<title>${escapeHtml(expected.title)}</title>`), path);
@@ -52,8 +66,8 @@ for (const path of [...publicRoutes, '/dashboard']) {
     assert.deepEqual(organization?.alternateName, ['KCG', 'Keystone Consulting Group LLC'], `${path}: organization alternate names`);
   }
   assert.equal(html.includes('<meta name="robots" content="noindex"'), path === '/dashboard', path);
-  const rewrite = config.rewrites.find((r: { source: string }) => r.source === path || r.source === '/(.*)');
-  assert.equal(rewrite?.destination, staticFile(path), `${path}: exact rewrite before fallback`);
+  const rewrite = config.rewrites.find((r: { source: string }) => r.source === path);
+  assert.equal(rewrite?.destination, staticFile(path), `${path}: exact rewrite`);
   assert.match(html, /<script[^>]+type="module"[^>]+src="\/assets\//, `${path}: client entry retained`);
   const page = guides.find(g => guidePath(g.slug) === path);
   if (page) {
@@ -69,12 +83,12 @@ for (const path of [...publicRoutes, '/dashboard']) {
       assert.ok(name, `${path}: state name`);
       const title = `Is dual pricing legal in ${name}?`;
       assert.equal(page.title, title, `${path}: state guide title`);
-      assert.equal(expected.title, `${title} 2026 Guide | KCG`, `${path}: state metadata title`);
+      assert.equal(expected.title, brandTitle(`${title} 2026 Guide`), `${path}: state metadata title`);
       assert.ok(expected.title.length >= 48 && expected.title.length <= 60, `${path}: state title length`);
       assert.ok(expected.description.length >= 150 && expected.description.length <= 160, `${path}: state description length`);
       assert.equal(page.faq[0]?.question, page.title, `${path}: first FAQ question`);
       assert.equal(html.match(/<h1[^>]*>([\s\S]*?)<\/h1>/)?.[1], escapeHtml(page.title), `${path}: state H1`);
-      assert.ok(page.answer.startsWith('Short answer: '));
+      assert.ok(page.verdict || page.answer.startsWith('Short answer: '));
     }
     if (page.kind === 'comparison') {
       assert.ok(page.faq.some(f => f.answer.includes('the provider they apply with')));
@@ -89,6 +103,15 @@ for (const path of [...publicRoutes, '/dashboard']) {
       assert.ok(words >= 40 && words <= 60, `${path}: 40-60 word direct answer`);
     }
     assert.ok(!JSON.stringify(page).includes('—'));
+  }
+  const landing = landingPages.find(page => page.path === path);
+  if (landing) {
+    assert.ok(expected.title.length >= 50 && expected.description.length >= 150 && expected.description.length <= 160, path);
+    assert.ok(html.includes(escapeHtml(landing.opening)), `${path}: visible opening`);
+    for (const type of ['Service', 'BreadcrumbList', 'FAQPage']) {
+      assert.ok(jsonLd['@graph'].some(node => node['@type'] === type), `${path}: ${type} schema`);
+    }
+    for (const item of landing.faq) assert.ok(html.includes(escapeHtml(item.question)) && html.includes(escapeHtml(item.answer)), path);
   }
   if (path === '/services/payment-processing') {
     const words = paymentProcessingAnswer.trim().split(/\s+/).length;
@@ -110,11 +133,20 @@ for (const path of [...publicRoutes, '/dashboard']) {
     assert.ok(!JSON.stringify([paymentProcessingAnswer, paymentProcessingFaq]).includes('—'));
   }
   if (path === '/') {
-    // The live slim homepage header does not include Guides; main and footer do.
     for (const tag of ['main', 'footer']) {
       assert.ok(html.match(new RegExp(`<${tag}[\\s\\S]*?</${tag}>`))?.[0].includes('href="/guides"'), `${tag}: guide link`);
     }
     assert.ok(expected.jsonLd['@graph'].some(g => g['@type'] === 'ProfessionalService'));
+  }
+  if (path === '/about') {
+    assert.ok(expected.description.length >= 150 && expected.description.length <= 160);
+    for (const type of ['AboutPage', 'BreadcrumbList', 'FAQPage']) {
+      assert.ok(jsonLd['@graph'].some(node => node['@type'] === type), `About schema: ${type}`);
+    }
+    assert.equal(jsonLd['@graph'].filter(node => node['@type'] === 'Person').length, 2);
+    for (const { question, answer } of aboutFaq) {
+      assert.ok(html.includes(escapeHtml(question)) && html.includes(escapeHtml(answer)));
+    }
   }
   if (path === '/guides') {
     const list = expected.jsonLd['@graph'].find(g => g['@type'] === 'ItemList');
@@ -122,6 +154,13 @@ for (const path of [...publicRoutes, '/dashboard']) {
     assert.deepEqual((list.itemListElement as { url: string }[]).map(item => item.url), guides.map(g => SITE + guidePath(g.slug)));
   }
 }
+const notFound = await readFile('dist/404.html', 'utf8');
+verifyImages(notFound, '/404');
+assert.ok(notFound.includes(`<title>${brandTitle('Page not found')}</title>`));
+assert.match(notFound, /<h1>Page not found<\/h1>/);
+assert.match(notFound, /<meta name="robots" content="noindex"/);
+assert.doesNotMatch(notFound, /rel="canonical"/);
+assert.match(notFound.match(/<header\b[\s\S]*?<\/header>/)?.[0] ?? '', /href="\/guides"/);
 const shareJpeg = await readFile('dist/images/keystone-share-v1.jpg');
 assert.equal(shareJpeg.subarray(0, 3).toString('hex'), 'ffd8ff', 'branded share image is a built JPEG');
 const sitemap = await readFile('dist/sitemap.xml', 'utf8');
@@ -139,12 +178,16 @@ const home = await readFile('dist/index.html', 'utf8');
 assert.notEqual(pricing.match(/<h1[^>]*>[\s\S]*?<\/h1>/)?.[0], home.match(/<h1[^>]*>[\s\S]*?<\/h1>/)?.[0]);
 assert.ok(pricing.includes('$30/month') && pricing.includes('not an all-in processing claim'));
 const llms = await readFile('dist/llms.txt', 'utf8');
+assert.ok(llms.includes(SITE + '/about'));
+for (const path of [...landingPages.map(page => page.path), '/guides/stop-paying-credit-card-processing-fees']) {
+  assert.ok(llms.includes(SITE + path), `${path}: llms link`);
+}
 const hub = await readFile(`dist${staticFile('/guides')}`, 'utf8');
 for (const slug of ['cash-discount-for-restaurants', 'choose-merchant-services-consultant', 'ai-websites-for-local-businesses', 'zero-fee-processing']) {
   const page = guides.find(g => g.slug === slug)!;
   assert.ok(page, `${slug}: buyer question exists`);
   assert.ok(page.sections.length >= 3 && page.sections.length <= 5, `${slug}: section count`);
-  assert.ok(page.sections[0].bullets?.length, `${slug}: opening checklist`);
+  assert.ok(page.tables?.length || page.sections[0].bullets?.length, `${slug}: opening checklist`);
   assert.ok(llms.includes(SITE + guidePath(slug)), `${slug}: llms link`);
   assert.ok(hub.includes(`href="${guidePath(slug)}"`), `${slug}: hub link`);
   const pillar = await readFile(`dist${staticFile(guidePath(topics[page.topic].slug))}`, 'utf8');

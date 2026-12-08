@@ -107,13 +107,13 @@ export const INDUSTRY_LANDING_PAGES: Record<string, any> = {
       { title: 'Customer Loyalty Programs', desc: 'Weekly specials only work if the right people see them. Digital rewards based on what they already buy bring them back for the next trip.', icon: Star },
     ],
     features: [
-      { title: 'Process $100K+/Month at Wholesale Rates', desc: 'Your volume is leverage. We make sure you use it. Transparent interchange-plus, no bundled tricks that hide what you\'re really paying.', icon: TrendingUp },
+      { title: 'Process $100K+/Month at Wholesale Rates', desc: 'We review your processing volume when comparing rates. Transparent interchange-plus, no bundled tricks that hide what you\'re really paying.', icon: TrendingUp },
       { title: 'Inventory Sync Across Every Register', desc: 'Every scan updates the count. Know what\'s low, what\'s flying, and what\'s dying across every lane and department before the truck arrives.', icon: Database },
       { title: 'Multi-Lane & Multi-Department Reporting', desc: 'See which departments make money and which burn it. Staff and layout decisions stop being gut calls when the numbers are this clear.', icon: PieChart },
     ],
-    benefits: ['True wholesale rates, not bundled fluff', 'Checkout cleared in under two seconds', 'Inventory you can trust by the hour', 'EBT and SNAP without the headache', 'Reports by lane, hour, and department', 'Self-checkout that still catches shrink', 'Vendors tied into the same system', 'Shrink spotted before it becomes a write-off'],
+    benefits: ['True wholesale rates, not bundled fluff', 'Checkout cleared in under two seconds', 'Inventory you can trust by the hour', 'EBT and SNAP without the headache', 'Hourly reports by lane and department', 'Self-checkout that still catches shrink', 'Vendors tied into the same system', 'Shrink spotted before it becomes a write-off'],
     painPoints: ['2.5%+ fees chewing through already-thin grocery margins', 'Checkout lines long enough that shoppers bail mid-cart', 'Blind spots in inventory that show up as overstock and shrink'],
-    solutions: ['Interchange-plus typically cuts fees 30-50% versus bundled rates', 'EMV and contactless terminals that finish in under two seconds', 'POS that syncs inventory, vendors, and reorder points in real time'],
+    solutions: ['Interchange-plus typically cuts fees 30-50% versus bundled rates', 'EMV and contactless terminals that finish in under two seconds', 'POS with real-time inventory syncing and support for vendors and reorder points'],
     calculatorDefault: 120000,
   },
 
@@ -130,7 +130,7 @@ export const INDUSTRY_LANDING_PAGES: Record<string, any> = {
       { title: 'Recurring & Subscription Billing', desc: 'Membership and concierge practices live on predictable cash. Automatic billing means fewer awkward front-desk conversations and fewer missed months.', icon: Calendar },
       { title: 'Online Payment Portal', desc: 'Patients who can pay from the couch pay sooner. Fewer front-desk bottlenecks, fewer billing calls, cash in faster.', icon: Globe },
       { title: 'Practice Website & SEO', desc: 'New patients search locally before they call. A site with booking and strong local SEO fills the schedule with people already looking for care.', icon: Search },
-      { title: 'Custom Patient CRM', desc: 'Reminders, referrals, and follow-ups stop living in sticky notes. A CRM built for how a practice actually runs keeps the pipeline warm.', icon: LayoutDashboard },
+      { title: 'Custom Patient CRM', desc: 'Keep referrals in the CRM alongside reminders and follow-ups. A CRM built for how a practice actually runs keeps the pipeline warm.', icon: LayoutDashboard },
     ],
     features: [
       { title: 'Zero-Touch Patient Payments', desc: 'Tap at check-in, text-to-pay for balances, automated copays. Patients feel taken care of. Your front desk stops drowning in payment chatter.', icon: Smartphone },
@@ -139,7 +139,7 @@ export const INDUSTRY_LANDING_PAGES: Record<string, any> = {
     ],
     benefits: ['Hardware that stays PCI-safe', 'Encryption so card numbers never touch your system', 'Financing that pays you in full today', 'Recurring billing for memberships', 'Patients paying online on their schedule', 'Reminders that cut no-shows', 'Payments syncing with your practice software', 'Data handling that respects HIPAA expectations'],
     painPoints: ['Processing costs eating into already-thin reimbursements', 'Patients confused or annoyed by how hard it is to pay', 'Old systems that keep you up at night on compliance'],
-    solutions: ['Clear interchange-plus pricing with no surprise surcharges', 'Contactless, mobile, and text-to-pay that patients actually use', 'PCI-compliant hardware with encryption and tokenization baked in'],
+    solutions: ['Clear interchange-plus pricing with no surprise surcharges', 'Contactless and mobile payments, including text-to-pay', 'PCI-compliant hardware with encryption and tokenization baked in'],
     calculatorDefault: 35000,
   },
 
@@ -172,14 +172,14 @@ export const INDUSTRY_LANDING_PAGES: Record<string, any> = {
   'salons': {
     title: 'Salons & Spas',
     headline: 'Keep Every Dollar From Every Appointment.',
-    subheadline: 'A $150 color shouldn\'t lose $4 to fees. Modern terminals, gift cards, deposits, and retention tools that match the experience you already deliver in the chair.',
+    subheadline: 'A $150 color shouldn\'t lose $4 to fees. Modern terminals, deposits and gift cards with tools for retaining customers that match the experience you already deliver in the chair.',
     badge: 'Salon & Spa Solutions',
     heroImage: '/images/industries/salons.jpg',
     heroImageAlt: 'Empty upscale salon interior with warm lighting',
     solutionCards: [
       { title: 'Zero-Fee Processing', desc: 'Edge means you keep 100% of every service. On a $150 color and cut, that\'s $4.35 that used to vanish and now stays yours.', icon: DollarSign },
       { title: 'Sleek Smart Terminals', desc: 'Your space looks intentional. Your checkout should too. Modern tap-and-chip terminals that don\'t clash with the brand you built.', icon: Smartphone },
-      { title: 'Gift Cards & Memberships', desc: 'Holiday traffic and memberships are recurring revenue waiting to happen. Sell, track, and redeem without a separate clunky system.', icon: Star },
+      { title: 'Gift Cards & Memberships', desc: 'Holiday traffic and memberships are recurring revenue waiting to happen. Sell and redeem gift cards in the same system that tracks them.', icon: Star },
       { title: 'Appointment-Based Payments', desc: 'Deposits at booking stop no-shows. Balance at checkout. Text receipt after. One flow tied to the appointment, not a pile of sticky notes.', icon: Calendar },
       { title: 'Salon Website & Booking', desc: 'New clients judge you online before they ever sit in the chair. Booking, menus, stylist profiles, and galleries that fill the calendar.', icon: Code },
       { title: 'Client Retention CRM', desc: 'Know their color formula, last visit, and favorite product. Rebooking reminders and birthday offers bring them back before they book elsewhere.', icon: Users },
@@ -191,7 +191,7 @@ export const INDUSTRY_LANDING_PAGES: Record<string, any> = {
     ],
     benefits: ['Keep 100% of every service payment', 'Hardware that looks like it belongs', 'Gift cards clients actually buy', 'Deposits that protect your chair time', 'Tip prompts that raise the average', 'Online booking that fills gaps', 'Client preferences remembered', 'Retail inventory that doesn\'t run dry'],
     painPoints: ['$800+ a month in fees disappearing from service revenue', 'A terminal that looks cheap next to the space you invested in', 'No clean way to sell gift cards, memberships, or retail'],
-    solutions: ['Edge keeps 100% of every service payment in your pocket', 'Sleek smart terminals you\'re not embarrassed to put on the desk', 'Gift cards, memberships, and retail POS with inventory in one place'],
+    solutions: ['Edge keeps 100% of every service payment in your pocket', 'Sleek smart terminals you\'re not embarrassed to put on the desk', 'Retail POS with inventory tracking, gift cards and memberships in one place'],
     calculatorDefault: 20000,
   },
 
@@ -205,7 +205,7 @@ export const INDUSTRY_LANDING_PAGES: Record<string, any> = {
     solutionCards: [
       { title: 'Zero Fees on Big Tickets', desc: 'On a $2,000 transmission job, $60+ used to vanish into fees. Edge eliminates that. You keep the whole ticket.', icon: DollarSign },
       { title: 'Consumer Financing', desc: '\"I can\'t pay that today\" becomes \"$125 a month works.\" You get paid in full immediately. They get the repair they need.', icon: Banknote },
-      { title: 'Shop Management Integration', desc: 'Estimates, invoices, and payments in one flow with Mitchell, ShopWare, and the tools you already live in. Less double entry, fewer mistakes.', icon: Settings },
+      { title: 'Shop Management Integration', desc: 'Turn estimates into invoices and collect payments in one flow with Mitchell, ShopWare, and the tools you already live in. Less double entry, fewer mistakes.', icon: Settings },
       { title: 'Text-to-Pay Invoicing', desc: 'Send the estimate by text. They approve. They pay. No phone tag, no paper on the counter, no chasing a check next week.', icon: MessageSquare },
       { title: 'Shop Website & Local SEO', desc: 'Drivers search \"auto repair near me\" with a broken car and a short fuse. Show up first, look trustworthy, and take the appointment request online.', icon: Search },
       { title: 'Fleet & B2B Invoicing', desc: 'Fleet accounts want monthly invoices and clean PO tracking. Level 2/3 processing also drops the rate on those corporate cards.', icon: Truck },
@@ -230,7 +230,7 @@ export const INDUSTRY_LANDING_PAGES: Record<string, any> = {
     heroImageAlt: 'Gas station at night with atmospheric lighting',
     solutionCards: [
       { title: 'Outdoor EMV Compliance', desc: 'Fraud liability at the pump is a nightmare you don\'t want. EMV-ready outdoor terminals shift that risk off your station.', icon: Shield },
-      { title: 'Unified Fuel + C-Store POS', desc: 'Two systems means blind spots. One dashboard for pumps, inventory, lottery, and tobacco so you finally see the whole station.', icon: MonitorSmartphone },
+      { title: 'Unified Fuel + C-Store POS', desc: 'Two systems means blind spots. See pumps and inventory in one dashboard with lottery and tobacco sales.', icon: MonitorSmartphone },
       { title: 'Interchange-Plus Fuel Pricing', desc: 'At $150K a month in fuel, 0.1% is $150. True interchange with a thin markup protects what little margin fuel leaves you.', icon: Percent },
       { title: 'Loyalty & Fuel Rewards', desc: 'Cents off per gallon and c-store incentives turn one-time fill-ups into a habit. Digital loyalty that brings them back next week.', icon: Star },
       { title: 'Fleet Card Acceptance', desc: 'Commercial drivers bring volume. WEX, Voyager, and Level 3 capture keep those fleet cards accepted and the rates optimized.', icon: Truck },
@@ -239,7 +239,7 @@ export const INDUSTRY_LANDING_PAGES: Record<string, any> = {
     features: [
       { title: 'Pump-to-POS Integration', desc: 'Fuel sales flow into the same system as the store. Volume by grade, tank levels, and reconciliation without stitching two reports together.', icon: Database },
       { title: 'Fraud Protection at the Pump', desc: 'Chip reading plus velocity limits and alerts stop the counterfeit-card hits that used to show up as ugly chargebacks days later.', icon: Lock },
-      { title: 'C-Store Inventory & Margin Tracking', desc: 'Know your margin on tobacco, snacks, drinks, and lottery by SKU. Stock what sells. Stop guessing from the back room.', icon: PieChart },
+      { title: 'C-Store Inventory & Margin Tracking', desc: 'Check margins by SKU for lottery and tobacco as well as snacks and drinks. Stock what sells. Stop guessing from the back room.', icon: PieChart },
     ],
     benefits: ['EMV-ready terminals at the pump', 'Fuel and c-store on one POS', 'True interchange-plus on fuel volume', 'Fleet cards accepted the right way', 'Rewards that bring drivers back', 'Tank levels you can see in real time', 'C-store inventory down to the SKU', 'Fraud protection where it matters most'],
     painPoints: ['EMV deadlines turning pump fraud into your liability', 'Separate fuel and store systems hiding what\'s really happening', 'Interchange fees wiping out already-thin fuel margins'],
@@ -259,16 +259,16 @@ export const INDUSTRY_LANDING_PAGES: Record<string, any> = {
       { title: 'Competitive High-Risk Rates', desc: 'High-risk doesn\'t have to mean getting robbed. Transparent pricing, negotiated rates, and no junk fees hiding in the fine print.', icon: Percent },
       { title: 'Chargeback Prevention', desc: 'Your ratio is your lifeline. Alerts, dispute help, and fraud tools that keep it low before a processor starts looking for the exit.', icon: Lock },
       { title: 'Dedicated Account Manager', desc: 'Not a ticket queue that has never heard of your product. A person who knows your vertical, picks up, and fights for you when something goes sideways.', icon: Users },
-      { title: 'Compliant Website & SEO', desc: 'Processor underwriters read your site. Descriptions, disclaimers, and terms built so compliance doesn\'t become the reason you get shut off.', icon: Code },
+      { title: 'Compliant Website & SEO', desc: 'Processor underwriters read your site. Give underwriters product descriptions and the applicable disclaimers and terms.', icon: Code },
       { title: 'Age Verification & ID Scanning', desc: 'Regulated products need proof at the register. Integrated age checks that keep you compliant without slowing every sale to a crawl.', icon: FileText },
     ],
     features: [
       { title: 'We Specialize in "Hard to Place" Merchants', desc: 'Turned down or terminated elsewhere? We place with acquiring banks that underwrite high-risk verticals. 90%+ approval for merchants with clean history.', icon: Target },
-      { title: 'Chargeback Ratio Management', desc: 'We watch the ratio and step in before it gets dangerous. Prevention, alerts, and disputes aimed at keeping you under 1%.', icon: BarChart3 },
+      { title: 'Chargeback Ratio Management', desc: 'We watch the ratio and step in before it gets dangerous. Use alerts and prevention tools, and manage disputes.', icon: BarChart3 },
       { title: 'Multi-Processor Redundancy', desc: 'If one processor hiccups, sales shouldn\'t stop. Backup routing so a bank issue doesn\'t become a closed sign on your door.', icon: Layers },
     ],
     benefits: ['90%+ approval for clean high-risk merchants', 'Accounts built to last, not freeze Friday night', 'Transparent rates without the risk gouge', 'Chargebacks caught before they sink you', 'A real person who knows your industry', 'Backup processing if one bank stumbles', 'Websites built to pass underwriting', 'Age verification at the point of sale'],
-    painPoints: ['Random freezes, holds, and terminations that stop sales overnight', 'Rates so high \"high-risk\" feels like a penalty, not a category', 'Processors who don\'t understand CBD, vape, or supplements'],
+    painPoints: ['Account freezes and holds can interrupt sales. Terminations can stop them.', 'Rates so high \"high-risk\" feels like a penalty, not a category', 'Processors who don\'t understand CBD, vape, or supplements'],
     solutions: ['Stable accounts through banks that specialize in your vertical', 'Competitive, transparent rates without fake risk premiums', 'An account manager who actually knows your product line'],
     calculatorDefault: 25000,
   },
@@ -327,7 +327,7 @@ export const INDUSTRY_LANDING_PAGES: Record<string, any> = {
 
   'real-estate': {
     title: 'Real Estate',
-    headline: 'Collect Deposits, Rent, and Fees Without the Chase.',
+    headline: 'Collect Rent and Other Property Payments',
     subheadline: 'Earnest money, commissions, rent, HOA dues. High-ticket payments and recurring collections that used to mean checks and bank runs now happen from a phone.',
     badge: 'Real Estate Solutions',
     heroImage: '/images/industries/real-estate.jpg',

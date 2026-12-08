@@ -3,29 +3,30 @@
   "reviewer": "Astra (original source review); independent Codex source-review agents (homepage, Payments, Work and follow-up refreshes; not human, legal, vendor, or release approval)",
   "basis": "Visible public prose and concrete workflow depth; approvals and renderer inputs pinned. Independent homepage review 36fffd2c2a2e refreshed the App pin and four homepage ID/digest mappings. Independent Payments review 193ab9880637 refreshed four source pins and added the one public Payments route without new evidence approval. Independent Work review 7589ec5ef715 refreshed only the WorkPage source pin and three positional IDs/digests for existing, unchanged passages; no new portfolio evidence was approved. Existing claims were not recertified. Independent homepage Client Results review b2cc9dd0c4ff refreshed only the App source pin and four existing homepage IDs/digests after checking unchanged visible passages and links; no new evidence was approved. Independent portfolio deep-link and hero graphic review e2750e811fda refreshed two source pins and four existing homepage positional IDs/digests. All reviewed meaning, anchors and Work approvals remain unchanged. No new evidence was approved. Independent exact-reference homepage review 956214f70115 refreshed only the App and CSS source pins and four existing homepage IDs/digests for identical visible passages and citation anchors; only ordinals and the homepage title prefix changed. No new evidence was approved. Independent desktop CSS alignment review 09c3ebc6961f refreshed only the CSS source pin; all rendered candidate records are byte-identical. Independent light-mode menu contrast review 415a1d2605f8 refreshed only the CSS source pin; all rendered candidates and approvals are unchanged. Independent photo framing review 2fa8ceae147b refreshed only the App, IndustryPageTemplate, and ServicesPage source pins; all routes, extracted passages, and evidence approvals are unchanged. Independent screenshot-only exception review 8c41e1af1f7e refreshed only the ServicesPage source pin; the rendered public evidence was byte-identical. Independent AEO week-5 source-pin refresh on 2026-11-30 (Hunter approval t2957u) updated seven source pins (guide-comparisons.ts, guide-questions.ts, guide-sources.ts, guide-states.ts, site-seo.ts, GuidesPage.tsx, ServicesPage.tsx) for verdict-first state pages, payment-processing FAQ schema, and answer-first comparison layout. No new evidence approvals were added; previously approved widget passages were left unchanged. Independent AEO week-6 source-pin refresh on 2026-12-07 (Hunter approval t3543u: \"Just do what you need to to fix and improve and push live\") updated 8 source pins (guide-comparisons.ts, guide-questions.ts, guide-seo.ts, guide-sources.ts, guide-states.ts, site-seo.ts, GuidesPage.tsx, ServicesPage.tsx) for query-matching state guide titles, brand name in home and payment titles and Organization alternateName, a December 2026 legal re-review of the seven state guides and five payment-rule guides (Connecticut notice requirement, Colorado and Massachusetts total-price notes, pending network settlement note), Fluid Pay signup FAQs, and copy edits that removed list-rhythm tells (one ServicesPage sentence reworded without changing meaning). No new evidence approvals were added; previously approved widget passages were left unchanged.",
   "sourceHashes": {
-    "scripts/seo-routes.ts": "0f28908ceaf2e13018ce60c35b5a688bc85dbd0d5f58a7e0e97c0c39a61be2e4",
+    "scripts/seo-routes.ts": "bdae409ed1a2b2b03110a55fece2ac41ff3532272693cb1bf2f41db09a569a29",
     "scripts/strict-grounding-breadth/extract.py": "e26299411eed5a9b68f05e3425e89591c0909e05734aeac7baf38003731cbbf4",
     "scripts/strict-grounding-breadth/generate.ts": "0039d2de2fa98ea18a200d07eee41737bcd9b54537e6210a22484f485afc09b1",
     "scripts/strict-grounding-breadth/render.tsx": "96edb6811504c63d6d46821bba80f00fcac3ce2495978560192610d3e84b1663",
-    "src/App.tsx": "377b424f3be38f897b87e134382308e83c43630ecd48b9d4fe4f15776d29d4df",
-    "src/content/ai-agents.ts": "9b494562c97b8ee15cf181fbdc7c9a9fc0a6fd7911d4b2985565bfce7b4173fe",
-    "src/content/guide-comparisons.ts": "95a6cc95520abcc4e8b102393e2d2c8672e265135e963fb1b89d17d59ab22d6d",
-    "src/content/guide-questions.ts": "af331d12bbca278c7e002b8e1aaea9b9ab63d32631eb89ed063ad80420d85fc1",
-    "src/content/guide-seo.ts": "09c8f26d0624414b91a83790ddaeef85b6103bf003d1c8519fd4ce6ee8c23784",
-    "src/content/guide-sources.ts": "d712d975a68acbacd103e100c6923b789b25e9b000e86e9a5cd3e4460e7b9e7c",
-    "src/content/guide-states.ts": "8db5f36b48ec672a6ea781037e6b15ed2fed3b9b989608fee66d4b0597d27115",
-    "src/content/guides.ts": "20ddc048dc30fc8417f940ae45988c4a11f8528f4ecbd8ac9fc9cc3bb1767833",
-    "src/content/site-seo.ts": "4f9efae3851e84715a090c183fa3ea3432357d71b8c71bd751772867272d7257",
+    "src/App.tsx": "2e5d72b407d1a043a45ddf43f144463b7f32cc301442984bc4597ca64051dcd8",
+    "src/content/ai-agents.ts": "ad8ea387c569f94da8ccaae2a62da0cdea8ee9da335804d12353f97da8dedc7b",
+    "src/content/guide-comparisons.ts": "b593791458c2748eef120bd59e73bd4c132d3c9ac25b7914fe856ff78e50e07f",
+    "src/content/guide-questions.ts": "88632af96965c0e9095933e23343f81fd2abe4abda93c6fd087651e1ff28b1a6",
+    "src/content/guide-seo.ts": "adc75f23a85df4d6dbdfb5c3975328a72eee6c159199dce954a94d4cd97d02e1",
+    "src/content/guide-sources.ts": "def388f549dcc96fb8b3f2a79f271f3837109ebad696e3c5748ea7735ab15ef7",
+    "src/content/guide-states.ts": "f7e703660a7f91b5da3d9033133c5c78e38e7ede9d57e49874e8daab7e91d4c4",
+    "src/content/guides.ts": "84f6b6832153323cb96dc2d321f05b8edff3aadceb353781b1c23ec0b1de97d9",
+    "src/content/site-seo.ts": "fc9f9509c318537e72e28e0b43a759234f7a0917573463fdc0a5952353a3074d",
     "src/index.css": "4ba4cc94f50d1bf50d65cb0e2437b975db55c16603f3fd14fcfb023a944817ae",
-    "src/pages/AiAgentsPage.tsx": "859282eb2e05ebaefeddac41073e91e27cbf328fccf370f6ac37fbd82c941448",
-    "src/pages/GuidesPage.tsx": "f5b3fb837c827c8c3b93d0a7be96889554763f5697cc23c75008c1f86f2e05ff",
-    "src/pages/IndustryPageTemplate.tsx": "825f8dc991acec715540788560a424edd8c18cb25bf1667c6ee2938926e559d2",
+    "src/pages/AiAgentsPage.tsx": "a2b1ea5f6c4c86d9332e9bbe780bc384a6cd18d588fbd82bef6892179d4032b6",
+    "src/pages/GuidesPage.tsx": "9508921cbd28c931ad2e2a230d616a0de099e36b2d5e48bd5828d3add2add9a3",
+    "src/pages/IndustryPageTemplate.tsx": "da8e7d8fc48bb5e838019fee4186665fb749f6dbf066a01794e9b83d901dc798",
     "src/pages/LegalPage.tsx": "20490788e065801ced1d02a40218f666fe800d62c8c475e14c2515a7e0b779df",
-    "src/pages/ServicesPage.tsx": "9d8847b68c3554ba63172f11a71c882afb07fdf969e1064b08856ecda9b99cae",
+    "src/pages/ServicesPage.tsx": "73ca5db2a772fa5aad296b535b9d735eb90b9074d8aedca9f59d11d9d0186d02",
     "src/pages/WorkPage.tsx": "cb178989ed600b0edc4b4718cc67d6a1c13e000ae703629cfadb04059b14702b"
   },
   "routes": [
     "/",
+    "/about",
     "/auto-repair",
     "/b2b",
     "/ecommerce",
@@ -66,6 +67,7 @@
     "/guides/recurring-billing-checklist",
     "/guides/service-area-profile",
     "/guides/small-business-bnpl",
+    "/guides/stop-paying-credit-card-processing-fees",
     "/guides/stripe-recurring-alternatives",
     "/guides/surcharge-cap",
     "/guides/surcharge-debit-cards",
@@ -87,7 +89,9 @@
     "/retail",
     "/salons",
     "/services",
+    "/services/aeo",
     "/services/ai-agents",
+    "/services/ai-voice-receptionist",
     "/services/automations",
     "/services/bpo",
     "/services/business-loans",
@@ -104,6 +108,7 @@
     "/services/prep-to-sell",
     "/services/seo",
     "/services/web-design",
+    "/services/website-and-payment-processing",
     "/terms",
     "/work"
   ],
@@ -137,7 +142,7 @@
     },
     {
       "id": "public.auto-repair.53.0",
-      "hash": "2f417b9902f39be23fac7a4c182e34a928994e68d48ebcd131b11cbdcff428e4",
+      "hash": "a67b0b989c5065f0f0d002659851efecc61289011d6151a6f2b23d1edde88a71",
       "decision": "approved",
       "reason": "Concrete visible workflow, constraints or worked example; retained whole semantic blocks and verified canonical/real-anchor citation."
     },
@@ -173,7 +178,7 @@
     },
     {
       "id": "public.gas-stations.43.0",
-      "hash": "98d41793bf9d482700d701f474efdd5560b8e7b13298c6a901685bfcbabae54b",
+      "hash": "8fdce6d08861a2aa6fe30b7969cb41d0a1ce26ca37f3df6358c880ad12feb305",
       "decision": "approved",
       "reason": "Concrete visible workflow, constraints or worked example; retained whole semantic blocks and verified canonical/real-anchor citation."
     },
@@ -209,13 +214,13 @@
     },
     {
       "id": "public.guides.ai-crm-integration.16.0",
-      "hash": "0e6feb4fb3bc4256cc63734082562a8c2bcf334effc89cfda2ee7147322809f2",
+      "hash": "eceeb3cf9e437719911653c3f52b5ed28f5535ded8b839918396658658a6442a",
       "decision": "approved",
       "reason": "Concrete visible workflow, constraints or worked example; retained whole semantic blocks and verified canonical/real-anchor citation."
     },
     {
       "id": "public.guides.ai-crm-integration.33.0",
-      "hash": "c6953b33551669b64b839e4ce6b135dac50743af9fa3e3911d17fca4f295b1fa",
+      "hash": "a10867a7baae289c1bb1346fe4b59ccb8fbcda63d037851adfc8b8976f5f9d2b",
       "decision": "approved",
       "reason": "Concrete visible workflow, constraints or worked example; retained whole semantic blocks and verified canonical/real-anchor citation."
     },
@@ -233,7 +238,7 @@
     },
     {
       "id": "public.guides.ai-search-seo.16.0",
-      "hash": "b6af85239c974d7c270c2af3b2c77689b3900df82641c808cc1ba964575e9f2a",
+      "hash": "cd53f35f268b3995baced2b5c7df4c420fdaca440c8ac263aed66c7ed995e382",
       "decision": "approved",
       "reason": "Concrete visible workflow, constraints or worked example; retained whole semantic blocks and verified canonical/real-anchor citation."
     },
@@ -245,7 +250,7 @@
     },
     {
       "id": "public.guides.ai-voice-agents.16.0",
-      "hash": "28808288654e82c1f783a2b7e7ec7eb7357a1b2cdbb8ee0ef8d4e8de30ceedf5",
+      "hash": "86910513870d6c4727f96b4159a806f0b576eca2f34a10be0d12bf2dece01e39",
       "decision": "approved",
       "reason": "Concrete visible workflow, constraints or worked example; retained whole semantic blocks and verified canonical/real-anchor citation."
     },
@@ -257,19 +262,19 @@
     },
     {
       "id": "public.guides.ai-websites-for-local-businesses.16.0",
-      "hash": "de9bfc6a5ef916d1ab259e66317995ee458af6d8fb6b85b7eec0dcb9ac1a461b",
+      "hash": "e282719f92ddc23ee2398e890284836a29a7c90b34408a494e704dbb017b3650",
       "decision": "approved",
       "reason": "Concrete visible workflow, constraints or worked example; retained whole semantic blocks and verified canonical/real-anchor citation."
     },
     {
       "id": "public.guides.ai-websites-for-local-businesses.33.0",
-      "hash": "a3194ee0a11e7ffe0d1df33236c2311f72600383f261481e754ac71519052557",
+      "hash": "7020b0c51f18655da15424fed479a81dcb66175fa4ac83b2c7644e933eb2c4a9",
       "decision": "approved",
       "reason": "Concrete visible workflow, constraints or worked example; retained whole semantic blocks and verified canonical/real-anchor citation."
     },
     {
       "id": "public.guides.business-websites.14.0",
-      "hash": "c466ed90207769bc9c9324c5b41baf719e6d1a48bd5538df693658091c3231df",
+      "hash": "9e62399f4b1d886f8da5841100469c5025c03cc5d687af2746c58be120076683",
       "decision": "approved",
       "reason": "Concrete visible workflow, constraints or worked example; retained whole semantic blocks and verified canonical/real-anchor citation."
     },
@@ -281,25 +286,25 @@
     },
     {
       "id": "public.guides.california-dual-pricing.16.0",
-      "hash": "568d64ab27c2e78fe7888a3ece0540daad010945ff8cd355b4030b6863723b97",
+      "hash": "4ed4df204c6a2689d52b130a28b3adf4a3e7770be137fec540b162938747857c",
       "decision": "approved",
       "reason": "Concrete visible workflow, constraints or worked example; retained whole semantic blocks and verified canonical/real-anchor citation."
     },
     {
       "id": "public.guides.california-dual-pricing.36.0",
-      "hash": "bd00bbabfb185a72dab30cc58501abe8727c8aa5538abde579a30e4d10c06fdb",
+      "hash": "fc9c7e56f36d1e3adc48aac036210e46ff61bcfe460516d0218d48dc3eae4a90",
       "decision": "approved",
       "reason": "Concrete visible workflow, constraints or worked example; retained whole semantic blocks and verified canonical/real-anchor citation."
     },
     {
       "id": "public.guides.cash-discount-for-restaurants.16.0",
-      "hash": "d614f9e150b467e15a0c7f2cb2414b55fb8b8ff3d185d90960f4cc308a2fce13",
+      "hash": "3197e1818448b63ac9599db6b96951d3708958915da318958448ad33d4c3399a",
       "decision": "approved",
       "reason": "Concrete visible workflow, constraints or worked example; retained whole semantic blocks and verified canonical/real-anchor citation."
     },
     {
       "id": "public.guides.cash-discount-for-restaurants.35.0",
-      "hash": "e95fe1d8dca42efa2c1f1d4a0e427f66e1db1ded65d94ce6452a9fa8a000d584",
+      "hash": "f683c1b858211a510597854f2e14c785d9bc60ee0d1e180021eeb9c58eb06b08",
       "decision": "approved",
       "reason": "Concrete visible workflow, constraints or worked example; retained whole semantic blocks and verified canonical/real-anchor citation."
     },
@@ -323,25 +328,25 @@
     },
     {
       "id": "public.guides.choose-merchant-services-consultant.31.0",
-      "hash": "1a3982c20081610ce6cf58dec0482c8e2ddfa34ae8fafd83e3a91bb6cef5ea93",
+      "hash": "e6aaa2eeb5ad03bcd5fb6dffdf4e1c9ef3e25a90b29195d80c5cdac6f8d86a3e",
       "decision": "approved",
       "reason": "Concrete visible workflow, constraints or worked example; retained whole semantic blocks and verified canonical/real-anchor citation."
     },
     {
       "id": "public.guides.colorado-dual-pricing.16.0",
-      "hash": "578a0399dbc5e60c557e294b988451223877da708dbe8ab3312eb439ed6ffd60",
+      "hash": "1236910804542909734874346c2ad3cd0dd6a4e8148cadb9586eb3380b868d3f",
       "decision": "approved",
       "reason": "Concrete visible workflow, constraints or worked example; retained whole semantic blocks and verified canonical/real-anchor citation."
     },
     {
       "id": "public.guides.colorado-dual-pricing.36.0",
-      "hash": "999ed680d5b806d6ae89d5f535cac3488d35f348cddcec05293d65ac2d1619cb",
+      "hash": "c0f77d3aaa68283eec039ed17a787eae10fbbbf8f93b029cf36edad71a5383a0",
       "decision": "approved",
       "reason": "Concrete visible workflow, constraints or worked example; retained whole semantic blocks and verified canonical/real-anchor citation."
     },
     {
       "id": "public.guides.connecticut-dual-pricing.16.0",
-      "hash": "9e798d8bc210c7a1ba3ef14bb66358d65931bb76ff4693c14f17379cb271a9d9",
+      "hash": "ab01ccc911bde89604dbbe658a1600256adf442a16ab96893c977d3aeafb4b73",
       "decision": "approved",
       "reason": "Concrete visible workflow, constraints or worked example; retained whole semantic blocks and verified canonical/real-anchor citation."
     },
@@ -353,19 +358,13 @@
     },
     {
       "id": "public.guides.dual-pricing-laws.16.0",
-      "hash": "b9954e5a894570f015a7e5f8edc40a7dd8ae70656cca02bceb0c4462462e2c44",
-      "decision": "approved",
-      "reason": "Concrete visible workflow, constraints or worked example; retained whole semantic blocks and verified canonical/real-anchor citation."
-    },
-    {
-      "id": "public.guides.dual-pricing-laws.38.0",
-      "hash": "4fecc6c3913f0357afaabd11fe8082ab12c795c9d1f0c2e341897a59213fe7b9",
+      "hash": "29b8c7a185fdcf53c83905f3a97b28945b445710a3422bfa93488c29bd2dba55",
       "decision": "approved",
       "reason": "Concrete visible workflow, constraints or worked example; retained whole semantic blocks and verified canonical/real-anchor citation."
     },
     {
       "id": "public.guides.embedded-checkout.16.0",
-      "hash": "19ba06db5a9d37d0b7120b28dbdd548aa398600a4633c6781c678d3e9cb6bc02",
+      "hash": "7fbb919eecbdd2d54aef5e3ee57272b2789a6368f6efac7614c8c8c3a55f9cad",
       "decision": "approved",
       "reason": "Concrete visible workflow, constraints or worked example; retained whole semantic blocks and verified canonical/real-anchor citation."
     },
@@ -377,13 +376,13 @@
     },
     {
       "id": "public.guides.faq-schema.16.0",
-      "hash": "21e5060b08f065dacbe49e352d462e86d98c3a75043ecaa4c1a2724534906e19",
+      "hash": "6c6e019fb3f100e74f535d158c3e9e71b447e77d9a18f97b38d987f37d40bbc2",
       "decision": "approved",
       "reason": "Concrete visible workflow, constraints or worked example; retained whole semantic blocks and verified canonical/real-anchor citation."
     },
     {
       "id": "public.guides.faq-schema.34.0",
-      "hash": "3dd7193195ceda6c6538a2895d68143a7477f70ed5789ef01f369e3122f708f0",
+      "hash": "04d4d0749f2d1a7ea72f9d1903df35fcfd269e6068f3e230741997c501cf5af4",
       "decision": "approved",
       "reason": "Concrete visible workflow, constraints or worked example; retained whole semantic blocks and verified canonical/real-anchor citation."
     },
@@ -395,13 +394,13 @@
     },
     {
       "id": "public.guides.first-automation.33.0",
-      "hash": "aac376a9200736666afb0d773b67608adac57eabad03026d71f7097a2ab0209b",
+      "hash": "db7886814d765ea94d555f7cc09e4777869db5899780707cdcf66bdfba6502b3",
       "decision": "approved",
       "reason": "Concrete visible workflow, constraints or worked example; retained whole semantic blocks and verified canonical/real-anchor citation."
     },
     {
       "id": "public.guides.fluid-pay-vs-clover.16.0",
-      "hash": "8154e631b32e5b0de1ed65cd1dd46be04472a988723d79c18f14debc6e1cc612",
+      "hash": "c08924215f589f4f4d96ceaa0ba031d27fe69843fd4d6cbab2201dcc68e2c472",
       "decision": "approved",
       "reason": "Concrete visible workflow, constraints or worked example; retained whole semantic blocks and verified canonical/real-anchor citation."
     },
@@ -413,31 +412,31 @@
     },
     {
       "id": "public.guides.fluid-pay-vs-square.16.0",
-      "hash": "7fb2c7019f782e6d2871d0760b874b4f399a66346cbff013b52d305afaafa613",
+      "hash": "56fe405a411872fa90b590ab308fe4e74d773cf7f0762937b682244de363176b",
       "decision": "approved",
       "reason": "Concrete visible workflow, constraints or worked example; retained whole semantic blocks and verified canonical/real-anchor citation."
     },
     {
       "id": "public.guides.fluid-pay-vs-square.55.0",
-      "hash": "1ae2428cd4ad361c31142ced3c3a01eea5ed2f0f287ebd31be35275b06af744d",
+      "hash": "2f02c64f1ba2b93c0b2e88a7a1044ff6c4441c5d03f027e8a775d949a4f30648",
       "decision": "approved",
       "reason": "Concrete visible workflow, constraints or worked example; retained whole semantic blocks and verified canonical/real-anchor citation."
     },
     {
       "id": "public.guides.fluid-pay-vs-stripe.16.0",
-      "hash": "1d4e4700a8f15dad86f481ca923be7482806fb73f79d22955b998dbf39806af1",
+      "hash": "e9b90b7f3418f2f961813ce1e10ec7e060034821445745ac4b6ad5cae7e5162f",
       "decision": "approved",
       "reason": "Concrete visible workflow, constraints or worked example; retained whole semantic blocks and verified canonical/real-anchor citation."
     },
     {
       "id": "public.guides.fluid-pay-vs-stripe.56.0",
-      "hash": "471e514219d2c59c8596f97ed79ae9f18b07761382c33c2a06b83c6ed96ead69",
+      "hash": "18418abe1cb764a9fb7e6fe81631e90b9abfb4dc84fd915b90eb3ee394b24792",
       "decision": "approved",
       "reason": "Concrete visible workflow, constraints or worked example; retained whole semantic blocks and verified canonical/real-anchor citation."
     },
     {
       "id": "public.guides.google-map-pack.16.0",
-      "hash": "b2b991da2f36ad20d19c0b6859996792c56dbf89ead25699b71b71be669735f2",
+      "hash": "eb538c827f346a2040c860ce1a87f0d927d1908d36b35c5d0ef38df7facbe857",
       "decision": "approved",
       "reason": "Concrete visible workflow, constraints or worked example; retained whole semantic blocks and verified canonical/real-anchor citation."
     },
@@ -461,7 +460,7 @@
     },
     {
       "id": "public.guides.local-seo.14.0",
-      "hash": "7b5344ec6106a91afa5057b9ba3eb2ede354c62b5232345c908ee990cf1b1ca2",
+      "hash": "6bc90b644f7fc4bed152b41075abdac2532fd97a518e67f4c67417b002346dc7",
       "decision": "approved",
       "reason": "Concrete visible workflow, constraints or worked example; retained whole semantic blocks and verified canonical/real-anchor citation."
     },
@@ -473,25 +472,25 @@
     },
     {
       "id": "public.guides.maine-dual-pricing.16.0",
-      "hash": "d5c97b4755539f7ebc1df362b96d5697ebeb78ccde18f7f90ee8229d77b401ff",
+      "hash": "a03de9625d10d4cacc4a66ed3fa6580daaa446295185fc1736945d92ea6b40b5",
       "decision": "approved",
       "reason": "Concrete visible workflow, constraints or worked example; retained whole semantic blocks and verified canonical/real-anchor citation."
     },
     {
       "id": "public.guides.maine-dual-pricing.36.0",
-      "hash": "86ff1ba6e1a505780b296fcbfe0ab9cb0a45d1b1a10723ccc756ec50e491c32f",
+      "hash": "6d918e0ef91717fb109737bd6f9d670e0891e28c57f390ff0fd6faee45fb3570",
       "decision": "approved",
       "reason": "Concrete visible workflow, constraints or worked example; retained whole semantic blocks and verified canonical/real-anchor citation."
     },
     {
       "id": "public.guides.massachusetts-dual-pricing.16.0",
-      "hash": "b58747b4db92e683395548d59c9b4640d2130763f5c8546e1583ba3dc031f5cc",
+      "hash": "b698654865dd64e7dda49f271c2434d690cf3bc9d6a5e49da3f4cd1844be90fc",
       "decision": "approved",
       "reason": "Concrete visible workflow, constraints or worked example; retained whole semantic blocks and verified canonical/real-anchor citation."
     },
     {
       "id": "public.guides.massachusetts-dual-pricing.36.0",
-      "hash": "9db73d90d8e00cc7802d0e09473d291a72e6288e23832125881c7482b46f02a4",
+      "hash": "dfcc00a0a653863d5602fe7388207deca57022192f7d3a4a3ffdcd0339a92031",
       "decision": "approved",
       "reason": "Concrete visible workflow, constraints or worked example; retained whole semantic blocks and verified canonical/real-anchor citation."
     },
@@ -509,25 +508,25 @@
     },
     {
       "id": "public.guides.new-jersey-dual-pricing.16.0",
-      "hash": "0ef43073b841d05e015b4eedd0a997de9d08ea2df8c7d63f7ad192cdfbd6f08f",
+      "hash": "6ab1d537245f91b7e3d7a358fbc3aef60697576a87eeb6665907dbb8fcd287d3",
       "decision": "approved",
       "reason": "Concrete visible workflow, constraints or worked example; retained whole semantic blocks and verified canonical/real-anchor citation."
     },
     {
       "id": "public.guides.new-jersey-dual-pricing.36.0",
-      "hash": "3d7066671468eb5adcc7d960492935718e7bf20db2ada1ce2312883b2389fe0d",
+      "hash": "ec7fbf7b47b0fd22b6724cc38727438c4882d821847f0ed51ef837d38afe654a",
       "decision": "approved",
       "reason": "Concrete visible workflow, constraints or worked example; retained whole semantic blocks and verified canonical/real-anchor citation."
     },
     {
       "id": "public.guides.new-york-dual-pricing.16.0",
-      "hash": "680bddabc8c05d72a550e3093e71aa9f70c7bfe50a179e2d87a9160fec73e799",
+      "hash": "5f1c94dce811c2f2da72a8310c7d752795ee7e00a8bde75fadd39c3059bb2bd5",
       "decision": "approved",
       "reason": "Concrete visible workflow, constraints or worked example; retained whole semantic blocks and verified canonical/real-anchor citation."
     },
     {
       "id": "public.guides.new-york-dual-pricing.37.0",
-      "hash": "e864e57b348c1d5491e59832de3c324a24e0d9feca7032752d3b85d85639d643",
+      "hash": "0c09e72e399bb0db3a81bbf4f19ff7aa6bbd5c3f5b2f932fdbddd910ce2fc52a",
       "decision": "approved",
       "reason": "Concrete visible workflow, constraints or worked example; retained whole semantic blocks and verified canonical/real-anchor citation."
     },
@@ -545,25 +544,25 @@
     },
     {
       "id": "public.guides.no-contract-processing.16.0",
-      "hash": "613cac9a2af5e2c45f39aa437f2f7903f656a8b3229a9c7f8696829de5138d22",
+      "hash": "9e143758f3e394e5dcfeb95ab1801b0a830126006504d8026b2f25709b861909",
       "decision": "approved",
       "reason": "Concrete visible workflow, constraints or worked example; retained whole semantic blocks and verified canonical/real-anchor citation."
     },
     {
       "id": "public.guides.no-contract-processing.33.0",
-      "hash": "210c71b45ecfbd70b8e96644775c8e4acc1e806716a3ddd13ec9f3d27bf2d26d",
+      "hash": "ff8278ad7ef2a1b42842d8153791dc12452ce1d15027a23c70e4bedcb808e8e0",
       "decision": "approved",
       "reason": "Concrete visible workflow, constraints or worked example; retained whole semantic blocks and verified canonical/real-anchor citation."
     },
     {
       "id": "public.guides.payment-processing.14.0",
-      "hash": "e41ddb7223245e016f3c4a03691b5e331581610104d2e7948c73f1785fe4876f",
+      "hash": "892e66c1e1c5472902a8e24bd9c2905f162e1d576967e1a4907196ab43d2ef1c",
       "decision": "approved",
       "reason": "Concrete visible workflow, constraints or worked example; retained whole semantic blocks and verified canonical/real-anchor citation."
     },
     {
       "id": "public.guides.payment-processing.37.0",
-      "hash": "3324bb7c0f771f611b3af846acb070f7c1a8f4c1f0cd5cb73322b1f66197d783",
+      "hash": "209bcf162b5cc47ba9c5ceab5dea2f4f421c7254d0aabc6add3443c896f36037",
       "decision": "approved",
       "reason": "Concrete visible workflow, constraints or worked example; retained whole semantic blocks and verified canonical/real-anchor citation."
     },
@@ -593,7 +592,7 @@
     },
     {
       "id": "public.guides.small-business-bnpl.16.0",
-      "hash": "6d9592fd8c37886403d60bcdd00e2a2c635372d8dfe22e22c5707291f8236de0",
+      "hash": "ada56cc2b7d6d56d41b95d2b4abad17d1699001f984eebce4225309f3f9419af",
       "decision": "approved",
       "reason": "Concrete visible workflow, constraints or worked example; retained whole semantic blocks and verified canonical/real-anchor citation."
     },
@@ -605,7 +604,7 @@
     },
     {
       "id": "public.guides.stripe-recurring-alternatives.16.0",
-      "hash": "98f0d93a988bd6f339360cc74183e5bc02ec20d5d0703b6554f6df8db585e73d",
+      "hash": "e815100cbad3d0576513de48d59023399dfe0338e60b59a18d7cb3a3c06b974b",
       "decision": "approved",
       "reason": "Concrete visible workflow, constraints or worked example; retained whole semantic blocks and verified canonical/real-anchor citation."
     },
@@ -617,7 +616,7 @@
     },
     {
       "id": "public.guides.surcharge-cap.16.0",
-      "hash": "a8da0e109f129e1e776eb85dc0e3156e59d13ed85ed0ccea2c89276ec5c8a85c",
+      "hash": "99c3e365aa379b23adc25f1a409450e3ff80225b9c52d609b2c66f39346da0e7",
       "decision": "approved",
       "reason": "Concrete visible workflow, constraints or worked example; retained whole semantic blocks and verified canonical/real-anchor citation."
     },
@@ -629,7 +628,7 @@
     },
     {
       "id": "public.guides.surcharge-debit-cards.16.0",
-      "hash": "95b18af6ee0487fce68252e3f8f017f2bc761c75e59d31401f1c3d3a286376ca",
+      "hash": "f04b1527cd3ee683ed4379d68631bab50c26a7f852b4396c9b7f35ead498ef48",
       "decision": "approved",
       "reason": "Concrete visible workflow, constraints or worked example; retained whole semantic blocks and verified canonical/real-anchor citation."
     },
@@ -641,19 +640,19 @@
     },
     {
       "id": "public.guides.surcharge-notice.16.0",
-      "hash": "4c65995d48883cda4045e3e795a21681c1aba7dee6c92512acba32987589ced9",
+      "hash": "c1242198e3f7ce2faf69493960460c3cf0ecf6addd3c9cc62cc433da6bcf86af",
       "decision": "approved",
       "reason": "Concrete visible workflow, constraints or worked example; retained whole semantic blocks and verified canonical/real-anchor citation."
     },
     {
       "id": "public.guides.surcharge-notice.37.0",
-      "hash": "21e3009c7284f7cef2cd9115facf47e940decce3a0ea517d0a26b89fda9decd0",
+      "hash": "8c33760d3a162a3bd09a2f63b1948754189f0334c7c7bc8cdd20cab23a3ab162",
       "decision": "approved",
       "reason": "Concrete visible workflow, constraints or worked example; retained whole semantic blocks and verified canonical/real-anchor citation."
     },
     {
       "id": "public.guides.surcharge-vs-cash-discount.16.0",
-      "hash": "2066c65a046fe7c7ddadf5922581b2b26e5ac030c1b796d25dd06e8c898b84d9",
+      "hash": "4fbf159172fe8b0a7461a583363229bc1435825521cd30d99b2d6a70c06ec163",
       "decision": "approved",
       "reason": "Concrete visible workflow, constraints or worked example; retained whole semantic blocks and verified canonical/real-anchor citation."
     },
@@ -665,7 +664,7 @@
     },
     {
       "id": "public.guides.switch-from-stripe.16.0",
-      "hash": "69628a8e93b5b7ad548985729b49f0fd26548816a0c6be085affa9c285ac83cf",
+      "hash": "e7ad647d8f3af1deb007594f21b8803a9b9fe0b40d478dbfdd83b1a9b036ad55",
       "decision": "approved",
       "reason": "Concrete visible workflow, constraints or worked example; retained whole semantic blocks and verified canonical/real-anchor citation."
     },
@@ -677,7 +676,7 @@
     },
     {
       "id": "public.guides.website-cost.16.0",
-      "hash": "5869d7d31fa45c53fc061af1d3c7d7c910fbdf6d5effda5b1696b6b65e90b35b",
+      "hash": "ada59e73bcd31b2c1f8a3f41316dde8635d2357cd21f445390c9f51f35c3a2e0",
       "decision": "approved",
       "reason": "Concrete visible workflow, constraints or worked example; retained whole semantic blocks and verified canonical/real-anchor citation."
     },
@@ -701,13 +700,13 @@
     },
     {
       "id": "public.guides.website-ownership.16.0",
-      "hash": "72ba246e19cc8c57937972310f6a6e7774850b7596f8097b745262f154aaa9fc",
+      "hash": "eff1075d25621e076ca530c5e8be290b2620dea214d2f0c9adc21b167d3e2816",
       "decision": "approved",
       "reason": "Concrete visible workflow, constraints or worked example; retained whole semantic blocks and verified canonical/real-anchor citation."
     },
     {
       "id": "public.guides.website-ownership.31.0",
-      "hash": "370e310df2563f2affc9e90aecd41817603c3099d85308373e6d703c6dcc7a09",
+      "hash": "16f09b71c53294ae178854ad94a1e7ca157a9b34c502ccddf90f3f78c138defd",
       "decision": "approved",
       "reason": "Concrete visible workflow, constraints or worked example; retained whole semantic blocks and verified canonical/real-anchor citation."
     },
@@ -725,13 +724,13 @@
     },
     {
       "id": "public.guides.zero-fee-processing.16.0",
-      "hash": "7f83ad043ac3f645fe7141e67c807f224dc9d0968c8ac641294da285a4e060c3",
+      "hash": "b303efd5deb3da97ee4a6befbd85ed82d2b3be77714e25cf4cd7ab87ef09d2c9",
       "decision": "approved",
       "reason": "Concrete visible workflow, constraints or worked example; retained whole semantic blocks and verified canonical/real-anchor citation."
     },
     {
       "id": "public.guides.zero-fee-processing.35.0",
-      "hash": "fc34388f5ba7350817e11293fe7cab9001c51797006545c95bb2df8eb7146ba3",
+      "hash": "6ac1ad37e06c231b083e03c56fb721b0f9b60ab2cf8155b6196502d089bbd90f",
       "decision": "approved",
       "reason": "Concrete visible workflow, constraints or worked example; retained whole semantic blocks and verified canonical/real-anchor citation."
     },
@@ -743,7 +742,7 @@
     },
     {
       "id": "public.healthcare.88.0",
-      "hash": "d0740f9a2c7b08f62786107c8db05bf20838de24f4d4d8c3d486f8debb477032",
+      "hash": "ddb9a1f65b4a1cc76b19ff47accdcef06192137c62745ef023dafa1437e17b57",
       "decision": "approved",
       "reason": "Concrete visible workflow, constraints or worked example; retained whole semantic blocks and verified canonical/real-anchor citation."
     },
@@ -827,7 +826,7 @@
     },
     {
       "id": "public.salons.51.0",
-      "hash": "8473a2ba4b5a73a4c3b508f79c892d9db9402232597da92b5e980eb7d21e6c3d",
+      "hash": "d3fe970928a07fddd068c1f7e695628c3d0d8365f4f8cf1f72771fb363b5247e",
       "decision": "approved",
       "reason": "Concrete visible workflow, constraints or worked example; retained whole semantic blocks and verified canonical/real-anchor citation."
     },
@@ -839,7 +838,7 @@
     },
     {
       "id": "public.services.182.0",
-      "hash": "887242da10a6c06444e20e4e1c5da6ca7159aa3492715ad64f772c537abc8682",
+      "hash": "348b7df85fabe741f649a4d436cce22fe3e4288cbecb24b06fc2b0c2140ac170",
       "decision": "approved",
       "reason": "Concrete visible workflow, constraints or worked example; retained whole semantic blocks and verified canonical/real-anchor citation."
     },
@@ -899,7 +898,7 @@
     },
     {
       "id": "public.services.ai-agents.5.0",
-      "hash": "ca1b80442b0ec225324883211eaf23453c7a238c46f8c518e2a96c7e81309999",
+      "hash": "d6877cb7445468a73795df104433f8fbf38816a6f9af37d9a4a49285f848173c",
       "decision": "approved",
       "reason": "Concrete visible workflow, constraints or worked example; retained whole semantic blocks and verified canonical/real-anchor citation."
     },
@@ -911,7 +910,7 @@
     },
     {
       "id": "public.services.ai-agents.81.0",
-      "hash": "eaeb9daa1798e3c4f2dda8595e39279f05aad78fcd4507e370d0c825f01ae6c0",
+      "hash": "4aecb3b652a7ba572c2de0b5a7f52f55dba22bba9e686f9adf025811a4b2b2c5",
       "decision": "approved",
       "reason": "Concrete visible workflow, constraints or worked example; retained whole semantic blocks and verified canonical/real-anchor citation."
     },
@@ -983,13 +982,13 @@
     },
     {
       "id": "public.services.business-loans.46.0",
-      "hash": "2104edf0f7d902df034e9a8479aafbf54bd44c61683e45a76708d66b5a007367",
+      "hash": "1d6fc24ae85baee4c527ac2bd63eeec1b5045119326b169efd2fef7492da3f44",
       "decision": "approved",
       "reason": "Concrete visible workflow, constraints or worked example; retained whole semantic blocks and verified canonical/real-anchor citation."
     },
     {
       "id": "public.services.claude-duet.54.0",
-      "hash": "58b01ddef2b934050ae5aeda95e5764dc0e778b94a498263ffdaad22feb1cb85",
+      "hash": "99c23a9ba289b7ff09a8b029623294f5c866f8680199abf1ec3b5290cb8d22d1",
       "decision": "approved",
       "reason": "Concrete visible workflow, constraints or worked example; retained whole semantic blocks and verified canonical/real-anchor citation."
     },
@@ -1019,7 +1018,7 @@
     },
     {
       "id": "public.services.claude-duet.204.0",
-      "hash": "e0f304f883c88b7cf9bfde3ca0cff1a8d78fe28ab9ca0a9b93ad6640f2f1dee1",
+      "hash": "87cb3addacf45457a32f47972ccf2ee70c6073e5515d395aedff366f4f07ae1a",
       "decision": "approved",
       "reason": "Concrete visible workflow, constraints or worked example; retained whole semantic blocks and verified canonical/real-anchor citation."
     },
@@ -1049,7 +1048,7 @@
     },
     {
       "id": "public.services.claude-duet.296.0",
-      "hash": "93adbb6f438566c9db0fb5ea3ba9bc149b14aa8d493c71b808b75a7207b2e996",
+      "hash": "9f20950fff98de19069bd02a49d3be595d29aa05ee17503ee16bbc8f70e58e14",
       "decision": "approved",
       "reason": "Concrete visible workflow, constraints or worked example; retained whole semantic blocks and verified canonical/real-anchor citation."
     },
@@ -1229,7 +1228,7 @@
     },
     {
       "id": "public.services.grok-bot.379.0",
-      "hash": "91967b4b580076983cfda216bc33d050930449c2aca2bf961cf7d37a06231ede",
+      "hash": "0a727f9f24cb826d5e29206b2f493902ccaddfc890a38aac4235133a55ebf45d",
       "decision": "approved",
       "reason": "Concrete visible workflow, constraints or worked example; retained whole semantic blocks and verified canonical/real-anchor citation."
     },
@@ -1241,7 +1240,7 @@
     },
     {
       "id": "public.services.meta-muse.54.0",
-      "hash": "82acabd4042c2305af00e914c75ca6ff13baf0a0db8879e93a9ce1ab8925b40a",
+      "hash": "72d38adcd27e360bd3874fea7fd0297e5d3b756c5f3b8d08100073aeeb53f45c",
       "decision": "approved",
       "reason": "Concrete visible workflow, constraints or worked example; retained whole semantic blocks and verified canonical/real-anchor citation."
     },
@@ -1301,7 +1300,7 @@
     },
     {
       "id": "public.services.meta-muse.296.0",
-      "hash": "23184c896d211b76163f0626014a281e3ae3fcdf8cb3943ed056fa264a874101",
+      "hash": "082b116f1a5d102158e3b67ce34a3ffd46a794bc54f9aa7352b8b8fcc4d696de",
       "decision": "approved",
       "reason": "Concrete visible workflow, constraints or worked example; retained whole semantic blocks and verified canonical/real-anchor citation."
     },
@@ -1313,7 +1312,7 @@
     },
     {
       "id": "public.services.meta-muse.390.0",
-      "hash": "6c66a9705dd5a1a5c07b4a214b274650a7089248c544125b73e490e06075148c",
+      "hash": "a2010294d07bb0615a5c5482f82aece25d6284380d09ab9d71286db46ee36565",
       "decision": "approved",
       "reason": "Concrete visible workflow, constraints or worked example; retained whole semantic blocks and verified canonical/real-anchor citation."
     },
@@ -1325,7 +1324,7 @@
     },
     {
       "id": "public.services.openai-dot.157.0",
-      "hash": "c967105c4f0620b38f1e198f674710f90af32319894b216737e35e2bf90de64c",
+      "hash": "ab533e99f9ab832247403e558b8f4c2956fa83f35b3f6cda667f7ccce76ebe57",
       "decision": "approved",
       "reason": "Concrete visible workflow, constraints or worked example; retained whole semantic blocks and verified canonical/real-anchor citation."
     },
@@ -1562,6 +1561,72 @@
       "hash": "553a0b7dad5f61fe23c576073715f31ffee9aaa4813596d918f0f7d60bf4edae",
       "decision": "approved",
       "reason": "Concrete visible workflow, constraints or worked example; retained whole semantic blocks and verified canonical/real-anchor citation."
+    },
+    {
+      "id": "public.about.7.0",
+      "hash": "44fa398e00fc2fe9fcc12733f11927244e14adb4343e0828e80a4a5b3098e67f",
+      "decision": "approved",
+      "reason": "Approved by Hunter 2026-12-07 (owner message pt3630u): widget evidence added for the About page and new pages, using text rendered on the current page."
+    },
+    {
+      "id": "public.about.66.0",
+      "hash": "d2e787154890e863101cee254a85dfd4ad5b4accefe526c55e5c0edf38a7b310",
+      "decision": "approved",
+      "reason": "Approved by Hunter 2026-12-07 (owner message pt3630u): widget evidence added for the About page and new pages, using text rendered on the current page."
+    },
+    {
+      "id": "public.services.aeo.10.0",
+      "hash": "23847ad933611381fc1f642e87a06db5db9290feefbfdcfe8431e89bf392db64",
+      "decision": "approved",
+      "reason": "Approved by Hunter 2026-12-07 (owner message pt3630u): widget evidence added for the About page and new pages, using text rendered on the current page."
+    },
+    {
+      "id": "public.services.aeo.28.0",
+      "hash": "609f834ad20896fbfdb1537cc1668b9e41dd0e9b6d1d840ceffe8f033b42db26",
+      "decision": "approved",
+      "reason": "Approved by Hunter 2026-12-07 (owner message pt3630u): widget evidence added for the About page and new pages, using text rendered on the current page."
+    },
+    {
+      "id": "public.services.ai-voice-receptionist.10.0",
+      "hash": "000122d54bd0e4677be2d6e18c3e161996a341f44e262ed053ec7d2749293f92",
+      "decision": "approved",
+      "reason": "Approved by Hunter 2026-12-07 (owner message pt3630u): widget evidence added for the About page and new pages, using text rendered on the current page."
+    },
+    {
+      "id": "public.services.ai-voice-receptionist.18.0",
+      "hash": "90d7017b56f05c5570bafcef965dd9a09fa0cd5c7d60ab205764b36b02b4d857",
+      "decision": "approved",
+      "reason": "Approved by Hunter 2026-12-07 (owner message pt3630u): widget evidence added for the About page and new pages, using text rendered on the current page."
+    },
+    {
+      "id": "public.services.ai-voice-receptionist.21.0",
+      "hash": "2f011db3870f843204cf8dd5061e8df7da031f23655a98d3c8b82b96e5937fad",
+      "decision": "approved",
+      "reason": "Approved by Hunter 2026-12-07 (owner message pt3630u): widget evidence added for the About page and new pages, using text rendered on the current page."
+    },
+    {
+      "id": "public.services.website-and-payment-processing.10.0",
+      "hash": "2fc6bb9e9c6e68f4ae95a844c9e41cb91140a560d367316189de0ab837dac8e0",
+      "decision": "approved",
+      "reason": "Approved by Hunter 2026-12-07 (owner message pt3630u): widget evidence added for the About page and new pages, using text rendered on the current page."
+    },
+    {
+      "id": "public.services.website-and-payment-processing.18.0",
+      "hash": "69485c9b7f88b829d1414c3a179dc3ede0126c245b756e82aff3b8acadb35288",
+      "decision": "approved",
+      "reason": "Approved by Hunter 2026-12-07 (owner message pt3630u): widget evidence added for the About page and new pages, using text rendered on the current page."
+    },
+    {
+      "id": "public.guides.stop-paying-credit-card-processing-fees.16.0",
+      "hash": "d32937ca0a6095dcc425b94d833546ac652a56b614e1af17a8d19dae2dbf247b",
+      "decision": "approved",
+      "reason": "Approved by Hunter 2026-12-07 (owner message pt3630u): widget evidence added for the About page and new pages, using text rendered on the current page."
+    },
+    {
+      "id": "public.guides.stop-paying-credit-card-processing-fees.table-dual-pricing.0",
+      "hash": "7c487c9b181834e279de1f7ac649d5a339de613524f6842680ec2c29f8b7295e",
+      "decision": "approved",
+      "reason": "Approved by Hunter 2026-12-07 (owner message pt3630u): widget evidence from the visible strategy table on the stop-paying guide, without the source column."
     }
   ],
   "rejections": [

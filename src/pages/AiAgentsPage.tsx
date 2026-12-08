@@ -39,7 +39,7 @@ function AgentMark({ agent, size = 'md' }: { agent: Pick<AgentPage, 'name' | 'ma
       aria-hidden="true"
       className={`inline-flex ${box} shrink-0 items-center justify-center rounded-sm border border-teal/35 bg-teal/10 p-2`}
     >
-      <img src={agent.markSrc} alt="" className={`${img} object-contain`} width={36} height={36} />
+      <img src={agent.markSrc} alt="" aria-hidden="true" className={`${img} object-contain`} width={36} height={36} />
     </span>
   );
 }
@@ -99,7 +99,7 @@ function HubPage({ onOpenModal }: { onOpenModal: (title: string, content: React.
           </a>
         </div>
         <p className="text-sm text-offwhite/55 max-w-3xl">
-          Pick the assistant by the ongoing job: always-on follow-through, proactive briefs, a role signed into your tools, or customer messaging and content on business channels. Each page names different connectors and limits. We do not pretend all four can send email or write your CRM the same way. Existing custom AI automations stay at the service page above.
+          Pick the assistant by the ongoing job: ongoing tasks, proactive briefs, a role signed into your tools, or customer messaging and content on business channels. Each page names different connectors and limits. We do not pretend all four can send email or write your CRM the same way. Existing custom AI automations stay at the service page above.
         </p>
       </header>
 
@@ -158,7 +158,7 @@ function HubPage({ onOpenModal }: { onOpenModal: (title: string, content: React.
           <h2 className={heading}>Named reviewer before actions</h2>
         </div>
         <p className={`${prose} max-w-3xl mb-6`}>
-          Every KCG install names the human who approves outbound sends, publishes, and spend. The tools differ. The review rule does not. We configure access. You keep the final tap.
+          Every KCG install names the human who approves outbound messages and publishing, along with spending. The tools differ. The review rule does not. We configure access. You keep the final tap.
         </p>
         <button
           onClick={() => onOpenModal('Book a Call', <ContactForm />)}

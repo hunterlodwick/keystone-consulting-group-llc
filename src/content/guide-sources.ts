@@ -1,4 +1,11 @@
 export const sources = {
+  restaurantCT: { label: 'Connecticut DCP: cash and card pricing', url: 'https://portal.ct.gov/dcp/legal/credit-card-surcharge', note: 'Discusses posted cash and card prices and advance disclosure.' },
+  restaurantNY: { label: 'New York Governor: posted cash and card prices', url: 'https://www.governor.ny.gov/news/governor-hochul-announces-new-law-clarify-disclosure-credit-card-surcharges-goes-effect-sunday', note: 'Discusses side-by-side pricing and price displays.' },
+  restaurantVisa: { label: 'Visa: merchant pricing rules', url: 'https://usa.visa.com/dam/VCOM/global/support-legal/documents/merchant-surcharging-qa-for-web.pdf', note: 'Explains cash discounts and how to present them.' },
+  ach: { label: 'Nacha: the ACH Network', url: 'https://www.nacha.org/content/ach-network', note: 'Bank payments, direct deposits and direct payments.' },
+  adyen: { label: 'Adyen: payment pricing', url: 'https://www.adyen.com/pricing', note: 'Interchange, scheme costs and processor pricing.' },
+  squareInvoicesPricing: { label: 'Square: invoice pricing and plans', url: 'https://squareup.com/us/en/invoices/pricing', note: 'Published plan costs and ACH payments through Square Invoices.' },
+  court: { label: 'Ninth Circuit: Italian Colors v. Becerra', url: 'https://cdn.ca9.uscourts.gov/datastore/opinions/2018/01/03/15-15873.pdf', note: 'Opinion quoting the California statute and addressing its application to the plaintiffs.' },
   "visa": {
     "label": "Visa: US merchant surcharge Q&A",
     "url": "https://usa.visa.com/dam/VCOM/global/support-legal/documents/merchant-surcharging-qa-for-web.pdf",
@@ -136,7 +143,7 @@ export const sources = {
   },
   "local": {
     "label": "Google: local ranking",
-    "url": "https://support.google.com/business/answer/7091",
+    "url": "https://support.google.com/business/answer/7091?hl=en",
     "note": "Relevance, distance, prominence; no paying for improved organic local rank."
   },
   "profile": {
@@ -151,17 +158,17 @@ export const sources = {
   },
   "googleAI": {
     "label": "Google Search: AI features",
-    "url": "https://developers.google.com/search/docs/appearance/ai-features",
-    "note": "Standard SEO applies; indexed/snippet-eligible; no special AI schema or files required."
+    "url": "https://developers.google.com/search/docs/fundamentals/ai-optimization-guide",
+    "note": "Standard SEO, index and snippet eligibility, Search Console inclusion, and no special AI schema or files."
   },
   "faq": {
-    "label": "Google: FAQ structured data",
-    "url": "https://developers.google.com/search/docs/appearance/structured-data/faqpage",
-    "note": "FAQ rich results restricted to well-known authoritative government/health sites."
+    "label": "Google: removal of FAQ rich results",
+    "url": "https://developers.google.com/search/updates#removing-faq-rich-result",
+    "note": "Google Search no longer shows FAQ rich results."
   },
   "bots": {
     "label": "OpenAI crawlers",
-    "url": "https://platform.openai.com/docs/bots",
+    "url": "https://developers.openai.com/api/docs/bots",
     "note": "OAI-SearchBot search; GPTBot model training; independent controls."
   },
   "chatgpt": {
@@ -173,6 +180,186 @@ export const sources = {
     "label": "NIST AI Risk Management Framework",
     "url": "https://www.nist.gov/itl/ai-risk-management-framework",
     "note": "Voluntary framework for evaluating and managing AI risks; not evidence of KCG performance."
+  },
+  "amex": {
+    "label": "American Express: US merchant regulations",
+    "url": "https://www.americanexpress.com/us/merchant/merchant-regulations.html",
+    "note": "Official acceptance terms and merchant rules entry point."
+  },
+  "discover": {
+    "label": "Discover Global Network: merchant requirements",
+    "url": "https://www.discoverglobalnetwork.com/solutions/pci-compliance/merchant-level-reporting-validation-requirements/",
+    "note": "Distinguishes direct Discover merchants from those contracted through an acquirer; does not publish surcharge terms."
+  },
+  "mastercardRules": {
+    "label": "Mastercard: network rules",
+    "url": "https://preview.mastercard.com/content/dam/mccom/shared/business/support/rules-pdfs/mastercard-rules.pdf",
+    "note": "US surcharge calculation, customer disclosure and notice provisions."
+  },
+  "fluidPartner": {
+    "label": "Fluid Pay: partner program",
+    "url": "https://www.fluidpay.com/become-a-partner",
+    "note": "Partner onboarding, supported terminal types, reporting and dispute notifications."
+  },
+  "fluidPricingTools": {
+    "label": "Fluid Pay: dual pricing and cash discounts",
+    "url": "https://www.fluidpay.com/articles/how-fluid-pay-supports-fee-programs",
+    "note": "Supported pricing programs, hosted payments, virtual terminal and recurring card and ACH payments."
+  },
+  "fluidSoftware": {
+    "label": "Fluid Pay: software partner program",
+    "url": "https://www.fluidpay.com/partners/software-isv",
+    "note": "Partner-led setup and partner pricing model."
+  },
+  "stripeActivate": {
+    "label": "Stripe: set up an account",
+    "url": "https://docs.stripe.com/get-started/account/set-up",
+    "note": "Account activation and business information."
+  },
+  "stripeTerminal": {
+    "label": "Stripe: Terminal",
+    "url": "https://docs.stripe.com/terminal",
+    "note": "In-person payments with Terminal readers and Tap to Pay."
+  },
+  "stripeBilling": {
+    "label": "Stripe: Billing pricing",
+    "url": "https://stripe.com/billing/pricing",
+    "note": "Stripe Billing subscription management and separately published prices."
+  },
+  "stripeAch": {
+    "label": "Stripe: ACH Direct Debit",
+    "url": "https://docs.stripe.com/payments/ach-direct-debit",
+    "note": "US bank-account debits and mandates."
+  },
+  "stripePayouts": {
+    "label": "Stripe: payouts",
+    "url": "https://docs.stripe.com/payouts",
+    "note": "First payout, settlement and payout schedules."
+  },
+  "stripeDisputes": {
+    "label": "Stripe: respond to disputes",
+    "url": "https://docs.stripe.com/disputes/responding",
+    "note": "Dispute responses through the Dashboard or API."
+  },
+  "squareHardware": {
+    "label": "Square: POS hardware",
+    "url": "https://squareup.com/us/en/hardware",
+    "note": "Square Reader, Terminal and Register."
+  },
+  "squareSubscriptions": {
+    "label": "Square: customer subscriptions",
+    "url": "https://squareup.com/help/us/en/article/7627-get-started-with-subscriptions-in-dashboard",
+    "note": "Recurring customer subscription plans."
+  },
+  "squareTransfers": {
+    "label": "Square: transfer options",
+    "url": "https://squareup.com/help/us/en/article/3807-deposit-options-with-square",
+    "note": "Standard next-business-day transfers and cutoff."
+  },
+  "squareDisputes": {
+    "label": "Square: manage payment disputes",
+    "url": "https://squareup.com/help/us/en/article/3882-payment-disputes-walkthrough",
+    "note": "Card dispute notifications, Dashboard evidence and ACH reversals."
+  },
+  "squareExport": {
+    "label": "Square: view and search transactions",
+    "url": "https://squareup.com/help/us/en/article/5145-transaction-search",
+    "note": "Dashboard export of transaction details as CSV."
+  },
+  "squareRates": {
+    "label": "Square: US processing rates",
+    "url": "https://squareup.com/help/us/en/article/5068-what-are-square-s-fees",
+    "note": "Plan and channel rates, including ACH through Square Invoices."
+  },
+  "squareSurcharging": {
+    "label": "Square: credit card surcharges",
+    "url": "https://squareup.com/help/us/en/article/8596-set-up-and-manage-card-surcharges",
+    "note": "Separate credit-card surcharge feature with channel limits; does not establish dual pricing or cash discount support."
+  },
+  "nistRmf": {
+    "label": "NIST: AI Risk Management Framework 1.0",
+    "url": "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-1.pdf",
+    "note": "Risk ownership, mapping, measurement and management."
+  },
+  "nistGen": {
+    "label": "NIST: Generative AI Profile (AI 600-1)",
+    "url": "https://doi.org/10.6028/NIST.AI.600-1",
+    "note": "Pre-deployment testing, incident disclosure and monitoring."
+  },
+  "owaspAgency": {
+    "label": "OWASP: Excessive Agency (LLM06:2025)",
+    "url": "https://genai.owasp.org/llmrisk/llm062025-excessive-agency/",
+    "note": "Least privilege, narrow tools, human approval and activity monitoring."
+  },
+  "owaspInjection": {
+    "label": "OWASP: Prompt Injection (LLM01:2025)",
+    "url": "https://genai.owasp.org/llmrisk/llm01-prompt-injection/",
+    "note": "Treat external content as untrusted; separate it from instructions and enforce permissions outside the model."
+  },
+  "hubspotScopes": {
+    "label": "HubSpot: app authentication scopes",
+    "url": "https://developers.hubspot.com/docs/apps/developer-platform/build-apps/authentication/scopes",
+    "note": "Object-specific read and write scopes for CRM contacts."
+  },
+  "salesforcePermissions": {
+    "label": "Salesforce: API security and record sharing",
+    "url": "https://developer.salesforce.com/docs/platform/api/guide/sforce-api-concepts-security.html",
+    "note": "Permissions and record sharing constrain API access."
+  },
+  "squareSignup": {
+    "label": "Square: set up an account",
+    "url": "https://squareup.com/help/us/en/article/5123-square-get-started-guide",
+    "note": "Direct signup, activation and bank linking."
+  },
+  "visaRules": {
+    "label": "Visa: Core Rules and Product and Service Rules",
+    "url": "https://usa.visa.com/dam/VCOM/download/about-visa/visa-rules-public.pdf",
+    "note": "October 2026 edition, U.S. notice and surcharge conditions including written notice before announcement or launch."
+  },
+  "mastercardMerchant": {
+    "label": "Mastercard: U.S. merchant surcharge summary",
+    "url": "https://preview.mastercard.com/us/en/business/support/merchant-surcharge-rules.html",
+    "note": "Cost-based cap up to 4%, disclosures, debit and prepaid exclusions."
+  },
+  "mastercardRegistration": {
+    "label": "Mastercard: U.S. merchant registration update",
+    "url": "https://preview.mastercard.com/us/en/business/support/merchant-surcharge-rules/form.html",
+    "note": "U.S. web registration is temporarily waived while notification and registration rules are being updated."
+  },
+  "discoverRules": {
+    "label": "Discover Global Network: operating regulations access",
+    "url": "https://servicecenter.discoverglobalnetwork.com/onlineform/contact-us",
+    "note": "Discover directs acquirers and processors to its EASI Portal for Operating Regulations."
+  },
+  "structuredData": {
+    "label": "Google: structured data guidelines",
+    "url": "https://developers.google.com/search/docs/appearance/structured-data/sd-policies",
+    "note": "Markup must represent the page and describe content visible to readers."
+  },
+  "squareCardExport": {
+    "label": "Square: export saved cards",
+    "url": "https://squareup.com/help/us/en/article/7871-export-card-on-file-to-third-party-payment-processors",
+    "note": "Secure transfer of eligible saved cards to a PCI DSS Level 1 processor."
+  },
+  "squareCardImport": {
+    "label": "Square: import saved cards",
+    "url": "https://squareup.com/help/us/en/article/7888-import-third-party-card-data-to-square",
+    "note": "One-time card import excludes subscription schedules."
+  },
+  "squareCashDiscount": {
+    "label": "Square: cash discounting",
+    "url": "https://squareup.com/us/en/the-bottom-line/managing-your-finances/cash-discounting",
+    "note": "Configure a discount in Dashboard and apply it to cash purchases."
+  },
+  "squareTerms": {
+    "label": "Square: US Payment Terms",
+    "url": "https://squareup.com/us/en/legal/general/payment",
+    "note": "Account closure, pending payments and continuing obligations."
+  },
+  "stripeTerms": {
+    "label": "Stripe: Services Agreement",
+    "url": "https://stripe.com/legal/ssa",
+    "note": "Standard agreement termination through Dashboard."
   }
 } as const;
 export type SourceId = keyof typeof sources;

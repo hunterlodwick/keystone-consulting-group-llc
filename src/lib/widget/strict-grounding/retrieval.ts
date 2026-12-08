@@ -12,13 +12,17 @@ const ALIASES: Record<string,string[]> = {
   '/services/grok-bot': ['grok bot','grok'],
   '/services/meta-muse': ['meta muse','muse'],
   '/services/ai-agents': ['virtual assistants','ai assistants','named assistants'],
-  '/services/web-design': ['aeo','answer engine optimization','website builds','custom business website','interactive 3d'],
+  '/services/web-design': ['aeo on a kcg website build','aeo examples for hours','website builds','custom business website','interactive 3d'],
   '/services/pos-placement': ['pos placement','kitchen display','kitchen screens','wireless readers','smart terminals','free hardware'],
   '/services/google-business': ['google business profile setup'],
   '/services/bpo': ['bpo','business process outsourcing'],
   '/services/prep-to-sell': ['prep to sell','prepare to sell','exit preparation'],
   '/services/crm': ['crm systems','crm setup'],
   '/services': ['service catalog','bpo services'],
+  '/about': ['about keystone consulting group','about kcg','who is kcg','what is kcg','who owns kcg','who are the owners','who founded kcg','company owners'],
+  '/services/aeo': ['aeo','aeo service','answer engine optimization','recommended by chatgpt','get recommended by chatgpt','chatgpt recommendations for my business'],
+  '/services/ai-voice-receptionist': ['ai voice receptionist','voice receptionist','ai receptionist'],
+  '/services/website-and-payment-processing': ['website design and payment processing','website and payment processing','website and payments'],
   '/services/automations': ['automations','system integrations'],
   '/services/consulting': ['consulting'],
   '/services/business-loans': ['business loans'],
@@ -40,12 +44,15 @@ const hasPhrase = (q:string,p:string) => ` ${q} `.includes(` ${phrase(p)} `);
  * Ambiguous routes and weak matches preserve the existing scoped planner. */
 export function retrievePublic(question: string, approved: ApprovedPassage[]): {topic:Topic; evidence:ApprovedPassage[]} | null {
   const q=phrase(question), qt=terms(question);
+  const groups=new Map<string,ApprovedPassage[]>();
+  for (const e of approved.filter(e=>e.id.startsWith('public.'))) groups.set(e.route,[...(groups.get(e.route)??[]),e]);
+  // Company identity questions ("what is KCG", "who owns KCG") use the About page.
+  const identity=/^(?:what is|who is|who are|tell me about|about)\s+(?:the\s+)?(?:kcg|keystone(?: consulting group)?(?: llc)?)(?:\s+company)?$|^(?:who (?:owns|founded|runs)|who are the (?:owners|founders) of)\s+(?:kcg|keystone(?: consulting group)?(?: llc)?)$/;
+  if (identity.test(q) && groups.has('/about')) return {topic:'public',evidence:groups.get('/about')!.slice(0,2)};
   if (!qt.length || /^(?:yes|no|that|okay|ok|sure)$/.test(q) || /^i (?:run|own|have) (?:a |an )?/.test(q)) return null;
   // Explicitly excluded and nonpublic route requests may not fall through to a
   // similarly named guide or generic public claim.
   const literalRoutes: string[] = question.match(/\/[a-z0-9/-]+/gi) ?? [];
-  const groups=new Map<string,ApprovedPassage[]>();
-  for (const e of approved.filter(e=>e.id.startsWith('public.'))) groups.set(e.route,[...(groups.get(e.route)??[]),e]);
   const routeScores = [...groups].map(([route,entries])=> {
     const title=entries[0].title??'';
     const titleTerms=terms(title);

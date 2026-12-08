@@ -1,3 +1,4 @@
+import { landingPages } from '../content/landing-pages';
 import { paymentProcessingAnswer, paymentProcessingFaq, paymentProcessingGuides } from '../content/payment-processing';
 import React, { useEffect } from 'react';
 import { 
@@ -378,12 +379,12 @@ const SERVICES_DETAIL: ServiceDetail[] = [
   },
   {
       "id": "crm",
-      "title": "CRM Systems",
+      "title": "Custom CRM for small service businesses",
       "icon": LayoutDashboard,
       "image": "/images/services/crm.jpg",
       "imageAlt": "Laptop with dark CRM screen glow and teal accents",
       "tagline": "Know who needs a call before the deal goes quiet.",
-      "heroDesc": "Your team should be able to open the pipeline and know what happens next. We build custom CRMs or configure the HubSpot, Salesforce or GoHighLevel you already pay for. The aim is simple: keep customer history and follow-up with the business, instead of scattered across phones and notebooks.",
+      "heroDesc": "Keystone Consulting Group builds custom CRM software for small service businesses. We can also configure the HubSpot, Salesforce or GoHighLevel you already use, so customer history and follow-up stay with the business.",
       "problem": [
           "If two or more people sell or quote, a missed handoff can leave a good prospect waiting. Trades with outstanding estimates feel this every week. So do teams whose Monday meeting exists mainly to find out where deals stand. The follow-up that never happens is money you never get the chance to earn."
       ],
@@ -493,7 +494,7 @@ const SERVICES_DETAIL: ServiceDetail[] = [
           },
           {
               "question": "What does it cost?",
-              "answer": "Cost depends on configuration, migration and connections. The quote separates implementation from platform fees and support so you can judge the full commitment."
+              "answer": "Cost depends on configuration, migration and connections. The quote separates implementation from platform and support costs so you can judge the full commitment."
           },
           {
               "question": "Can it text leads automatically?",
@@ -1574,7 +1575,7 @@ const SERVICES_DETAIL: ServiceDetail[] = [
               "title": "Compare offers beyond the headline payment",
               "image": "/images/services/sub/sba-term-loans.jpg",
               "icon": FileText,
-              "desc": "Know what an offer asks of the business. We organise the information needed to compare proceeds received, total repayment and payment frequency, alongside fees and security terms. A factor rate is not an annual percentage rate. We identify unclear terms for the provider to explain in writing."
+              "desc": "Know what an offer asks of the business. We organise the information needed to compare proceeds received, total repayment and payment frequency, alongside costs and security terms. A factor rate is not an annual percentage rate. We identify unclear terms for the provider to explain in writing."
           },
           {
               "title": "Present a complete funding request",
@@ -1687,7 +1688,7 @@ const SERVICES_DETAIL: ServiceDetail[] = [
           "Equipment funding options",
           "Expansion funding support",
           "Application preparation",
-          "Repayment and fee comparison",
+          "Repayment and cost comparison",
           "Funding-condition tracking"
       ]
   },
@@ -1892,6 +1893,13 @@ export default function ServicesPage({ onOpenModal, onNavigate }: ServicesPagePr
         </div>
       </section>
 
+      <section className="mx-auto max-w-7xl px-6 py-8 md:px-12">
+        <h2 className="font-serif text-3xl text-white">Website, search and phone services</h2>
+        <ul className="mt-4 flex flex-wrap gap-x-6 gap-y-3">
+          {landingPages.map(page => <li key={page.path}><a className="text-teal underline underline-offset-4" href={page.path}>{page.label}</a></li>)}
+        </ul>
+      </section>
+
       {/* Service Sections */}
       {SERVICES_DETAIL.map((service, idx) => {
         const cta = ctaFor(service.id, service.title);
@@ -2017,7 +2025,7 @@ function DeepServiceContent({ service, onOpenModal }: { service: ServiceDetail; 
       <header className="max-w-6xl mx-auto px-6 md:px-12">
         <a href="/services" className="inline-flex items-center min-h-11 text-teal underline underline-offset-4 mb-6">All services</a>
         <h1 className="font-serif text-4xl sm:text-5xl md:text-7xl text-white leading-tight mb-6 break-words">{service.title}</h1>
-        <p className="text-teal text-xl md:text-2xl mb-5">{service.tagline}</p>
+        {service.id !== 'crm' && <p className="text-teal text-xl md:text-2xl mb-5">{service.tagline}</p>}
         <p className={`${prose} text-lg max-w-3xl`}>{service.heroDesc}</p>
         {webCta && <button onClick={() => onOpenModal(webCta.hero, <ContactForm />)} className="inline-flex items-center gap-3 px-6 py-4 mt-7 bg-teal text-white font-medium rounded-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-teal">{webCta.hero}<ArrowRight aria-hidden="true" className="w-4 h-4" /></button>}
         {service.heroNote && <p className="text-offwhite/70 max-w-3xl mt-4 text-sm leading-relaxed">{service.heroNote}</p>}
@@ -2031,6 +2039,20 @@ function DeepServiceContent({ service, onOpenModal }: { service: ServiceDetail; 
         <img src={service.image} alt={service.imageAlt} width={1200} height={675} className="block w-full h-auto rounded-2xl" />
       </header>
 
+      {service.id === 'crm' && <section className="mx-auto max-w-6xl px-6 py-10 md:px-12">
+        <h2 className={heading}>Who it is for</h2>
+        <ul className={`${prose} mt-4 list-disc space-y-2 pl-5`}>
+          <li>Trades and service teams that quote work and follow up with customers.</li>
+          <li>Teams sharing a pipeline across sales and operations.</li>
+          <li>Owners moving customer notes and tasks out of spreadsheets.</li>
+        </ul>
+        <h3 className="mt-6 font-serif text-2xl text-white">Keystone OS</h3>
+        <p className={`${prose} mt-2`}>We built Keystone OS to track our agency’s client projects and deadlines in one place. <a href="/work" className="text-teal underline">See the custom CRM on our work page</a>.</p>
+      </section>}
+      {landingPages.filter(page => page.links.some(link => link.href === `/services/${service.id}`)).map(page =>
+        <p key={page.path} className="mx-auto mt-6 max-w-6xl px-6 md:px-12"><a href={page.path} className="text-teal underline">{page.label}</a></p>
+      )}
+
       {service.problem && <section className="max-w-6xl mx-auto px-6 md:px-12 py-16 md:py-24 grid md:grid-cols-[1fr_1.5fr] gap-8 md:gap-16">
         <h2 className={heading}>{service.id === 'web-design' ? 'The site is there. The enquiries are another matter.' : 'The work keeps landing back on your desk.'}</h2>
         <div className="space-y-5">{service.problem.map(p => <p key={p} className={prose}>{p}</p>)}</div>
@@ -2043,7 +2065,7 @@ function DeepServiceContent({ service, onOpenModal }: { service: ServiceDetail; 
             {service.sections.map(sub => <section key={sub.title} className="grid md:grid-cols-[0.8fr_1.5fr] gap-6 md:gap-12 border-t border-white/10 pt-8">
               <div>
                 <h3 className="font-serif text-2xl md:text-3xl text-white mb-5">{sub.title}</h3>
-                <img src={sub.image ?? `/images/services/sub/${slugify(sub.title)}.jpg`} alt="" loading="lazy" width={480} height={sub.image?.startsWith("/screenshots/") ? 320 : 480} className={sub.image?.startsWith("/screenshots/") ? "w-full h-40 md:h-60 object-cover rounded-xl" : "block w-full h-auto rounded-xl"} />
+                <img src={sub.image ?? `/images/services/sub/${slugify(sub.title)}.jpg`} alt="" aria-hidden="true" loading="lazy" width={480} height={sub.image?.startsWith("/screenshots/") ? 320 : 480} className={sub.image?.startsWith("/screenshots/") ? "w-full h-40 md:h-60 object-cover rounded-xl" : "block w-full h-auto rounded-xl"} />
               </div>
               <div className="space-y-5">
                 <p className={prose}>{sub.desc}</p>
@@ -2258,32 +2280,43 @@ const paymentEquipment = [
 export function PaymentProcessingPage({ onAudit }: { onAudit: () => void }) {
   const heading = 'font-serif text-3xl leading-tight text-white sm:text-4xl';
   const prose = 'text-sm leading-relaxed text-offwhite/80 sm:text-base';
-  const label = 'text-xs font-semibold uppercase tracking-[0.14em] text-teal-soft [[data-theme=light]_&]:text-teal';
   const auditClass = 'inline-flex min-h-11 items-center justify-center gap-2 rounded-sm bg-teal px-5 py-3 text-sm font-medium text-white transition-colors hover:bg-teal/85 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-teal';
   return (
     <article className="mx-auto max-w-6xl px-5 pb-16 pt-24 sm:px-8 sm:pb-20 sm:pt-28 lg:px-10 lg:pt-32">
       <header className="border-b border-teal/20 pb-9 sm:pb-12">
-        <p className={label}>Keystone Consulting Group</p>
         <h1 className="mt-3 max-w-4xl text-balance font-serif text-4xl leading-[1.06] text-white sm:text-5xl lg:text-6xl">
           Payment processing for small businesses
         </h1>
-        <p className={`${prose} mt-4 max-w-2xl sm:text-lg`}>
-          Understand what cards cost you, compare pricing, and get a checkout that fits how you sell. We start with your merchant statement, not a pitch to switch processors.
-        </p>
+        <p data-answer-first="true" className={`${prose} mt-4 max-w-3xl sm:text-lg`}>{paymentProcessingAnswer}</p>
         <button type="button" onClick={onAudit} className={`${auditClass} mt-6`}>
           Get a Free Profit Leak Analysis <ArrowRight className="h-4 w-4" aria-hidden="true" />
         </button>
       </header>
 
-      <section aria-labelledby="payment-answer-heading" className="border-b border-teal/20 py-9 sm:py-12">
-        <h2 id="payment-answer-heading" className={heading}>How does KCG lower payment processing costs?</h2>
-        <p data-answer-first="true" className={`${prose} mt-3 max-w-3xl`}>{paymentProcessingAnswer}</p>
+      <section className="border-b border-teal/20 py-9 sm:py-12">
+        <h2 className={heading}>What the Edge Program includes</h2>
+        <ul className={`${prose} mt-4 list-disc space-y-2 pl-5`}>
+          <li>Payments Hub displays a card price and a lower cash price before the customer pays.</li>
+          <li>We check eligibility, disclosures and checkout setup with the processor.</li>
+          <li>The receipt shows the price applied for the payment method used.</li>
+        </ul>
+      </section>
+
+      <section className="grid gap-5 border-b border-teal/20 py-9 sm:py-12 md:grid-cols-2">
+        <div>
+          <h2 className={heading}>Who it is for</h2>
+          <p className={`${prose} mt-3`}>Small businesses that accept cash and can post both prices clearly before customers choose how to pay.</p>
+        </div>
+        <div>
+          <h2 className={heading}>Who it is not for</h2>
+          <p className={`${prose} mt-3`}>Businesses whose checkout cannot display both prices or whose proposed setup is restricted in that state or channel. Review the <a className="underline" href="/guides/dual-pricing-laws">state pricing guides</a> before making a change.</p>
+        </div>
       </section>
 
       <section id="statement-review" className="scroll-mt-24 py-9 sm:py-12">
         <h2 className={heading}>Start with the statement</h2>
         <p className={`${prose} mt-3 max-w-3xl`}>
-          We review your recent statements to separate underlying card costs from processor markup, monthly fees, and other charges. We look at your mix of debit cards, credit cards and rewards cards, how you accept them, and where transactions may be qualifying for a higher-cost interchange category.
+          We review your recent statements to separate underlying card costs from processor markup, monthly costs and other charges. We look at your mix of debit cards, credit cards and rewards cards, how you accept them, and where transactions may be qualifying for a higher-cost interchange category.
         </p>
         <p className={`${prose} mt-3 max-w-3xl`}>
           You see what you pay today, which costs may be avoidable, and what we’d compare before you change anything.
@@ -2296,13 +2329,13 @@ export function PaymentProcessingPage({ onAudit }: { onAudit: () => void }) {
           <section id="interchange-plus" className="scroll-mt-24 rounded-md border border-white/20 bg-white/[0.03] p-5 sm:p-6">
             <h3 className="font-serif text-2xl leading-tight text-white">Interchange-plus</h3>
             <p className={`${prose} mt-3`}>
-              The card networks set interchange. Interchange-plus separates that cost from the processor’s markup. Network fees can also affect your total. We shop the processor markup and compare the likely total cost using your actual card mix, volume, and transaction setup. We do not set interchange or promise a rate.
+              The card networks set interchange. Interchange-plus separates that cost from the processor’s markup. Network costs can also affect your total. We shop the processor markup and compare the likely total cost using your actual card mix, volume, and transaction setup. We do not set interchange or promise a rate.
             </p>
           </section>
           <section id="dual-pricing" className="scroll-mt-24 rounded-md border border-white/20 bg-white/[0.03] p-5 sm:p-6">
             <h3 className="font-serif text-2xl leading-tight text-white">Dual pricing</h3>
             <p className={`${prose} mt-3`}>
-              Where eligible, you can show a clear cash price and a clear card price before customers choose how to pay. We check fit, disclosures, and checkout setup with the processor. Eligibility depends on applicable law, card-network rules, and processor requirements; it isn’t a fit for every business.
+              Where eligible, you can show a clear cash price and a clear card price before customers choose how to pay. We check fit, disclosures, and checkout setup with the processor. Eligibility depends on applicable law, card-network rules, and processor requirements.
             </p>
           </section>
         </div>
@@ -2338,6 +2371,7 @@ export function PaymentProcessingPage({ onAudit }: { onAudit: () => void }) {
         </div>
         <nav aria-label="Payment processing guides" className="mt-6">
           <h3 className="font-semibold text-white">Explore the payment guides</h3>
+          <p className={`${prose} mt-3`}><a className="underline" href="/services/website-and-payment-processing">Website design and payment processing together</a></p>
           <ul className="mt-3 grid gap-3 sm:grid-cols-2">
             {paymentProcessingGuides.map(({ slug, title }) => (
               <li key={slug}><a href={`/guides/${slug}`} className="text-teal-soft underline underline-offset-4 [[data-theme=light]_&]:text-teal">{title}</a></li>

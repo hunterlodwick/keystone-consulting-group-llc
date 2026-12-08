@@ -12,7 +12,7 @@ export function validateArtifact(raw: unknown, expectedHash: string): ApprovedPa
   try {
     if (digest(raw) !== expectedHash) return [];
     const a = raw as { schema: number; passages: ApprovedPassage[] };
-    if (a.schema !== 1 || !Array.isArray(a.passages) || a.passages.length !== 254) return [];
+    if (a.schema !== 1 || !Array.isArray(a.passages) || a.passages.length !== 264) return [];
     const ids = new Set<string>();
     for (const p of a.passages) {
       if (!p || ids.has(p.id) || !safeRoute(p.route) || !safeHref(p.href, p.route)) return [];

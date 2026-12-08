@@ -1,3 +1,8 @@
+import LandingPage from './pages/LandingPage';
+import { landingPages } from './content/landing-pages';
+import AboutPage from './pages/AboutPage';
+import NotFoundPage from './pages/NotFoundPage';
+import { hasSitePage } from './content/site-seo';
 import PricingPage from './pages/PricingPage';
 import LegalPage from './pages/LegalPage';
 import GuidesPage, { GuideHead } from './pages/GuidesPage';
@@ -736,7 +741,7 @@ const NAV_DROPDOWNS = {
   financial: {
     label: 'Payment Processing',
     items: [
-      { name: 'Low Rate Payment Processing', icon: CreditCard, desc: 'Interchange-plus & zero-fee Edge Program', href: '/#calculator' },
+      { name: 'Low Rate Payment Processing', icon: CreditCard, desc: 'Interchange-plus and the Edge dual pricing program', href: '/#calculator' },
       { name: 'Consumer Financing', icon: Banknote, desc: 'Let customers pay over time. You get paid now.', href: '/services/consumer-financing' },
       { name: 'Business Loans', icon: TrendingUp, desc: 'Fast capital for growth, equipment & working cash', href: '/services/business-loans' },
       { name: 'POS Placement', icon: MonitorSmartphone, desc: 'Free smart terminals & POS hardware placement', href: '/services/pos-placement' },
@@ -746,6 +751,8 @@ const NAV_DROPDOWNS = {
     label: 'Website Design',
     items: [
       { name: 'Website Design', icon: Code, desc: 'Business sites, stores, bookings and AI chat', href: '/services/web-design' },
+      { name: 'Website Design and Payments', icon: CreditCard, desc: 'Website and checkout setup from one team', href: '/services/website-and-payment-processing' },
+      { name: 'Answer Engine Optimization', icon: Search, desc: 'Make service answers easy for search systems to find', href: '/services/aeo' },
       { name: 'Google My Business Profile', icon: Search, desc: 'Optimize your local search presence & reviews', href: '/services/google-business' },
       { name: 'SEO Services', icon: Globe, desc: 'Rank higher & drive organic traffic to your site', href: '/services/seo' },
       { name: 'BPO Services', icon: Headphones, desc: 'Hands-off lead generation & appointment setting', href: '/services/bpo' },
@@ -756,6 +763,7 @@ const NAV_DROPDOWNS = {
     items: [
       { name: 'Custom CRM', icon: LayoutDashboard, desc: 'CRMs built around your unique workflow', href: '/services/crm' },
       { name: 'AI Automations', icon: Bot, desc: 'AI agents, chatbots & workflow automation', href: '/services/automations' },
+      { name: 'AI Voice Receptionist', icon: Headphones, desc: 'Answer calls and pass job details to staff', href: '/services/ai-voice-receptionist' },
       { name: 'Virtual Assistants', icon: Bot, desc: 'Ongoing jobs in apps you already use, under owner review', href: '/services/ai-agents' },
       { name: 'Consulting Services', icon: Compass, desc: 'Strategic advisory to eliminate waste & grow', href: '/services/consulting' },
     ]
@@ -780,7 +788,7 @@ const INDUSTRY_NAV_ITEMS = [
 const STATIC_NAV_ITEMS = [
   { name: "Guides", href: "/guides" },
   { name: "Work", href: "/work" },
-  { name: "About", href: "/#about" },
+  { name: "About", href: "/about" },
   { name: "Book", href: "/#book-a-call" },
 ];
 
@@ -830,10 +838,12 @@ const Header = ({ onOpenModal, theme, onToggleTheme, isHome }: { onOpenModal: (t
           <span className="font-serif text-[15px] sm:text-[17px] xl:text-base leading-tight font-medium tracking-wide text-white">Keystone Consulting Group</span>
         </a>}
         {isHome && (
-          <nav className="kcg-home-masthead-links" aria-label="Main services">
+          <nav className="kcg-home-masthead-links" aria-label="Main navigation">
             <a href="/services/payment-processing">Payments</a>
             <a href="/services/web-design">Websites</a>
             <a href="/services/ai-agents">AI Solutions</a>
+            <a href="/guides">Guides</a>
+            <a href="/about">About</a>
           </nav>
         )}
         {!isHome && <nav className="hidden xl:flex items-center gap-1" aria-label="Main navigation" onMouseLeave={() => setOpenDropdown(null)}>
@@ -1162,7 +1172,7 @@ const Hero = ({ onOpenModal }: { onOpenModal: (title: string, content: React.Rea
           {HERO_CLIENT_RESULTS.map((client) => (
             <li key={client.screenshot}>
               <a href={`/work#${client.screenshot}`} className="kcg-home-case">
-                <img src={`/screenshots/previews/${client.screenshot}.jpg`} alt="" width="800" height="515" loading="lazy" decoding="async" />
+                <img src={`/screenshots/previews/${client.screenshot}.jpg`} alt="" aria-hidden="true" width="800" height="515" loading="lazy" decoding="async" />
                 <span><strong>{client.name}</strong><small>{client.detail}</small></span>
                 <ArrowRight aria-hidden="true" />
               </a>
@@ -1180,7 +1190,7 @@ const Hero = ({ onOpenModal }: { onOpenModal: (title: string, content: React.Rea
         </button>
       </div>
     </div>
-    <p className="kcg-home-motto kcg-home-frame">Unlock. Reinvest. Grow.</p>
+    <p className="kcg-home-motto kcg-home-frame">Payment processing, websites and AI</p>
   </section>
 );
 
@@ -1202,7 +1212,7 @@ const HOMEPAGE_PRODUCTS: {
     id: "web-design",
     title: "Website Builds",
     icon: Code,
-    desc: "Websites built around how your customers decide, not a template. Business sites, stores, bookings and AI chat.",
+    desc: "Websites built around how your customers decide, not a template. We build business sites and online stores with booking and AI chat options.",
     linkTo: "/services/web-design",
     detailAnchor: "#websites",
     image: "/images/card-websites.jpg",
@@ -1234,10 +1244,10 @@ const BUILD_DETAILS = [
         title: "What We Do",
         items: [
           "Line-by-line statement review of your current processor",
-          "Restaurant POS: tables, split checks, tips, and kitchen tickets",
-          "Service POS: deposits, invoices, and mobile take-payment on site",
-          "Retail POS: inventory counts, returns, and counter checkout",
-          "Clear written proposal covering fees, funding, and equipment",
+          "Restaurant POS: table service and kitchen tickets, with split checks and tips",
+          "Service POS: deposits and invoices, with on-site mobile payments",
+          "Retail POS: counter checkout and returns with inventory counts",
+          "Clear written proposal covering processing costs and equipment, with funding terms",
           "A named contact when something breaks, not a phone tree",
         ],
       },
@@ -1306,7 +1316,7 @@ const BUILD_DETAILS = [
       {
         title: "What We Build",
         items: [
-          "Named virtual assistants for ongoing follow-through, briefs, roles, and messaging",
+          "Named virtual assistants for ongoing tasks or briefs, role-based work and messaging",
           "Lead qualification that routes real buyers to you",
           "Follow-up sequences that run without you remembering",
           "Appointment booking straight onto your calendar",
@@ -1931,13 +1941,6 @@ const IntegrationEcosystem = () => {
       </div>
     ));
 
-  const partnerNames = integrations.map((p) => p.name);
-  const lastPartner = partnerNames[partnerNames.length - 1] ?? "";
-  const partnerLead =
-    partnerNames.length > 1
-      ? `${partnerNames.slice(0, -1).join(", ")}, and ${lastPartner}`
-      : lastPartner;
-
   return (
     <section
       id="partners"
@@ -1949,7 +1952,9 @@ const IntegrationEcosystem = () => {
         <h3 id="partners-heading" className="font-serif text-2xl md:text-3xl text-white mb-2">Partners That We Work With</h3>
         <p className="text-offwhite/60 text-sm font-light">Your POS, your gateway, your hardware. We integrate with the tools you're already using.</p>
       </div>
-      <p className="partners-accessible">We work with {partnerLead}.</p>
+      <ul className="partners-accessible" aria-label="Integration partners">
+        {integrations.map(partner => <li key={partner.name}>{partner.name}</li>)}
+      </ul>
       <div
         className="marquee-container"
         aria-hidden="true"
@@ -2088,7 +2093,7 @@ const Footer = ({ onOpenSplash, onOpenModal }: { onOpenSplash: (industryId: stri
               <span className="font-serif text-lg md:text-xl font-medium tracking-wide text-white">Keystone Consulting Group</span>
             </div>
             <p className="text-offwhite/60 text-sm font-light leading-relaxed mb-8">
-              We find the money you're losing to processing fees, fix it, and reinvest the savings into websites, CRMs, and AI tools that grow your business. Your local partner for payment optimization and scaling smart.
+              We find the money you're losing to processing costs, fix it, and reinvest the savings into websites, CRMs, and AI tools that grow your business. Your local partner for payment optimization and scaling smart.
             </p>
             <ul className="space-y-3 text-sm text-offwhite/60 font-light mt-auto">
               <li>Seth: <a href="tel:801-360-9156" className="hover:text-teal transition-colors">(801) 360-9156</a></li>
@@ -2126,6 +2131,8 @@ const Footer = ({ onOpenSplash, onOpenModal }: { onOpenSplash: (industryId: stri
           <div>
             <h4 className="text-white font-medium mb-6">Resources</h4>
             <ul className="space-y-3 text-sm text-offwhite/60 font-light">
+              {landingPages.map(page => <li key={page.path}><a href={page.path} className="hover:text-teal transition-colors">{page.label}</a></li>)}
+              <li><a href="/about" className="hover:text-teal transition-colors">About Keystone Consulting Group</a></li>
               <li><a href="/guides" className="hover:text-teal transition-colors">Business guides & answers</a></li>
               {RESOURCES_DATA.map(res => (
                 <li key={res.id}>
@@ -2211,6 +2218,9 @@ function MainLandingPage({ onOpenModal, onOpenSplash }: { onOpenModal: (title: s
 
 export default function App({ initialPath }: { initialPath?: string } = {}) {
   const [currentPath, setCurrentPath] = useState(initialPath ?? (typeof window === 'undefined' ? '/' : window.location.pathname));
+
+  const routePath = currentPath.replace(/\/+$/, '') || '/';
+  const landingPage = landingPages.find(page => page.path === routePath);
 
   // Theme state - persisted to localStorage
   const [theme, setTheme] = useState(() => {
@@ -2344,8 +2354,8 @@ export default function App({ initialPath }: { initialPath?: string } = {}) {
     '/nonprofits', '/b2b', '/real-estate', '/retail'
   ];
 
-  if (currentPath === '/dashboard') {
-    return <><GuideHead path={currentPath} /><DashboardPage
+  if (routePath === '/dashboard') {
+    return <><GuideHead path={routePath} /><DashboardPage
       onNavigate={(path) => {
         window.history.pushState({}, '', path);
         setCurrentPath(path);
@@ -2357,25 +2367,29 @@ export default function App({ initialPath }: { initialPath?: string } = {}) {
 
   return (
     <div className="min-h-screen bg-charcoal bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-charcoal-dark via-charcoal to-charcoal-dark text-offwhite font-sans selection:bg-teal selection:text-white">
-      <GuideHead path={currentPath} />
-      <Header onOpenModal={handleOpenModal} theme={theme} onToggleTheme={toggleTheme} isHome={currentPath === '/'} />
+      <GuideHead path={routePath} />
+      <Header onOpenModal={handleOpenModal} theme={theme} onToggleTheme={toggleTheme} isHome={routePath === '/'} />
       
-      <main data-mobile-cta-page={Boolean(stickyCtaLabel(currentPath))}>
-        {(currentPath === '/guides' || (currentPath.startsWith('/guides/') && guideBySlug(currentPath.slice(8)))) ? (
-          <GuidesPage path={currentPath} />
-        ) : ['/privacy', '/privacy-policy', '/terms', '/terms-of-service'].includes(currentPath) ? (
-          <LegalPage kind={currentPath === '/privacy' || currentPath === '/privacy-policy' ? 'privacy' : 'terms'} onNavigate={(path) => {
+      <main data-mobile-cta-page={Boolean(stickyCtaLabel(routePath))}>
+        {(routePath === '/guides' || (routePath.startsWith('/guides/') && guideBySlug(routePath.slice(8)))) ? (
+          <GuidesPage path={routePath} />
+        ) : ['/privacy', '/privacy-policy', '/terms', '/terms-of-service'].includes(routePath) ? (
+          <LegalPage kind={routePath === '/privacy' || routePath === '/privacy-policy' ? 'privacy' : 'terms'} onNavigate={(path) => {
             window.history.pushState({}, '', path);
             setCurrentPath(path);
             window.scrollTo(0, 0);
           }} />
-        ) : isAiAgentPath(currentPath) ? (
-          <AiAgentsPage path={currentPath} onOpenModal={handleOpenModal} />
-        ) : currentPath === '/services/payment-processing' ? (
+        ) : routePath === '/about' ? (
+          <AboutPage />
+        ) : isAiAgentPath(routePath) ? (
+          <AiAgentsPage path={routePath} onOpenModal={handleOpenModal} />
+        ) : routePath === '/services/payment-processing' ? (
           <PaymentProcessingPage onAudit={() => handleOpenModal("Get a Free Profit Leak Analysis", <StatementAnalysisForm />)} />
-        ) : currentPath.startsWith('/services/') ? (
+        ) : landingPage ? (
+          <LandingPage page={landingPage} />
+        ) : routePath.startsWith('/services/') && hasSitePage(routePath) ? (
           <SingleServicePage 
-            serviceId={currentPath.replace('/services/', '')}
+            serviceId={routePath.replace('/services/', '')}
             onOpenModal={handleOpenModal}
             onNavigate={(path) => {
               window.history.pushState({}, '', path);
@@ -2383,9 +2397,9 @@ export default function App({ initialPath }: { initialPath?: string } = {}) {
               window.scrollTo(0, 0);
             }}
           />
-        ) : currentPath === '/pricing' ? (
+        ) : routePath === '/pricing' ? (
           <PricingPage onBook={() => handleOpenModal('Book a Call', <ContactForm />)} />
-        ) : currentPath === '/services' ? (
+        ) : routePath === '/services' ? (
           <ServicesPage 
             onOpenModal={handleOpenModal}
             onNavigate={(path) => {
@@ -2394,7 +2408,7 @@ export default function App({ initialPath }: { initialPath?: string } = {}) {
               window.scrollTo(0, 0);
             }}
           />
-        ) : currentPath === '/work' ? (
+        ) : routePath === '/work' ? (
           <WorkPage 
             onOpenModal={handleOpenModal}
             onNavigate={(path) => {
@@ -2403,9 +2417,9 @@ export default function App({ initialPath }: { initialPath?: string } = {}) {
               window.scrollTo(0, 0);
             }}
           />
-        ) : industryRoutes.includes(currentPath) ? (
+        ) : industryRoutes.includes(routePath) ? (
           <IndustryPageTemplate 
-            industryPath={currentPath.substring(1)} 
+            industryPath={routePath.substring(1)}
             onNavigate={(path) => {
               window.history.pushState({}, '', path);
               setCurrentPath(path);
@@ -2413,14 +2427,14 @@ export default function App({ initialPath }: { initialPath?: string } = {}) {
             }} 
             onOpenModal={handleOpenModal} 
           />
-        ) : (
+        ) : routePath === '/' ? (
           <MainLandingPage onOpenModal={handleOpenModal} onOpenSplash={handleOpenSplash} />
-        )}
+        ) : <NotFoundPage />}
       </main>
 
       <Footer onOpenSplash={handleOpenSplash} onOpenModal={handleOpenModal} />
       <MobileStickyCta
-        path={currentPath}
+        path={routePath}
         modalOpen={modalState.isOpen || splashState.isOpen}
         onBook={() => handleOpenModal('Book a Call', <ContactForm />)}
       />

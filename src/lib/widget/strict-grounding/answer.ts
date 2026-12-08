@@ -13,7 +13,7 @@ const LIMITATION = "That published information does not confirm a particular fea
 
 function result(answer: string, reason: string, status: ChatResult["status"] = "abstained"): ChatResult {
   let contentVersion = `${CATALOG_VERSION}:unavailable`;
-  if (availablePassages().length === 254) contentVersion = CATALOG_VERSION;
+  if (availablePassages().length === 264) contentVersion = CATALOG_VERSION;
   return { status, answer, reason, citations: [], notices: [], followUpQuestion: null, nextAction: "none", mode: "extractive", contentVersion };
 }
 
