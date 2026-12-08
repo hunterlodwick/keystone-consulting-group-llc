@@ -10,6 +10,8 @@ export type Section = { heading: string; body: string; sources?: SourceId[]; bul
 export type Guide = {
   reviewed?: string;
   slug: string; title: string; description: string; answer: string;
+  /** Optional <title> base when the search-query wording differs from the H1 (brandTitle adds the suffix). */
+  seoTitle?: string;
   kind: 'pillar' | 'question' | 'comparison' | 'state'; topic: Topic;
   sources: SourceId[]; sections: Section[];
   faq: { question: string; answer: string }[];

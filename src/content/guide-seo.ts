@@ -1,15 +1,16 @@
 import { guideBySlug, guidePath, guideReviewed, guides, MODIFIED, SITE, topics } from './guides';
 import { stateDetails } from './guide-states';
+import { brandTitle, organizationNode } from './organization';
 
 export const hubTitle = 'Business answers for your next decision';
 export const hubDescription = 'Practical, sourced guides to payment processing, websites, AI automation and local SEO for business owners nationwide.';
 export function guideMetadata(path: string) {
   const page = guideBySlug(path.replace(/^\/guides\//, ''));
   const state = page?.kind === 'state' ? stateDetails.find(s => page.slug === `${s.slug}-dual-pricing`) : undefined;
-  const title = `${page?.title ?? hubTitle}${state ? ' 2026 Guide' : ''} | KCG`;
+  const title = brandTitle(page?.seoTitle ?? `${page?.title ?? hubTitle}${state ? ' 2026 Guide' : ''}`);
   const description = state?.metaDescription ?? page?.description ?? hubDescription;
   const canonical = SITE + path;
-  const organization = { '@type': 'Organization', '@id': SITE + '/#organization', name: 'Keystone Consulting Group', alternateName: ['KCG', 'Keystone Consulting Group LLC'], url: SITE, areaServed: { '@type': 'Country', name: 'United States' } };
+  const organization = organizationNode();
   const website = { '@type': 'WebSite', '@id': SITE + '/#website', name: 'Keystone Consulting Group', url: SITE, publisher: { '@id': organization['@id'] } };
   const crumbs = [{ name: 'Home', item: SITE + '/' }, { name: 'Guides', item: SITE + '/guides' }];
   if (page) {

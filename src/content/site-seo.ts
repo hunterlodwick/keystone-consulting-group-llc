@@ -2,6 +2,7 @@ import { paymentProcessingFaq } from './payment-processing';
 import { SITE } from './guides';
 import { guideMetadata, renderMetadata } from './guide-seo';
 import { AI_AGENTS, AI_HUB } from './ai-agents';
+import { brandTitle, founderNodes, organizationNode } from './organization';
 
 // Titles and descriptions reuse the corresponding pages' existing hero copy.
 const pageCopy: Record<string, [string, string]> = {
@@ -139,8 +140,9 @@ export function siteMetadata(path: string) {
   if (!copy) throw new Error(`Missing SEO metadata: ${path}`);
   const [name, description] = copy;
   const canonical = SITE + path;
-  const organization = { '@type': 'Organization', '@id': SITE + '/#organization', name: 'Keystone Consulting Group', alternateName: ['KCG', 'Keystone Consulting Group LLC'], url: SITE, areaServed: { '@type': 'Country', name: 'United States' }, sameAs: ['https://linkedin.com/company/keystone-consulting-group-1'] };
+  const organization = organizationNode(path === '/' || path === '/about');
   const graph: Record<string, unknown>[] = [organization];
+  if (path === '/' || path === '/about') graph.push(...founderNodes());
   if (path === '/') graph.push({ ...organization, '@type': 'ProfessionalService', '@id': SITE + '/#service' });
   else {
     const service = path === '/services' || path.startsWith('/services/') || !['/work', '/privacy', '/terms', '/dashboard'].includes(path);
@@ -160,7 +162,7 @@ export function siteMetadata(path: string) {
   });
   const title = path === '/' ? name
     : path === '/services/payment-processing' ? 'Payment Processing | Keystone Consulting Group (KCG)'
-    : `${name} | KCG`;
+    : brandTitle(name);
   return { title, description, canonical, type: 'website', jsonLd: { '@context': 'https://schema.org', '@graph': graph } };
 }
 export function siteMetadataMarkup(path: string) {
