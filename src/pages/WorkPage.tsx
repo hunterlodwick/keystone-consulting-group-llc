@@ -16,6 +16,9 @@ import {
   Database,
   Workflow,
   Scissors,
+  Signpost,
+  PenTool,
+  Snowflake,
   Code
 } from 'lucide-react';
 import { ContactForm } from '../App';
@@ -47,7 +50,7 @@ const PROJECTS = [
     url: "https://www.ensignpropertiesmanagement.com",
     domain: "ensignpropertiesmanagement.com",
     screenshot: "ensign-properties",
-    desc: "Rentals fill faster when tenants can browse, filter, and apply online. No phone tag, no empty units sitting on the market for weeks while the phone never rings.",
+    desc: "Rentals fill faster when tenants can browse and filter listings, then apply online. No phone tag, no empty units sitting on the market for weeks while the phone never rings.",
     tags: ["Property Management", "Listings", "Search"],
     icon: Building2,
     isConfidential: false
@@ -141,12 +144,45 @@ const PROJECTS = [
     isConfidential: false
   },
   {
+    name: "Gill Signs",
+    label: "Gill Signs",
+    url: "https://gillsigns.com",
+    domain: "gillsigns.com",
+    screenshot: "gill-signs",
+    desc: "A sign shop in Sedalia, Missouri. Each service has its own page, from vehicle lettering and wraps to business signs and custom decals, with a gallery of past work and a quote request form.",
+    tags: ["Signs & Graphics", "Service Pages", "Quote Requests"],
+    icon: Signpost,
+    isConfidential: false
+  },
+  {
+    name: "Collective Covet",
+    label: "Collective Covet",
+    url: "https://www.collectivecovet.com",
+    domain: "collectivecovet.com",
+    screenshot: "collective-covet",
+    desc: "A fine line tattoo and permanent makeup studio in Lehi, Utah. Clients can browse the portfolio and book a service online, and the mentorship page lays out three ways to learn with Vanessa.",
+    tags: ["Tattoo Studio", "Online Booking", "Mentorship"],
+    icon: PenTool,
+    isConfidential: false
+  },
+  {
+    name: "My Christmas Lights Installation",
+    label: "My Christmas Lights",
+    url: "https://mychristmaslightinstallation.com",
+    domain: "mychristmaslightinstallation.com",
+    screenshot: "my-christmas-lights",
+    desc: "A Utah Christmas light installation site for homes and businesses. Visitors can compare renting a seasonal setup with using their own lights, see how the process works, and request a free quote.",
+    tags: ["Holiday Lighting", "Homes & Businesses", "Quote Requests"],
+    icon: Snowflake,
+    isConfidential: false
+  },
+  {
     name: "Keystone OS Dashboard",
     label: "Keystone OS",
     url: "https://keystone-os-dashboard.vercel.app",
     domain: "keystone-os-dashboard.vercel.app",
     screenshot: "keystone-os",
-    desc: "Every project, client, and deadline in one place. We built this to run our own agency. Now we can build one shaped around how your team actually works.",
+    desc: "Every project, client and deadline in one place. We built this to run our own agency. Now we can build one shaped around how your team actually works.",
     tags: ["Custom CRM", "Kanban", "Internal Tools"],
     icon: LayoutDashboard,
     isConfidential: true
@@ -156,12 +192,12 @@ const PROJECTS = [
 const CUSTOM_BUILDS = [
   {
     title: "AI Chat Assistants",
-    desc: "Answer stock, pricing, and policy questions in real time so customers get what they need and you stop playing phone tag for hours every day.",
+    desc: "Answer stock, pricing and policy questions in real time so customers get what they need and you stop playing phone tag for hours every day.",
     icon: Bot
   },
   {
     title: "Operations Dashboards",
-    desc: "Replace the spreadsheet stack with a tool your team actually opens. Job tracking, pipelines, and live reporting in one place.",
+    desc: "Replace the spreadsheet stack with a tool your team actually opens. Job tracking, pipelines and live reporting in one place.",
     icon: LayoutDashboard
   },
   {

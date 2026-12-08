@@ -22,7 +22,7 @@
     "src/pages/IndustryPageTemplate.tsx": "825f8dc991acec715540788560a424edd8c18cb25bf1667c6ee2938926e559d2",
     "src/pages/LegalPage.tsx": "20490788e065801ced1d02a40218f666fe800d62c8c475e14c2515a7e0b779df",
     "src/pages/ServicesPage.tsx": "9d8847b68c3554ba63172f11a71c882afb07fdf969e1064b08856ecda9b99cae",
-    "src/pages/WorkPage.tsx": "e0d0c166009a0b143c611b9a8da6658b7d35c6f5e042b540b806cc15feb89736"
+    "src/pages/WorkPage.tsx": "3d9e6ac7332eaddd3d8e62a426c8e6edaa1591fa3494e9c9aae5fee690cf04dc"
   },
   "routes": [
     "/",
