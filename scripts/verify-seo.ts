@@ -1,3 +1,4 @@
+import { landingPages } from '../src/content/landing-pages';
 import { brandTitle } from '../src/content/organization';
 import { aboutFaq } from '../src/content/about';
 import { isContentDate, sitemapEntries } from './sitemap-dates';
@@ -87,7 +88,7 @@ for (const path of [...publicRoutes, '/dashboard']) {
       assert.ok(expected.description.length >= 150 && expected.description.length <= 160, `${path}: state description length`);
       assert.equal(page.faq[0]?.question, page.title, `${path}: first FAQ question`);
       assert.equal(html.match(/<h1[^>]*>([\s\S]*?)<\/h1>/)?.[1], escapeHtml(page.title), `${path}: state H1`);
-      assert.ok(page.answer.startsWith('Short answer: '));
+      assert.ok(page.verdict || page.answer.startsWith('Short answer: '));
     }
     if (page.kind === 'comparison') {
       assert.ok(page.faq.some(f => f.answer.includes('the provider they apply with')));
@@ -102,6 +103,15 @@ for (const path of [...publicRoutes, '/dashboard']) {
       assert.ok(words >= 40 && words <= 60, `${path}: 40-60 word direct answer`);
     }
     assert.ok(!JSON.stringify(page).includes('—'));
+  }
+  const landing = landingPages.find(page => page.path === path);
+  if (landing) {
+    assert.ok(expected.title.length >= 50 && expected.description.length >= 150 && expected.description.length <= 160, path);
+    assert.ok(html.includes(escapeHtml(landing.opening)), `${path}: visible opening`);
+    for (const type of ['Service', 'BreadcrumbList', 'FAQPage']) {
+      assert.ok(jsonLd['@graph'].some(node => node['@type'] === type), `${path}: ${type} schema`);
+    }
+    for (const item of landing.faq) assert.ok(html.includes(escapeHtml(item.question)) && html.includes(escapeHtml(item.answer)), path);
   }
   if (path === '/services/payment-processing') {
     const words = paymentProcessingAnswer.trim().split(/\s+/).length;
@@ -169,12 +179,15 @@ assert.notEqual(pricing.match(/<h1[^>]*>[\s\S]*?<\/h1>/)?.[0], home.match(/<h1[^
 assert.ok(pricing.includes('$30/month') && pricing.includes('not an all-in processing claim'));
 const llms = await readFile('dist/llms.txt', 'utf8');
 assert.ok(llms.includes(SITE + '/about'));
+for (const path of [...landingPages.map(page => page.path), '/guides/stop-paying-credit-card-processing-fees']) {
+  assert.ok(llms.includes(SITE + path), `${path}: llms link`);
+}
 const hub = await readFile(`dist${staticFile('/guides')}`, 'utf8');
 for (const slug of ['cash-discount-for-restaurants', 'choose-merchant-services-consultant', 'ai-websites-for-local-businesses', 'zero-fee-processing']) {
   const page = guides.find(g => g.slug === slug)!;
   assert.ok(page, `${slug}: buyer question exists`);
   assert.ok(page.sections.length >= 3 && page.sections.length <= 5, `${slug}: section count`);
-  assert.ok(page.sections[0].bullets?.length, `${slug}: opening checklist`);
+  assert.ok(page.tables?.length || page.sections[0].bullets?.length, `${slug}: opening checklist`);
   assert.ok(llms.includes(SITE + guidePath(slug)), `${slug}: llms link`);
   assert.ok(hub.includes(`href="${guidePath(slug)}"`), `${slug}: hub link`);
   const pillar = await readFile(`dist${staticFile(guidePath(topics[page.topic].slug))}`, 'utf8');

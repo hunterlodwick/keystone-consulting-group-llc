@@ -155,5 +155,20 @@ export const stateGuides: Guide[] = stateDetails.map(s => ({
   answer: `Short answer: ${stateVerdict(s)} ${s.cashDetail} ${s.surchargeDetail} ${s.answer}`, sections: s.sections, sources: s.sources,
   faq: [{ question: `Is dual pricing legal in ${s.name}?`, answer: s.pricingFaqAnswer }, ...s.faq],
   related: ['dual-pricing-laws', 'surcharge-vs-cash-discount', 'surcharge-debit-cards', 'surcharge-notice'],
+  ...(s.slug === 'california' ? {
+    verdict: 'Yes. Dual pricing is legal in California when it is set up as a cash discount offered to all buyers.',
+    answer: 'Keystone Consulting Group recommends reviewing your posted prices and checkout together. California’s Attorney General says it generally applies the Italian Colors decision to merchants in circumstances like those of the plaintiffs. Customers should see the price difference before paying.',
+    sources: [...s.sources, 'court' as const],
+    tables: [{
+      title: 'California pricing options',
+      headings: ['Pricing model', 'What it is', 'How California treats it', 'What to show customers'],
+      rows: [
+        ['Surcharge', 'An added charge for paying by credit card.', 'The statute prohibits it. The Attorney General generally follows Italian Colors for similarly situated merchants.', 'Show the price difference before payment. If credit is the only option, include the charge in the advertised price.'],
+        ['Cash discount', 'A lower price for cash, check or another non-credit payment.', 'The statute allows the discount if offered to all prospective buyers.', 'Show the posted price and explain how buyers qualify for the lower price.'],
+        ['Dual pricing', 'The card price and cash price are shown side by side.', 'Use the cash discount allowed by the statute and disclose the difference clearly.', 'Show both prices before the customer chooses how to pay.'],
+      ],
+      rowSources: [['court', 'caSurcharge', 'ca'], ['caCivil', 'court'], ['court', 'caSurcharge']],
+    }],
+  } satisfies Partial<Guide> : {}),
 }));
 export const stateNames = 'Alabama|Alaska|Arizona|Arkansas|California|Colorado|Connecticut|Delaware|Florida|Georgia|Hawaii|Idaho|Illinois|Indiana|Iowa|Kansas|Kentucky|Louisiana|Maine|Maryland|Massachusetts|Michigan|Minnesota|Mississippi|Missouri|Montana|Nebraska|Nevada|New Hampshire|New Jersey|New Mexico|New York|North Carolina|North Dakota|Ohio|Oklahoma|Oregon|Pennsylvania|Rhode Island|South Carolina|South Dakota|Tennessee|Texas|Utah|Vermont|Virginia|Washington|West Virginia|Wisconsin|Wyoming|District of Columbia'.split('|');

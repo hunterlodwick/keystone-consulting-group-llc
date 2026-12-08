@@ -1,17 +1,12 @@
+import { processingCostsGuide, restaurantGuide } from './buyer-guides';
 import type { Guide, Topic, Section } from './guides';
 import type { SourceId } from './guide-sources';
 function q(slug: string, topic: Topic, title: string, answer: string, sections: Section[], faq: Guide['faq'], sources: SourceId[], related: string[], legal = false): Guide {
   return { slug, topic, title, answer, description: answer.split('. ').slice(0, 1).join('. ').replace(/\.$/, '') + '.', kind: 'question', sections, faq, sources, related, legal };
 }
 export const questions: Guide[] = [
-  { ...q('cash-discount-for-restaurants', 'payments', 'How does a cash discount program work for a restaurant?',
-    'A restaurant cash discount program gives customers a lower price when they pay cash instead of the displayed card price. Dual pricing shows both prices before payment. Review menus, signs, checkout screens, and receipts together, then have your provider review the setup for your locations before training staff or changing prices.',
-    [
-      { heading: 'Start with a restaurant checklist', body: 'Bring the customer’s complete ordering and payment path to the review.', bullets: ['List dine-in, takeout, online ordering, and telephone payments.', 'Compare prices on menus and signs with the checkout screens.', 'Test cash and both credit and debit cards. Ask how the system handles tips and refunds.', 'Request a proposal covering processing costs plus gateway and equipment terms.'] },
-      { heading: 'Distinguish a discount from an added fee', body: 'A genuine cash discount reduces the displayed card price. Dual pricing displays cash and card prices side by side. Adding a fee to a posted price may be treated as a surcharge regardless of the label. Review the existing dual-pricing and surcharge guides with your provider before choosing the presentation.', sources: ['visa'] },
-      { heading: 'Rehearse service before launch', body: 'Ask the provider to show how the proposed setup handles a split bill, a tip, a void, and a partial refund. Have staff explain the displayed prices before payment. Compare the menu, terminal total, and receipt in each scenario, and resolve inconsistencies before serving customers under the new setup.' },
-      { heading: 'Request KCG’s free statement audit', body: 'Start with KCG’s free statement audit and describe your restaurant’s payment channels. Ask for a complete proposal and a demonstration of the proposed checkout. Use the contact form below to discuss the review; do not send card details.' },
-    ], [{ question: 'Does cash discount mean adding a fee at checkout?', answer: 'A genuine discount reduces a displayed price. Adding a fee to a posted price may be a surcharge. Review how prices appear on the menu and receipt and at checkout with your provider.' }, { question: 'Can the same setup cover online orders?', answer: 'Confirm each channel separately. Ask your provider to demonstrate the prices customers see before payment and the resulting receipt for online orders as well as in-person service.' }], ['visa'], ['dual-pricing-laws', 'surcharge-vs-cash-discount', 'zero-fee-processing', 'payment-processing'], true), reviewed: '2026-11-09', seoTitle: 'Restaurant Cash Discount Programs' },
+  restaurantGuide,
+  processingCostsGuide,
   { ...q('choose-merchant-services-consultant', 'payments', 'What does a merchant services consultant do, and how do I choose one?',
     'A merchant services consultant helps you review payment costs, compare proposals, and match processing to how your business takes payments. Choose one who reviews your statement, explains every cost component, and demonstrates the proposed workflow. Ask for written terms, clear support responsibilities, and a migration plan before agreeing to change providers.',
     [

@@ -1,3 +1,4 @@
+import { landingPages } from '../src/content/landing-pages';
 import { isContentDate, sitemapEntries } from './sitemap-dates';
 import assert from 'node:assert/strict';
 import { readFile, writeFile, mkdir } from 'node:fs/promises';
@@ -83,7 +84,7 @@ try {
     }
     const page = guides.find(g => guidePath(g.slug) === path);
     if (page) {
-      if (page.kind === 'state') assert.ok(page.answer.startsWith('Short answer: '));
+      if (page.kind === 'state') assert.ok(page.verdict || page.answer.startsWith('Short answer: '));
       if (page.kind === 'comparison') assert.ok(page.faq.some(f => f.answer.includes('the provider they apply with')));
       assert.equal(await tab.locator('[data-answer-first="true"]').textContent(), page.answer);
       const faq = await tab.locator('.guide-faq').evaluateAll(nodes => nodes.map(node => ({ question: node.querySelector('summary')?.textContent, answer: node.querySelector('p')?.textContent })));
@@ -169,7 +170,7 @@ try {
   await live.close();
 } finally { await browser.close(); }
 // Explicit curl evidence, separate from browser/Fetch checks.
-const curlRoutes = ['/', '/about', '/services', '/services/web-design', '/restaurants', '/work', '/guides', '/guides/payment-processing', '/guides/switch-from-stripe', '/guides/california-dual-pricing'];
+const curlRoutes = ['/', '/about', '/services', '/services/web-design', '/restaurants', '/work', '/guides', '/guides/payment-processing', '/guides/switch-from-stripe', '/guides/california-dual-pricing', '/guides/stop-paying-credit-card-processing-fees', ...landingPages.map(page => page.path)];
 const curlEvidence = curlRoutes.map(path => {
   const result = execFileSync('curl', ['--fail', '--silent', '--show-error', '-w', '\nHTTP_STATUS=%{http_code}', base + path], { encoding: 'utf8', maxBuffer: 5_000_000 });
   assert.ok(result.endsWith('HTTP_STATUS=200'), `curl must return 200 for ${path}`);

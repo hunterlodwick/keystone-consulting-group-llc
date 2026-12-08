@@ -1,3 +1,5 @@
+import LandingPage from './pages/LandingPage';
+import { landingPages } from './content/landing-pages';
 import AboutPage from './pages/AboutPage';
 import NotFoundPage from './pages/NotFoundPage';
 import { hasSitePage } from './content/site-seo';
@@ -739,7 +741,7 @@ const NAV_DROPDOWNS = {
   financial: {
     label: 'Payment Processing',
     items: [
-      { name: 'Low Rate Payment Processing', icon: CreditCard, desc: 'Interchange-plus & zero-fee Edge Program', href: '/#calculator' },
+      { name: 'Low Rate Payment Processing', icon: CreditCard, desc: 'Interchange-plus and the Edge dual pricing program', href: '/#calculator' },
       { name: 'Consumer Financing', icon: Banknote, desc: 'Let customers pay over time. You get paid now.', href: '/services/consumer-financing' },
       { name: 'Business Loans', icon: TrendingUp, desc: 'Fast capital for growth, equipment & working cash', href: '/services/business-loans' },
       { name: 'POS Placement', icon: MonitorSmartphone, desc: 'Free smart terminals & POS hardware placement', href: '/services/pos-placement' },
@@ -749,6 +751,8 @@ const NAV_DROPDOWNS = {
     label: 'Website Design',
     items: [
       { name: 'Website Design', icon: Code, desc: 'Business sites, stores, bookings and AI chat', href: '/services/web-design' },
+      { name: 'Website Design and Payments', icon: CreditCard, desc: 'Website and checkout setup from one team', href: '/services/website-and-payment-processing' },
+      { name: 'Answer Engine Optimization', icon: Search, desc: 'Make service answers easy for search systems to find', href: '/services/aeo' },
       { name: 'Google My Business Profile', icon: Search, desc: 'Optimize your local search presence & reviews', href: '/services/google-business' },
       { name: 'SEO Services', icon: Globe, desc: 'Rank higher & drive organic traffic to your site', href: '/services/seo' },
       { name: 'BPO Services', icon: Headphones, desc: 'Hands-off lead generation & appointment setting', href: '/services/bpo' },
@@ -759,6 +763,7 @@ const NAV_DROPDOWNS = {
     items: [
       { name: 'Custom CRM', icon: LayoutDashboard, desc: 'CRMs built around your unique workflow', href: '/services/crm' },
       { name: 'AI Automations', icon: Bot, desc: 'AI agents, chatbots & workflow automation', href: '/services/automations' },
+      { name: 'AI Voice Receptionist', icon: Headphones, desc: 'Answer calls and pass job details to staff', href: '/services/ai-voice-receptionist' },
       { name: 'Virtual Assistants', icon: Bot, desc: 'Ongoing jobs in apps you already use, under owner review', href: '/services/ai-agents' },
       { name: 'Consulting Services', icon: Compass, desc: 'Strategic advisory to eliminate waste & grow', href: '/services/consulting' },
     ]
@@ -2088,7 +2093,7 @@ const Footer = ({ onOpenSplash, onOpenModal }: { onOpenSplash: (industryId: stri
               <span className="font-serif text-lg md:text-xl font-medium tracking-wide text-white">Keystone Consulting Group</span>
             </div>
             <p className="text-offwhite/60 text-sm font-light leading-relaxed mb-8">
-              We find the money you're losing to processing fees, fix it, and reinvest the savings into websites, CRMs, and AI tools that grow your business. Your local partner for payment optimization and scaling smart.
+              We find the money you're losing to processing costs, fix it, and reinvest the savings into websites, CRMs, and AI tools that grow your business. Your local partner for payment optimization and scaling smart.
             </p>
             <ul className="space-y-3 text-sm text-offwhite/60 font-light mt-auto">
               <li>Seth: <a href="tel:801-360-9156" className="hover:text-teal transition-colors">(801) 360-9156</a></li>
@@ -2126,6 +2131,7 @@ const Footer = ({ onOpenSplash, onOpenModal }: { onOpenSplash: (industryId: stri
           <div>
             <h4 className="text-white font-medium mb-6">Resources</h4>
             <ul className="space-y-3 text-sm text-offwhite/60 font-light">
+              {landingPages.map(page => <li key={page.path}><a href={page.path} className="hover:text-teal transition-colors">{page.label}</a></li>)}
               <li><a href="/about" className="hover:text-teal transition-colors">About Keystone Consulting Group</a></li>
               <li><a href="/guides" className="hover:text-teal transition-colors">Business guides & answers</a></li>
               {RESOURCES_DATA.map(res => (
@@ -2214,6 +2220,7 @@ export default function App({ initialPath }: { initialPath?: string } = {}) {
   const [currentPath, setCurrentPath] = useState(initialPath ?? (typeof window === 'undefined' ? '/' : window.location.pathname));
 
   const routePath = currentPath.replace(/\/+$/, '') || '/';
+  const landingPage = landingPages.find(page => page.path === routePath);
 
   // Theme state - persisted to localStorage
   const [theme, setTheme] = useState(() => {
@@ -2378,6 +2385,8 @@ export default function App({ initialPath }: { initialPath?: string } = {}) {
           <AiAgentsPage path={routePath} onOpenModal={handleOpenModal} />
         ) : routePath === '/services/payment-processing' ? (
           <PaymentProcessingPage onAudit={() => handleOpenModal("Get a Free Profit Leak Analysis", <StatementAnalysisForm />)} />
+        ) : landingPage ? (
+          <LandingPage page={landingPage} />
         ) : routePath.startsWith('/services/') && hasSitePage(routePath) ? (
           <SingleServicePage 
             serviceId={routePath.replace('/services/', '')}

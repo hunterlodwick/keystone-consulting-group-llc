@@ -1,3 +1,4 @@
+import { landingPages } from './landing-pages';
 import { paymentProcessingFaq } from './payment-processing';
 import { guideBySlug, SITE } from './guides';
 import { aboutFaq } from './about';
@@ -7,6 +8,7 @@ import { brandTitle, founderNodes, organizationNode } from './organization';
 
 // Titles and descriptions reuse the corresponding pages' existing hero copy.
 const pageCopy: Record<string, [string, string]> = {
+  ...Object.fromEntries(landingPages.map(page => [page.path, [page.seoTitle, page.description]])),
   [AI_HUB.path]: [AI_HUB.title, AI_HUB.description],
   ...Object.fromEntries(AI_AGENTS.map((agent) => [agent.path, [agent.title, agent.description]] as const)),
   "/": [
@@ -42,16 +44,16 @@ const pageCopy: Record<string, [string, string]> = {
     "KCG dashboard."
   ],
   "/services/payment-processing": [
-    "Payment Processing for Small Businesses",
-    "Review your card fees with Keystone Consulting Group. Compare interchange-plus and eligible dual pricing, and choose equipment that fits how you take payments."
+    "Dual Pricing Payment Processing",
+    "Keystone Consulting Group reviews your merchant statement, compares interchange-plus and dual pricing, and checks cash discount checkout with your processor."
   ],
   "/services/web-design": [
     "Website Builds",
     "Most sites sit there looking nice while the phone stays quiet. We build the other kind. The kind that stops the scroll, answers questions at 2 AM, and books the appointment before you ever pick up the phone."
   ],
   "/services/crm": [
-    "CRM Systems",
-    "Your team should be able to open the pipeline and know what happens next. We build custom CRMs or configure the HubSpot, Salesforce or GoHighLevel you already pay for. The aim is simple: keep customer history and follow-up with the business, instead of scattered across phones and notebooks."
+    "Custom CRM for Small Service Businesses and Trades",
+    "Get a custom CRM for small service businesses from Keystone Consulting Group. Keep quotes, customer history and follow-up together in your team’s pipeline."
   ],
   "/services/automations": [
     "AI Implementations",
@@ -162,16 +164,17 @@ export function siteMetadata(path: string) {
     crumbs.push({ name, item: canonical });
     graph.push({ '@type': 'BreadcrumbList', itemListElement: crumbs.map((c, i) => ({ '@type': 'ListItem', position: i + 1, ...c })) });
   }
-  if (path === '/about' || path === '/services/payment-processing') graph.push({
+  const pageFaq = path === '/about' ? aboutFaq : path === '/services/payment-processing'
+    ? paymentProcessingFaq : landingPages.find(page => page.path === path)?.faq;
+  if (pageFaq) graph.push({
     '@type': 'FAQPage',
-    '@id': canonical + (path === '/about' ? '#faq' : '#payment-faq'),
-    mainEntity: (path === '/about' ? aboutFaq : paymentProcessingFaq).map(({ question, answer }) => ({
+    '@id': canonical + (path === '/services/payment-processing' ? '#payment-faq' : '#faq'),
+    mainEntity: pageFaq.map(({ question, answer }) => ({
       '@type': 'Question', name: question,
       acceptedAnswer: { '@type': 'Answer', text: answer },
     })),
   });
-  const title = path === '/services/payment-processing' ? 'Payment Processing | Keystone Consulting Group (KCG)'
-    : brandTitle(path === '/about' ? 'About the Company and Owners' : name);
+  const title = brandTitle(path === '/about' ? 'About the Company and Owners' : name);
   return { title, description, canonical, type: 'website', jsonLd: { '@context': 'https://schema.org', '@graph': graph } };
 }
 export function siteMetadataMarkup(path: string) {

@@ -216,3 +216,57 @@ Mastercard’s public www pages returned HTTP 403 to direct requests here. The l
 Discover points to its login-based EASI Portal for operating regulations. American Express points merchants to its login-based rules. Neither public entry point establishes a current U.S. notice period, complete surcharge disclosures, numerical cap or debit and prepaid rules for those two networks. The guide asks readers to get the applicable terms in writing.
 
 The KCG Fluid Pay price is the existing owner-supplied site figure. Processor-specific KCG eligibility, pricing beyond that plan, deposit terms, device support and contract details were not inferred from vendor public sources.
+
+## Run C primary-source fetches, 2026-12-07
+
+Fetched with curl using the Mozilla/5.0 user agent and a 20-second timeout. HTTP 000 records a request that returned no HTTP status. Read the relevant HTML or PDF text for claims used in public copy. The Ninth Circuit opinion quotes California Civil Code §1748.1 because the legislature site returned HTTP 403. New York state guidance supplied the state’s two-price examples. Square invoice pricing supplied readable plan and ACH details.
+
+| Source | HTTP status | Date | URL |
+| --- | --- | --- | --- |
+| ach | 200 | 2026-12-07 | https://www.nacha.org/content/ach-network |
+| adyen | 200 | 2026-12-07 | https://www.adyen.com/pricing |
+| bots | 200 | 2026-12-07 | https://developers.openai.com/api/docs/bots |
+| ca | 200 | 2026-12-07 | https://oag.ca.gov/hiddenfees |
+| caCivil | 403 | 2026-12-07 | https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=CIV&sectionNum=1748.1 |
+| caCivilRetry | 403 | 2026-12-07 | https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?sectionNum=1748.1.&lawCode=CIV |
+| caSurcharge | 200 | 2026-12-07 | https://oag.ca.gov/consumers/general/credit-card-surcharges |
+| chatgpt | 200 | 2026-12-07 | https://help.openai.com/en/articles/9237897-searching-the-web-with-chatgpt |
+| checkout | 200 | 2026-12-07 | https://docs.stripe.com/payments/checkout |
+| court | 200 | 2026-12-07 | https://cdn.ca9.uscourts.gov/datastore/opinions/2018/01/03/15-15873.pdf |
+| ct | 200 | 2026-12-07 | https://portal.ct.gov/dcp/legal/credit-card-surcharge |
+| fluidPartner | 200 | 2026-12-07 | https://www.fluidpay.com/become-a-partner |
+| fluidPricingTools | 200 | 2026-12-07 | https://www.fluidpay.com/articles/how-fluid-pay-supports-fee-programs |
+| fluidSoftware | 200 | 2026-12-07 | https://www.fluidpay.com/partners/software-isv |
+| googleAI | 200 | 2026-12-07 | https://developers.google.com/search/docs/fundamentals/ai-optimization-guide |
+| interchange | 404 | 2026-12-07 | https://www.adyen.com/knowledge-hub/interchange-fees |
+| ma | 200 | 2026-12-07 | https://malegislature.gov/Laws/GeneralLaws/PartI/TitleXX/Chapter140D/Section28A |
+| mastercard | 403 | 2026-12-07 | https://www.mastercard.com/us/en/business/support/merchant-surcharge-rules.html |
+| mastercardMerchant | 200 | 2026-12-07 | https://preview.mastercard.com/us/en/business/support/merchant-surcharge-rules.html |
+| migration | 200 | 2026-12-07 | https://docs.stripe.com/get-started/data-migrations/pan-export |
+| ny | 403 | 2026-12-07 | https://www.nysenate.gov/legislation/laws/GBS/518 |
+| nyGuide | 200 | 2026-12-07 | https://www.governor.ny.gov/news/governor-hochul-announces-new-law-clarify-disclosure-credit-card-surcharges-goes-effect-sunday |
+| square | 200 | 2026-12-07 | https://squareup.com/us/en/pricing |
+| squareCardExport | 200 | 2026-12-07 | https://squareup.com/help/us/en/article/7871-export-card-on-file-to-third-party-payment-processors |
+| squareCashDiscount | 200 | 2026-12-07 | https://squareup.com/us/en/the-bottom-line/managing-your-finances/cash-discounting |
+| squareDisputes | 000 | 2026-12-07 | https://squareup.com/help/us/en/article/3882-payment-disputes-walkthrough |
+| squareExport | 000 | 2026-12-07 | https://squareup.com/help/us/en/article/5145-transaction-search |
+| squareHardware | 200 | 2026-12-07 | https://squareup.com/us/en/hardware |
+| squareInvoicing | 200 | 2026-12-07 | https://squareup.com/us/en/invoices/pricing |
+| squarePricingHelp | 200 | 2026-12-07 | https://squareup.com/help/us/en/article/8406-square-pricing-and-fees |
+| squareRates | 000 | 2026-12-07 | https://squareup.com/help/us/en/article/5068-what-are-square-s-fees |
+| squareRatesRetry | 200 | 2026-12-07 | https://squareup.com/help/us/en/article/5068-what-are-square-s-fees |
+| squareSignup | 200 | 2026-12-07 | https://squareup.com/help/us/en/article/5123-square-get-started-guide |
+| squareSubscriptions | 200 | 2026-12-07 | https://squareup.com/help/us/en/article/7627-get-started-with-subscriptions-in-dashboard |
+| squareTerms | 200 | 2026-12-07 | https://squareup.com/us/en/legal/general/payment |
+| squareTransfers | 200 | 2026-12-07 | https://squareup.com/help/us/en/article/3807-deposit-options-with-square |
+| stripe | 200 | 2026-12-07 | https://stripe.com/pricing |
+| stripeAch | 200 | 2026-12-07 | https://docs.stripe.com/payments/ach-direct-debit |
+| stripeActivate | 200 | 2026-12-07 | https://docs.stripe.com/get-started/account/set-up |
+| stripeBilling | 200 | 2026-12-07 | https://stripe.com/billing/pricing |
+| stripeBusiness | 200 | 2026-12-07 | https://docs.stripe.com/get-started/account/activate |
+| stripeDisputes | 200 | 2026-12-07 | https://docs.stripe.com/disputes/responding |
+| stripePayouts | 200 | 2026-12-07 | https://docs.stripe.com/payouts |
+| stripeTerminal | 200 | 2026-12-07 | https://docs.stripe.com/terminal |
+| stripeTerms | 200 | 2026-12-07 | https://stripe.com/legal/ssa |
+| visa | 200 | 2026-12-07 | https://usa.visa.com/dam/VCOM/global/support-legal/documents/merchant-surcharging-qa-for-web.pdf |
+| squareRegister | 200 | 2026-12-07 | https://squareup.com/us/en/hardware/register |

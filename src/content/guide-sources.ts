@@ -1,4 +1,11 @@
 export const sources = {
+  restaurantCT: { label: 'Connecticut DCP: cash and card pricing', url: 'https://portal.ct.gov/dcp/legal/credit-card-surcharge', note: 'Discusses posted cash and card prices and advance disclosure.' },
+  restaurantNY: { label: 'New York Governor: posted cash and card prices', url: 'https://www.governor.ny.gov/news/governor-hochul-announces-new-law-clarify-disclosure-credit-card-surcharges-goes-effect-sunday', note: 'Discusses side-by-side pricing and price displays.' },
+  restaurantVisa: { label: 'Visa: merchant pricing rules', url: 'https://usa.visa.com/dam/VCOM/global/support-legal/documents/merchant-surcharging-qa-for-web.pdf', note: 'Explains cash discounts and how to present them.' },
+  ach: { label: 'Nacha: the ACH Network', url: 'https://www.nacha.org/content/ach-network', note: 'Bank payments, direct deposits and direct payments.' },
+  adyen: { label: 'Adyen: payment pricing', url: 'https://www.adyen.com/pricing', note: 'Interchange, scheme costs and processor pricing.' },
+  squareInvoicesPricing: { label: 'Square: invoice pricing and plans', url: 'https://squareup.com/us/en/invoices/pricing', note: 'Published plan costs and ACH payments through Square Invoices.' },
+  court: { label: 'Ninth Circuit: Italian Colors v. Becerra', url: 'https://cdn.ca9.uscourts.gov/datastore/opinions/2018/01/03/15-15873.pdf', note: 'Opinion quoting the California statute and addressing its application to the plaintiffs.' },
   "visa": {
     "label": "Visa: US merchant surcharge Q&A",
     "url": "https://usa.visa.com/dam/VCOM/global/support-legal/documents/merchant-surcharging-qa-for-web.pdf",

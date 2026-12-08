@@ -25,6 +25,22 @@
   ],
   "rewrites": [
     {
+      "source": "/services/website-and-payment-processing",
+      "destination": "/services/website-and-payment-processing.html"
+    },
+    {
+      "source": "/services/aeo",
+      "destination": "/services/aeo.html"
+    },
+    {
+      "source": "/services/ai-voice-receptionist",
+      "destination": "/services/ai-voice-receptionist.html"
+    },
+    {
+      "source": "/guides/stop-paying-credit-card-processing-fees",
+      "destination": "/guides/stop-paying-credit-card-processing-fees.html"
+    },
+    {
       "source": "/api/widget/:path*",
       "destination": "/api/widget?__widget_path=widget/:path*"
     },

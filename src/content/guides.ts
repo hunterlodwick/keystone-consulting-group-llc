@@ -22,7 +22,10 @@ export type Guide = {
   kind: 'pillar' | 'question' | 'comparison' | 'state'; topic: Topic;
   sources: SourceId[]; sections: Section[];
   faq: { question: string; answer: string }[];
-  related: string[]; legal?: boolean; stateTable?: boolean;
+  related: string[];
+  relatedLabels?: Record<string, string>;
+  links?: { href: string; label: string }[];
+  legal?: boolean; stateTable?: boolean;
   verdict?: string;
   table?: GuideTable;
   tables?: (GuideTable & { title: string; rowSources: SourceId[][] })[];
@@ -91,7 +94,13 @@ const pillars: Guide[] = [
     related: ['google-map-pack', 'service-area-profile', 'google-reviews', 'chatgpt-recommendations', 'ai-search-seo', 'faq-schema'],
   },
 ];
-export const guides: Guide[] = [...pillars, ...questions, ...comparisons, ...stateGuides];
+const catalog = [...pillars, ...questions, ...comparisons, ...stateGuides];
+const costGuide = questions.find(guide => guide.slug === 'stop-paying-credit-card-processing-fees')!;
+export const guides: Guide[] = catalog.map(guide =>
+  costGuide.related.includes(guide.slug) && !guide.related.includes(costGuide.slug)
+    ? { ...guide, related: [...guide.related, costGuide.slug] }
+    : guide,
+);
 export const guidePath = (slug: string) => `/guides/${slug}`;
 export const guideBySlug = (slug: string) => guides.find(page => page.slug === slug);
 
