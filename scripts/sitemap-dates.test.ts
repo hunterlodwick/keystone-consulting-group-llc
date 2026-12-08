@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
+import { guidePath, guideReviewed, guides } from '../src/content/guides';
 import { isContentDate, sourceDate, sitemapEntries } from './sitemap-dates';
 
 test('source dates use file history and preserve different change dates', () => {
@@ -23,8 +24,10 @@ test('only actual calendar dates are accepted', () => {
 
 test('editorial dates survive without relying on the build day', () => {
   const entries = sitemapEntries();
-  assert.equal(entries.find(entry => entry.path === '/guides/payment-processing')?.modified, '2026-10-28');
-  assert.equal(entries.find(entry => entry.path === '/guides/dual-pricing-laws')?.modified, '2026-12-07');
-  assert.equal(entries.find(entry => entry.path === '/guides/connecticut-dual-pricing')?.modified, '2026-12-07');
+  const datesByPath = new Map(entries.map(entry => [entry.path, entry.modified]));
+  for (const guide of guides) {
+    const path = guidePath(guide.slug);
+    assert.equal(datesByPath.get(path), guideReviewed(guide), path);
+  }
   assert.ok(new Set(entries.map(entry => entry.modified).filter(Boolean)).size > 1);
 });

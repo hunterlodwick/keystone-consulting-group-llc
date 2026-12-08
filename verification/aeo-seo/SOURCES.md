@@ -146,3 +146,73 @@ Mastercard current registration page and older summary conflict. Preserve both c
 No Oklahoma page: search did not establish a reliable current official interpretation. Unreviewed states in the national table are not classified as allowing or banning surcharges. This is not a complete fifty-state legal opinion. Recheck law and network rules before launch.
 
 Competitor pricing pages are snapshots as of Oct 2026, check current. No comparative savings or performance claims. No numeric website costs, private rates, residuals, invented examples of customer outcomes, or testimonials added.
+
+## Run B checks on 2026-12-07
+
+Current sources for the four rewrites and the October recheck. All publishers are the product provider, network, standards body, or public authority named in the label. Row citations in the guides identify the source for each comparison point. The older register above records prior checks.
+
+| Source | URL | Checked | HTTP | What it supports |
+| --- | --- | --- | --- | --- |
+| Visa: US merchant surcharge Q&A | https://usa.visa.com/dam/VCOM/global/support-legal/documents/merchant-surcharging-qa-for-web.pdf | 2026-12-07 | 200 | Merchant Q&A confirms credit-only surcharging, 3% ceiling subject to acceptance cost, disclosures, and cash discount display. October Core Rules additionally specify notice relative to the first public announcement or first assessment. |
+| Connecticut DCP: surcharges | https://portal.ct.gov/dcp/legal/credit-card-surcharge | 2026-12-07 | 200 | Prohibition, genuine discounts and dual posted prices; government exceptions. |
+| New York General Business Law §518 | https://www.nysenate.gov/legislation/laws/GBS/518 | 2026-12-07 | 200 | Full credit price posted; acceptance-cost limit; two prices permitted. |
+| Stripe US public pricing | https://stripe.com/pricing | 2026-12-07 | 200 | Stripe documents separate Payments and Billing products with separate pricing. The page supplies context for comparing more than the headline transaction rate. |
+| Square US public pricing | https://squareup.com/us/en/pricing | 2026-12-07 | 200 | Free/Plus/Premium plans; Free no monthly subscription, processing applies; channel differences. |
+| Stripe payment data export | https://docs.stripe.com/get-started/data-migrations/pan-export | 2026-12-07 | 200 | Stripe excludes Link, subscription objects, and payment history from the secure transfer. Dashboard or API access continues after processing stops if the account remains open. |
+| Stripe Checkout documentation | https://docs.stripe.com/payments/checkout | 2026-12-07 | 200 | Stripe lists hosted and embedded Checkout modes and distinguishes their integration characteristics. |
+| Stripe next-day settlement documentation | https://docs.stripe.com/payouts/next-day-settlement | 2026-12-07 | 200 | Stripe distinguishes next-business-day settlement into its balance from payout and arrival at a bank. This verifies the payment terminology. |
+| Flexxbuy official website | https://www.flexxbuy.com/ | 2026-12-07 | 200 | Flexxbuy describes multiple lenders and provider-dependent business and customer eligibility. |
+| Google: local ranking | https://support.google.com/business/answer/7091?hl=en | 2026-12-07 | 200 | Google calls the factor popularity in its summary and defines prominence in the details. It confirms relevance, distance, review signals and no paid organic ranking. The language-neutral URL returned 429 and the English URL returned 200. |
+| Google: represent your business | https://support.google.com/business/answer/3038177 | 2026-12-07 | 200 | Google distinguishes storefront, service-area and hybrid businesses, prohibits mere mailboxes or ineligible virtual offices, and directs eligible service-area businesses without storefronts to hide their addresses. |
+| Google Maps contribution policy | https://support.google.com/contributionpolicy/answer/7400114 | 2026-12-07 | 200 | Google permits requests for genuine experiences and prohibits review incentives, selective positive solicitation and pressure on ratings or content. |
+| Google Search: AI features | https://developers.google.com/search/docs/fundamentals/ai-optimization-guide | 2026-12-07 | 200 | Google confirms conventional SEO, crawlability and index/snippet eligibility, no AI-specific schema or text file, and inclusion in Search generative AI features in Search Console. The original URL now redirects here. |
+| Google: removal of FAQ rich results | https://developers.google.com/search/updates#removing-faq-rich-result | 2026-12-07 | 200 | Google removed FAQ rich results and retired its documentation. The original documentation redirects to this announcement. |
+| OpenAI crawlers | https://developers.openai.com/api/docs/bots | 2026-12-07 | 200 | OpenAI identifies OAI-SearchBot for search and GPTBot for potential model training. The controls are independent. The earlier URL redirects to this reference. |
+| OpenAI: ChatGPT search | https://help.openai.com/en/articles/9237897-searching-the-web-with-chatgpt | 2026-12-07 | 200 | OpenAI says search placement is not guaranteed and names OAI-SearchBot as the crawler for search inclusion. |
+| NIST AI Risk Management Framework | https://www.nist.gov/itl/ai-risk-management-framework | 2026-12-07 | 200 | NIST still describes the AI RMF as voluntary and AI risk management as ongoing. It links to RMF 1.0 and says a revision is in progress. |
+| American Express: US merchant regulations | https://www.americanexpress.com/us/merchant/merchant-regulations.html | 2026-12-07 | 200 | Official acceptance terms and merchant rules entry point. |
+| Discover Global Network: merchant requirements | https://www.discoverglobalnetwork.com/solutions/pci-compliance/merchant-level-reporting-validation-requirements/ | 2026-12-07 | 200 | Distinguishes direct Discover merchants from those contracted through an acquirer; does not publish surcharge terms. |
+| Mastercard: network rules | https://preview.mastercard.com/content/dam/mccom/shared/business/support/rules-pdfs/mastercard-rules.pdf | 2026-12-07 | 200 | US surcharge calculation, customer disclosure and notice provisions. |
+| Fluid Pay: partner program | https://www.fluidpay.com/become-a-partner | 2026-12-07 | 200 | Partner onboarding, supported terminal types, reporting and dispute notifications. |
+| Fluid Pay: dual pricing and cash discounts | https://www.fluidpay.com/articles/how-fluid-pay-supports-fee-programs | 2026-12-07 | 200 | Supported pricing programs, hosted payments, virtual terminal and recurring card and ACH payments. |
+| Fluid Pay: software partner program | https://www.fluidpay.com/partners/software-isv | 2026-12-07 | 200 | Partner-led setup and partner pricing model. |
+| Stripe: set up an account | https://docs.stripe.com/get-started/account/set-up | 2026-12-07 | 200 | Account activation and business information. |
+| Stripe: Terminal | https://docs.stripe.com/terminal | 2026-12-07 | 200 | In-person payments with Terminal readers and Tap to Pay. |
+| Stripe: Billing pricing | https://stripe.com/billing/pricing | 2026-12-07 | 200 | Stripe Billing subscription management and separately published prices. |
+| Stripe: ACH Direct Debit | https://docs.stripe.com/payments/ach-direct-debit | 2026-12-07 | 200 | US bank-account debits and mandates. |
+| Stripe: payouts | https://docs.stripe.com/payouts | 2026-12-07 | 200 | First payout, settlement and payout schedules. |
+| Stripe: respond to disputes | https://docs.stripe.com/disputes/responding | 2026-12-07 | 200 | Dispute responses through the Dashboard or API. |
+| Square: POS hardware | https://squareup.com/us/en/hardware | 2026-12-07 | 200 | Square Reader, Terminal and Register. |
+| Square: customer subscriptions | https://squareup.com/help/us/en/article/7627-get-started-with-subscriptions-in-dashboard | 2026-12-07 | 200 | Recurring customer subscription plans. |
+| Square: transfer options | https://squareup.com/help/us/en/article/3807-deposit-options-with-square | 2026-12-07 | 200 | Standard next-business-day transfers and cutoff. |
+| Square: manage payment disputes | https://squareup.com/help/us/en/article/3882-payment-disputes-walkthrough | 2026-12-07 | 200 | Card dispute notifications, Dashboard evidence and ACH reversals. |
+| Square: view and search transactions | https://squareup.com/help/us/en/article/5145-transaction-search | 2026-12-07 | 200 | Dashboard export of transaction details as CSV. |
+| Square: US processing rates | https://squareup.com/help/us/en/article/5068-what-are-square-s-fees | 2026-12-07 | 200 | Plan and channel rates, including ACH through Square Invoices. |
+| Square: credit card surcharges | https://squareup.com/help/us/en/article/8596-set-up-and-manage-card-surcharges | 2026-12-07 | 200 | Separate credit-card surcharge feature with channel limits; does not establish dual pricing or cash discount support. |
+| NIST: AI Risk Management Framework 1.0 | https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-1.pdf | 2026-12-07 | 200 | Risk ownership, mapping, measurement and management. |
+| NIST: Generative AI Profile (AI 600-1) | https://doi.org/10.6028/NIST.AI.600-1 | 2026-12-07 | 200 | Pre-deployment testing, incident disclosure and monitoring. |
+| OWASP: Excessive Agency (LLM06:2025) | https://genai.owasp.org/llmrisk/llm062025-excessive-agency/ | 2026-12-07 | 200 | Least privilege, narrow tools, human approval and activity monitoring. |
+| OWASP: Prompt Injection (LLM01:2025) | https://genai.owasp.org/llmrisk/llm01-prompt-injection/ | 2026-12-07 | 200 | Treat external content as untrusted; separate it from instructions and enforce permissions outside the model. |
+| HubSpot: app authentication scopes | https://developers.hubspot.com/docs/apps/developer-platform/build-apps/authentication/scopes | 2026-12-07 | 200 | Object-specific read and write scopes for CRM contacts. |
+| Salesforce: API security and record sharing | https://developer.salesforce.com/docs/platform/api/guide/sforce-api-concepts-security.html | 2026-12-07 | 200 | Permissions and record sharing constrain API access. |
+| Square: set up an account | https://squareup.com/help/us/en/article/5123-square-get-started-guide | 2026-12-07 | 200 | Direct signup, activation and bank linking. |
+| Visa: Core Rules and Product and Service Rules | https://usa.visa.com/dam/VCOM/download/about-visa/visa-rules-public.pdf | 2026-12-07 | 200 | October 2026 edition, U.S. notice and surcharge conditions including written notice before announcement or launch. |
+| Mastercard: U.S. merchant surcharge summary | https://preview.mastercard.com/us/en/business/support/merchant-surcharge-rules.html | 2026-12-07 | 200 | Cost-based cap up to 4%, disclosures, debit and prepaid exclusions. |
+| Mastercard: U.S. merchant registration update | https://preview.mastercard.com/us/en/business/support/merchant-surcharge-rules/form.html | 2026-12-07 | 200 | U.S. web registration is temporarily waived while notification and registration rules are being updated. |
+| Discover Global Network: operating regulations access | https://servicecenter.discoverglobalnetwork.com/onlineform/contact-us | 2026-12-07 | 200 | Discover directs acquirers and processors to its EASI Portal for Operating Regulations. |
+| Google: structured data guidelines | https://developers.google.com/search/docs/appearance/structured-data/sd-policies | 2026-12-07 | 200 | Google prohibits marking up content hidden from readers or unrelated to the page. |
+| Square: export saved cards | https://squareup.com/help/us/en/article/7871-export-card-on-file-to-third-party-payment-processors | 2026-12-07 | 200 | Secure transfer of eligible saved cards to a PCI DSS Level 1 processor. |
+| Square: import saved cards | https://squareup.com/help/us/en/article/7888-import-third-party-card-data-to-square | 2026-12-07 | 200 | One-time card import excludes subscription schedules. |
+| Square: cash discounting | https://squareup.com/us/en/the-bottom-line/managing-your-finances/cash-discounting | 2026-12-07 | 200 | Configure a discount in Dashboard and apply it to cash purchases. |
+| Square: US Payment Terms | https://squareup.com/us/en/legal/general/payment | 2026-12-07 | 200 | Account closure, pending payments and continuing obligations. |
+| Stripe: Services Agreement | https://stripe.com/legal/ssa | 2026-12-07 | 200 | Standard agreement termination through Dashboard. |
+| sitePayments | https://www.keystoneconsultingg.com/guides/payment-processing | 2026-12-07 | 200 | KCG’s own published material corroborates its existing nationwide coverage, Fluid Pay plan and next-day funding availability. Terms for any specific account remain unverified. |
+| siteFunding | https://www.keystoneconsultingg.com/guides/next-day-funding | 2026-12-07 | 200 | KCG’s existing public description corroborates conditional availability without fixing deposit timing. |
+| flexxbuyFaq | https://flexxbuy.com/faq/ | 2026-12-07 | 200 | Official supplement on lender decisions and varying program eligibility. |
+| nistRevision | https://airc.nist.gov/airmf-resources/airmf/ | 2026-12-07 | 200 | NIST’s resource center says the AI RMF 1.0 revision is in progress. |
+
+Mastercard’s public www pages returned HTTP 403 to direct requests here. The links used by the rewritten guide are Mastercard-hosted preview equivalents that returned HTTP 200. The rulebook is dated December 1, 2026. The registration page says U.S. web registration is currently waived and the rulebook still describes written notice and acquirer registration.
+
+Discover points to its login-based EASI Portal for operating regulations. American Express points merchants to its login-based rules. Neither public entry point establishes a current U.S. notice period, complete surcharge disclosures, numerical cap or debit and prepaid rules for those two networks. The guide asks readers to get the applicable terms in writing.
+
+The KCG Fluid Pay price is the existing owner-supplied site figure. Processor-specific KCG eligibility, pricing beyond that plan, deposit terms, device support and contract details were not inferred from vendor public sources.
