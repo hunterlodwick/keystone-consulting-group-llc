@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { ArrowRight, BookOpen, CheckCircle } from 'lucide-react';
 import { ContactForm } from '../App';
-import { guideBySlug, guidePath, guideReviewed, guides, topics, type Guide } from '../content/guides';
+import { guideBySlug, guidePath, guideReviewed, guides, topics, type Guide, type GuideTable } from '../content/guides';
 import { sources, type SourceId } from '../content/guide-sources';
 import { stateDetails, stateNames } from '../content/guide-states';
 import { hubDescription, hubTitle } from '../content/guide-seo';
@@ -54,6 +54,21 @@ function StateTable() {
     return <tr key={name}><th scope="row" data-label="State or district">{state ? <a href={guidePath(`${state.slug}-dual-pricing`)}>{name}</a> : name}</th><td data-label="Verified distinction or review status">{state ? <>{state.summary}<Citations ids={[state.sources[0]]} /></> : 'Not separately reviewed. Check current state law and acquirer requirements before implementation.'}</td></tr>;
   })}</tbody></table></div></section>;
 }
+function GuideTableView({ table, label, reviewed }: { table: GuideTable; label: string; reviewed?: string }) {
+  return <div className="guide-table-scroll" tabIndex={0} role="region" aria-label={label}>
+    <table>
+      {reviewed && <caption>{label}, as of <time dateTime={reviewed}>{reviewed}</time></caption>}
+      <thead><tr>{table.headings.map(heading => <th key={heading} scope="col">{heading}</th>)}
+        {table.rowSources && <th scope="col">Sources</th>}
+      </tr></thead>
+      <tbody>{table.rows.map(([name, ...cells], index) => <tr key={name}>
+        <th scope="row" data-label={table.headings[0]}>{table.rowLinks?.[name] ? <a href={table.rowLinks[name]}>{name}</a> : name}</th>
+        {cells.map((cell, i) => <td key={table.headings[i + 1]} data-label={table.headings[i + 1]}>{cell}</td>)}
+        {table.rowSources && <td data-label="Sources"><Citations ids={table.rowSources[index]} /></td>}
+      </tr>)}</tbody>
+    </table>
+  </div>;
+}
 const reviewDateFormat = new Intl.DateTimeFormat('en-US', { dateStyle: 'long', timeZone: 'UTC' });
 
 export default function GuidesPage({ path }: { path: string }) {
@@ -64,6 +79,7 @@ export default function GuidesPage({ path }: { path: string }) {
       <header className="guide-hero">
         <div className="guide-eyebrow"><BookOpen size={16} aria-hidden="true" /> KCG field guide · Nationwide</div>
         <h1>{page?.title ?? hubTitle}</h1>
+        {page?.verdict && <p className="guide-verdict"><strong>{page.verdict}</strong></p>}
         <p className="guide-answer" data-answer-first={Boolean(page)}>{page?.answer ?? hubDescription}</p>
         <Cta />
         <div className="guide-meta">By Keystone Consulting Group <span aria-hidden="true">·</span> Last reviewed <time dateTime={guideReviewed(page)}>{guideReviewed(page)}</time></div>
@@ -76,9 +92,12 @@ export default function GuidesPage({ path }: { path: string }) {
       </> : <div className="guide-body-grid">
         <article className="guide-article">
           {page.legal && <aside className="guide-note"><strong>Not legal advice.</strong> This is general information from the linked sources, reviewed {reviewDateFormat.format(new Date(guideReviewed(page)))}. Laws and network rules can change. Have your legal adviser and acquirer review your actual pricing and checkout at each location before implementation.</aside>}
-          {page.kind === 'comparison' && <aside className="guide-note"><strong>As of Oct 2026, check current.</strong> Competitor details come from each provider’s public pricing page linked above. Check the features and eligibility for your account. Agreements and charges vary. No comparative savings or performance guarantee is made.</aside>}
+          {page.kind === 'comparison' && !page.tables && <aside className="guide-note"><strong>As of Oct 2026, check current.</strong> Competitor details come from each provider’s public pricing page linked above. Features, eligibility, agreements, and fees vary. No comparative savings or performance guarantee is made.</aside>}
           {page.stateTable && <StateVerdicts />}
-          {page.table && <div className="guide-table-scroll" tabIndex={0} role="region" aria-label={page.kind === 'comparison' ? 'Provider comparison' : 'Migration comparison'}><table><thead><tr>{page.table.headings.map(h => <th key={h} scope="col">{h}</th>)}</tr></thead><tbody>{page.table.rows.map(row => <tr key={row[0]}>{row.map((cell, i) => i === 0 ? <th key={i} scope="row" data-label={page.table!.headings[i]}>{cell}</th> : <td key={i} data-label={page.table!.headings[i]}>{cell}</td>)}</tr>)}</tbody></table></div>}
+          {page.table && <GuideTableView table={page.table} label={page.kind === 'comparison' ? 'Provider comparison' : 'Migration comparison'} />}
+          {page.tables?.map(table => <div key={table.title}>
+            <GuideTableView table={table} label={table.title} reviewed={guideReviewed(page)} />
+          </div>)}
           {page.sections.map((section, i) => <div key={section.heading}><section id={`section-${i + 1}`} className="guide-section"><h2>{section.heading}</h2><p>{section.body}</p>{section.bullets && <ul>{section.bullets.map(b => <li key={b}>{b}</li>)}</ul>}<Citations ids={section.sources ?? []} /></section>{i === 1 && <Cta inline />}</div>)}
           {page.stateTable && <StateTable />}
           {page.kind === 'pillar' && <section className="guide-section"><h2>Questions to explore next</h2><ul className="guide-question-list">{guides.filter(g => g.topic === page.topic && g.kind === 'question').map(g => <li key={g.slug}><a href={guidePath(g.slug)}>{g.title} <ArrowRight size={16} aria-hidden="true" /></a></li>)}</ul></section>}
