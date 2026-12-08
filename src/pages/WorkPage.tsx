@@ -47,7 +47,7 @@ const PROJECTS = [
     url: "https://www.ensignpropertiesmanagement.com",
     domain: "ensignpropertiesmanagement.com",
     screenshot: "ensign-properties",
-    desc: "Rentals fill faster when tenants can browse, filter, and apply online. No phone tag, no empty units sitting on the market for weeks while the phone never rings.",
+    desc: "Rentals fill faster when tenants can filter listings as they browse and apply online. No phone tag, no empty units sitting on the market for weeks while the phone never rings.",
     tags: ["Property Management", "Listings", "Search"],
     icon: Building2,
     isConfidential: false
@@ -146,7 +146,7 @@ const PROJECTS = [
     url: "https://keystone-os-dashboard.vercel.app",
     domain: "keystone-os-dashboard.vercel.app",
     screenshot: "keystone-os",
-    desc: "Every project, client, and deadline in one place. We built this to run our own agency. Now we can build one shaped around how your team actually works.",
+    desc: "See each client’s projects and deadlines in one place. We built this to run our own agency. Now we can build one shaped around how your team actually works.",
     tags: ["Custom CRM", "Kanban", "Internal Tools"],
     icon: LayoutDashboard,
     isConfidential: true
@@ -156,12 +156,12 @@ const PROJECTS = [
 const CUSTOM_BUILDS = [
   {
     title: "AI Chat Assistants",
-    desc: "Answer stock, pricing, and policy questions in real time so customers get what they need and you stop playing phone tag for hours every day.",
+    desc: "Answer questions about stock and pricing, plus store policies, in real time so customers get what they need and you stop playing phone tag for hours every day.",
     icon: Bot
   },
   {
     title: "Operations Dashboards",
-    desc: "Replace the spreadsheet stack with a tool your team actually opens. Job tracking, pipelines, and live reporting in one place.",
+    desc: "Replace the spreadsheet stack with a tool your team actually opens. Track jobs and pipelines in one place with live reporting.",
     icon: LayoutDashboard
   },
   {

@@ -1,5 +1,6 @@
 import { paymentProcessingFaq } from './payment-processing';
-import { SITE } from './guides';
+import { guideBySlug, SITE } from './guides';
+import { aboutFaq } from './about';
 import { guideMetadata, renderMetadata } from './guide-seo';
 import { AI_AGENTS, AI_HUB } from './ai-agents';
 import { brandTitle, founderNodes, organizationNode } from './organization';
@@ -9,7 +10,7 @@ const pageCopy: Record<string, [string, string]> = {
   [AI_HUB.path]: [AI_HUB.title, AI_HUB.description],
   ...Object.fromEntries(AI_AGENTS.map((agent) => [agent.path, [agent.title, agent.description]] as const)),
   "/": [
-    "Keystone Consulting Group: Stop Losing Money to Hidden Fees",
+    "Payments, Websites and AI",
     "We audit your processing statements, show you exactly where the money is leaking, and fix it. Then we reinvest those savings into websites and systems that make the phone ring."
   ],
   "/pricing": [
@@ -17,8 +18,12 @@ const pageCopy: Record<string, [string, string]> = {
     "Explore KCG service pricing, the $30/month Fluid Pay plan and its processing caveats, and how to request a proposal for your website or business systems."
   ],
   "/services": [
-    "Services: Turn Savings Into Something That Pays You Back",
+    "Payments, Websites and AI Services",
     "Once we find the money you're overpaying, these are the systems we put it into. One connected growth engine, not a random menu of add-ons."
+  ],
+  "/about": [
+    "About Keystone Consulting Group",
+    "Keystone Consulting Group LLC is a Montana company operated from Utah. Meet its owners and learn about its payments, websites, AI and local SEO services."
   ],
   "/work": [
     "Selected Work",
@@ -134,6 +139,11 @@ const pageCopy: Record<string, [string, string]> = {
   ]
 };
 
+export function hasSitePage(path: string) {
+  return Object.hasOwn(pageCopy, path) || path === '/guides' ||
+    (path.startsWith('/guides/') && Boolean(guideBySlug(path.slice(8))));
+}
+
 export function siteMetadata(path: string) {
   if (path === '/guides' || path.startsWith('/guides/')) return guideMetadata(path);
   const copy = pageCopy[path];
@@ -145,26 +155,26 @@ export function siteMetadata(path: string) {
   if (path === '/' || path === '/about') graph.push(...founderNodes());
   if (path === '/') graph.push({ ...organization, '@type': 'ProfessionalService', '@id': SITE + '/#service' });
   else {
-    const service = path === '/services' || path.startsWith('/services/') || !['/work', '/privacy', '/terms', '/dashboard'].includes(path);
-    graph.push({ '@type': service ? 'Service' : 'WebPage', name, description, url: canonical, ...(service ? { provider: { '@id': organization['@id'] }, areaServed: organization.areaServed } : {}) });
+    const service = path === '/services' || path.startsWith('/services/') || !['/about', '/work', '/privacy', '/terms', '/dashboard'].includes(path);
+    graph.push({ '@type': path === '/about' ? 'AboutPage' : service ? 'Service' : 'WebPage', name, description, url: canonical, ...(service ? { provider: { '@id': organization['@id'] }, areaServed: organization.areaServed } : {}), ...(path === '/about' ? { mainEntity: { '@id': organization['@id'] } } : {}) });
     const crumbs = [{ name: 'Home', item: SITE + '/' }];
     if (path.startsWith('/services/')) crumbs.push({ name: 'Services', item: SITE + '/services' });
     crumbs.push({ name, item: canonical });
     graph.push({ '@type': 'BreadcrumbList', itemListElement: crumbs.map((c, i) => ({ '@type': 'ListItem', position: i + 1, ...c })) });
   }
-  if (path === '/services/payment-processing') graph.push({
+  if (path === '/about' || path === '/services/payment-processing') graph.push({
     '@type': 'FAQPage',
-    '@id': canonical + '#payment-faq',
-    mainEntity: paymentProcessingFaq.map(({ question, answer }) => ({
+    '@id': canonical + (path === '/about' ? '#faq' : '#payment-faq'),
+    mainEntity: (path === '/about' ? aboutFaq : paymentProcessingFaq).map(({ question, answer }) => ({
       '@type': 'Question', name: question,
       acceptedAnswer: { '@type': 'Answer', text: answer },
     })),
   });
-  const title = path === '/' ? name
-    : path === '/services/payment-processing' ? 'Payment Processing | Keystone Consulting Group (KCG)'
-    : brandTitle(name);
+  const title = path === '/services/payment-processing' ? 'Payment Processing | Keystone Consulting Group (KCG)'
+    : brandTitle(path === '/about' ? 'About the Company and Owners' : name);
   return { title, description, canonical, type: 'website', jsonLd: { '@context': 'https://schema.org', '@graph': graph } };
 }
 export function siteMetadataMarkup(path: string) {
+  if (!hasSitePage(path)) return `<title>${brandTitle('Page not found')}</title>\n<meta name="robots" content="noindex" />`;
   return renderMetadata(siteMetadata(path)) + (path === '/dashboard' ? '\n<meta name="robots" content="noindex" />' : '');
 }

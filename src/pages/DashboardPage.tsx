@@ -68,7 +68,8 @@ export default function DashboardPage({ onNavigate, onOpenModal }: { onNavigate:
             </button>
             <h1 className="font-serif text-xl text-white">Welcome, {businessName}</h1>
           </div>
-          <div className="flex items-center gap-4 text-offwhite/60">
+          <div className="flex items-center gap-2 sm:gap-4 text-offwhite/60">
+            <a href="/guides" className="text-sm hover:text-white">Guides</a>
             <button aria-label="Search" className="hover:text-white transition-colors"><Search className="w-5 h-5" /></button>
             <button aria-label="Notifications" className="hover:text-white transition-colors relative">
               <Bell className="w-5 h-5" />
@@ -238,7 +239,7 @@ export default function DashboardPage({ onNavigate, onOpenModal }: { onNavigate:
               {/* Show-case CTA */}
               <div className="bg-teal/10 border border-teal/20 rounded-xl p-6 text-center shadow-[0_0_30px_rgba(0,128,128,0.1)]">
                 <h3 className="text-white font-medium mb-2">Want this for your business?</h3>
-                <p className="text-xs text-offwhite/60 mb-6 leading-relaxed">This is a showcase of the Keystone merchant portal. Experience true transparency and savings.</p>
+                <p className="text-xs text-offwhite/60 mb-6 leading-relaxed">Preview of the Keystone merchant portal.</p>
                 <button 
                   onClick={() => {
                     // Navigate back home then open modal, or just trigger callback if passing action

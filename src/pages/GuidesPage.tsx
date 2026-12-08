@@ -16,8 +16,7 @@ export function GuideHead({ path }: { path: string }) {
     previous.forEach(node => node.remove());
     const template = document.createElement('template');
     const canonicalPath = path === '/privacy-policy' ? '/privacy' : path === '/terms-of-service' ? '/terms' : path;
-    try { template.innerHTML = siteMetadataMarkup(canonicalPath); }
-    catch { template.innerHTML = siteMetadataMarkup('/'); }
+    template.innerHTML = siteMetadataMarkup(canonicalPath);
     const nodes = [...template.content.children];
     nodes.forEach(node => document.head.append(node));
     return () => { nodes.forEach(node => node.remove()); previous.forEach(node => document.head.append(node)); };
@@ -77,7 +76,7 @@ export default function GuidesPage({ path }: { path: string }) {
       </> : <div className="guide-body-grid">
         <article className="guide-article">
           {page.legal && <aside className="guide-note"><strong>Not legal advice.</strong> This is general information from the linked sources, reviewed {reviewDateFormat.format(new Date(guideReviewed(page)))}. Laws and network rules can change. Have your legal adviser and acquirer review your actual pricing and checkout at each location before implementation.</aside>}
-          {page.kind === 'comparison' && <aside className="guide-note"><strong>As of Oct 2026, check current.</strong> Competitor details come from each provider’s public pricing page linked above. Features, eligibility, agreements, and fees vary. No comparative savings or performance guarantee is made.</aside>}
+          {page.kind === 'comparison' && <aside className="guide-note"><strong>As of Oct 2026, check current.</strong> Competitor details come from each provider’s public pricing page linked above. Check the features and eligibility for your account. Agreements and charges vary. No comparative savings or performance guarantee is made.</aside>}
           {page.stateTable && <StateVerdicts />}
           {page.table && <div className="guide-table-scroll" tabIndex={0} role="region" aria-label={page.kind === 'comparison' ? 'Provider comparison' : 'Migration comparison'}><table><thead><tr>{page.table.headings.map(h => <th key={h} scope="col">{h}</th>)}</tr></thead><tbody>{page.table.rows.map(row => <tr key={row[0]}>{row.map((cell, i) => i === 0 ? <th key={i} scope="row" data-label={page.table!.headings[i]}>{cell}</th> : <td key={i} data-label={page.table!.headings[i]}>{cell}</td>)}</tr>)}</tbody></table></div>}
           {page.sections.map((section, i) => <div key={section.heading}><section id={`section-${i + 1}`} className="guide-section"><h2>{section.heading}</h2><p>{section.body}</p>{section.bullets && <ul>{section.bullets.map(b => <li key={b}>{b}</li>)}</ul>}<Citations ids={section.sources ?? []} /></section>{i === 1 && <Cta inline />}</div>)}

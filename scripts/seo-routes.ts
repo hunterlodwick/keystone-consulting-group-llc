@@ -6,6 +6,7 @@ export const existingRoutes = [
   { path: '/', file: 'src/App.tsx' },
   { path: '/pricing', file: 'src/pages/PricingPage.tsx' },
   { path: '/services', file: 'src/pages/ServicesPage.tsx' },
+  { path: '/about', file: 'src/pages/AboutPage.tsx' },
   { path: '/work', file: 'src/pages/WorkPage.tsx' },
   { path: '/privacy', file: 'src/pages/LegalPage.tsx' },
   { path: '/terms', file: 'src/pages/LegalPage.tsx' },

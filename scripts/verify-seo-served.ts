@@ -4,6 +4,7 @@ import { readFile, writeFile, mkdir } from 'node:fs/promises';
 import { execFileSync } from 'node:child_process';
 import { chromium } from '@playwright/test';
 import { guides, guideBySlug, guidePath, guideReviewed, SITE } from '../src/content/guides';
+import { brandTitle } from '../src/content/organization';
 import { siteMetadata } from '../src/content/site-seo';
 import { existingRoutes, newRoutes, staticFile } from './seo-routes';
 
@@ -26,7 +27,20 @@ for (const [, location, content] of sitemap.matchAll(/<url><loc>([^<]+)<\/loc>(.
 const robots = await (await fetch(`${base}/robots.txt`)).text();
 for (const bot of ['GPTBot', 'OAI-SearchBot', 'PerplexityBot', 'ClaudeBot', 'Google-Extended', 'Bingbot', 'ChatGPT-User', 'Claude-SearchBot', 'Claude-User', 'Perplexity-User', 'Applebot-Extended']) assert.ok(robots.includes(`User-agent: ${bot}\nAllow: /`));
 assert.ok(robots.includes(`${SITE}/sitemap.xml`));
-assert.ok((await (await fetch(`${base}/llms.txt`)).text()).includes(`${SITE}/guides`));
+const llms = await (await fetch(`${base}/llms.txt`)).text();
+for (const path of ['/guides', '/about']) assert.ok(llms.includes(SITE + path));
+const notFound = await readFile('dist/404.html', 'utf8');
+const unknownPaths = ['/zzz-not-a-page', '/guides/not-a-guide', '/services/not-a-service'];
+for (const path of unknownPaths) {
+  const response = await fetch(base + path);
+  assert.equal(response.status, 404, path);
+  assert.equal(await response.text(), notFound, path);
+}
+for (const [path, destination] of [['/privacy-policy', '/privacy'], ['/terms-of-service', '/terms']]) {
+  const response = await fetch(base + path, { redirect: 'manual' });
+  assert.equal(response.status, 308, path);
+  assert.equal(response.headers.get('location'), destination);
+}
 const browser = await chromium.launch({ headless: true });
 const context = await browser.newContext({ javaScriptEnabled: false });
 await context.route('**/*', route => new URL(route.request().url()).origin === base ? route.continue() : route.abort());
@@ -35,7 +49,7 @@ const checks: object[] = [];
 const links = new Set<string>();
 try {
   for (const path of [...allRoutes, '/dashboard']) {
-    const response = await fetch(base + path);
+    const response = await fetch(base + path, { redirect: 'manual' });
     assert.equal(response.status, 200, path);
     assert.ok(response.headers.get('content-type')?.includes('text/html'));
     const html = await response.text();
@@ -51,8 +65,9 @@ try {
     assert.ok(!titles.has(expected.title), `Duplicate title: ${expected.title}`);
     titles.add(expected.title);
     assert.equal(await tab.locator('meta[name="robots"][content="noindex"]').count(), path === '/dashboard' ? 1 : 0);
+    assert.ok(await tab.locator('header a[href="/guides"]').count(), `${path}: header must link to guides`);
     if (path === '/') {
-      for (const selector of ['header', 'main', 'footer']) assert.ok(await tab.locator(`${selector} a[href="/guides"]`).count(), `${selector} must link to guides`);
+      for (const selector of ['main', 'footer']) assert.ok(await tab.locator(`${selector} a[href="/guides"]`).count(), `${selector} must link to guides`);
     }
     assert.equal(await tab.locator('meta[name="description"]').getAttribute('content'), expected.description);
     assert.equal(await tab.locator('link[rel="canonical"]').getAttribute('href'), expected.canonical);
@@ -98,6 +113,22 @@ try {
     assert.equal(await liveTab.title(), siteMetadata(path).title, `Mounted title ${path}`);
     assert.ok(await liveTab.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth), `${path} horizontal overflow at 375px`);
   }
+  await mkdir('verification/screens', { recursive: true });
+  for (const [path, file] of [['/about', 'about-375'], [unknownPaths[0], '404-375']]) {
+    await liveTab.goto(base + path, { waitUntil: 'networkidle' });
+    assert.ok(await liveTab.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth), `${path} horizontal overflow at 375px`);
+    await liveTab.screenshot({ path: `verification/screens/${file}.png`, fullPage: true });
+  }
+  for (const path of unknownPaths) {
+    await liveTab.goto(base + path);
+    assert.equal(await liveTab.locator('h1').textContent(), 'Page not found');
+    assert.equal(await liveTab.title(), brandTitle('Page not found'));
+    assert.equal(await liveTab.locator('meta[name="robots"][content="noindex"]').count(), 1);
+  }
+  await liveTab.goto(base + '/');
+  await liveTab.getByRole('button', { name: 'Open menu' }).click();
+  assert.ok(await liveTab.locator('header a[href="/guides"]:visible').count(), 'Home mobile menu links to Guides');
+
   // Client-side navigation check uses a desktop viewport: the /work nav link is hidden behind the mobile menu at 375px.
   const desktop = await browser.newContext({ viewport: { width: 1280, height: 900 }, reducedMotion: 'reduce' });
   await desktop.route('**/*', route => new URL(route.request().url()).origin === base && route.request().method() === 'GET' && !route.request().url().includes('/api/') ? route.continue() : route.abort());
@@ -108,6 +139,19 @@ try {
   await navTab.waitForURL(base + '/work');
   assert.equal(await navTab.title(), siteMetadata('/work').title);
   assert.equal(await navTab.locator('link[rel="canonical"]').getAttribute('href'), SITE + '/work');
+  await navTab.goto(base + '/', { waitUntil: 'networkidle' });
+  assert.ok(await navTab.locator('header a[href="/guides"]:visible').count(), 'Desktop home header links to Guides');
+  await navTab.evaluate(() => {
+    history.pushState({}, '', '/services/not-a-service');
+    dispatchEvent(new PopStateEvent('popstate'));
+  });
+  await navTab.getByRole('heading', { name: 'Page not found' }).waitFor();
+  assert.equal(await navTab.title(), brandTitle('Page not found'));
+  assert.equal(await navTab.locator('meta[name="robots"][content="noindex"]').count(), 1);
+  await navTab.getByRole('link', { name: 'Home', exact: true }).click();
+  await navTab.waitForURL(base + '/');
+  assert.equal(await navTab.title(), siteMetadata('/').title);
+  assert.equal(await navTab.locator('meta[name="robots"]').count(), 0);
   await desktop.close();
   assert.deepEqual(errors, [], 'Client runtime errors');
   const fragments = [...links].filter(link => link.includes('#') && !link.startsWith('/guides'));
@@ -119,16 +163,16 @@ try {
     }
   }
   for (const path of existingRoutes.map(r => r.path)) {
-    const response = await fetch(base + path);
+    const response = await fetch(base + path, { redirect: 'manual' });
     assert.equal(response.status, 200, path);
   }
   await live.close();
 } finally { await browser.close(); }
 // Explicit curl evidence, separate from browser/Fetch checks.
-const curlRoutes = ['/', '/services', '/services/web-design', '/restaurants', '/work', '/guides', '/guides/payment-processing', '/guides/switch-from-stripe', '/guides/california-dual-pricing'];
+const curlRoutes = ['/', '/about', '/services', '/services/web-design', '/restaurants', '/work', '/guides', '/guides/payment-processing', '/guides/switch-from-stripe', '/guides/california-dual-pricing'];
 const curlEvidence = curlRoutes.map(path => {
   const result = execFileSync('curl', ['--fail', '--silent', '--show-error', '-w', '\nHTTP_STATUS=%{http_code}', base + path], { encoding: 'utf8', maxBuffer: 5_000_000 });
-  assert.ok(result.endsWith('HTTP_STATUS=200'));
+  assert.ok(result.endsWith('HTTP_STATUS=200'), `curl must return 200 for ${path}`);
   return `${path}\n${result.match(/<h1[^>]*>[\s\S]*?<\/h1>/)?.[0]}\n${result.match(/<title>[^<]*<\/title>/)?.[0]}\n${result.match(/<meta name="description"[^>]*>/)?.[0]}\n${result.match(/<link rel="canonical"[^>]*>/)?.[0]}\nJSON-LD parses: ${Boolean(JSON.parse(result.match(/<script type="application\/ld\+json" id="guide-schema">([\s\S]*?)<\/script>/)![1]))}\nHTTP_STATUS=200\n`;
 });
 await writeFile(`${output}/curl-checks.txt`, curlEvidence.join('\n'));

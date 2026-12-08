@@ -143,10 +143,11 @@ test('client and routing keep contact truthful, chat transient, and booking rout
   assert.ok(!/sessionStorage|\/api\/widget\/brief|Store local follow-up|Saving local receipt/.test(ui));
   assert.match(ui,/href="\/#contact"/);
   const config=JSON.parse(readFileSync('vercel.json','utf8'));
-  assert.deepEqual(config.rewrites[0],{source:'/api/widget/:path*',destination:'/api/widget?__widget_path=widget/:path*'});
-  const fallback = new RegExp('^' + config.rewrites.at(-1).source + '$');
-  for (const path of ['/api','/api/','/api/widget/status','/api/unknown','/api/booking/book','/api/booking/slots']) assert.equal(fallback.test(path),false);
-  assert.equal(fallback.test('/some-page'),true);
+  const apiRewrites = config.rewrites.filter(({ source }) => source.startsWith('/api/'));
+  assert.deepEqual(apiRewrites, [
+    { source: '/api/widget/:path*', destination: '/api/widget?__widget_path=widget/:path*' },
+    { source: '/api/contact', destination: '/api/widget?__widget_path=contact' },
+  ]);
   for(const name of ['book','slots'])assert.match(readFileSync(`api/booking/${name}.ts`,'utf8'),/export \{ default \} from/);
   const pkg=JSON.parse(readFileSync('package.json','utf8'));
   assert.match(pkg.scripts.build,/^npm run widget:package &&/);

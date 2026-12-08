@@ -2043,7 +2043,7 @@ function DeepServiceContent({ service, onOpenModal }: { service: ServiceDetail; 
             {service.sections.map(sub => <section key={sub.title} className="grid md:grid-cols-[0.8fr_1.5fr] gap-6 md:gap-12 border-t border-white/10 pt-8">
               <div>
                 <h3 className="font-serif text-2xl md:text-3xl text-white mb-5">{sub.title}</h3>
-                <img src={sub.image ?? `/images/services/sub/${slugify(sub.title)}.jpg`} alt="" loading="lazy" width={480} height={sub.image?.startsWith("/screenshots/") ? 320 : 480} className={sub.image?.startsWith("/screenshots/") ? "w-full h-40 md:h-60 object-cover rounded-xl" : "block w-full h-auto rounded-xl"} />
+                <img src={sub.image ?? `/images/services/sub/${slugify(sub.title)}.jpg`} alt="" aria-hidden="true" loading="lazy" width={480} height={sub.image?.startsWith("/screenshots/") ? 320 : 480} className={sub.image?.startsWith("/screenshots/") ? "w-full h-40 md:h-60 object-cover rounded-xl" : "block w-full h-auto rounded-xl"} />
               </div>
               <div className="space-y-5">
                 <p className={prose}>{sub.desc}</p>
