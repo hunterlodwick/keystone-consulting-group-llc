@@ -149,8 +149,8 @@ const PROJECTS = [
     url: "https://gillsigns.com",
     domain: "gillsigns.com",
     screenshot: "gill-signs",
-    desc: "A sign shop in Sedalia, Missouri. Each service has its own page, from vehicle lettering and wraps to business signs and custom decals, with a gallery of past work and a quote request form.",
-    tags: ["Signs & Graphics", "Service Pages", "Quote Requests"],
+    desc: "Debbie's family sign shop in Sedalia has been around nearly 40 years. Custom jobs vary too much to post prices. We built the site around a quote request, with a page for each service and a gallery of past jobs. The assistant answers customer questions, so nobody has to call in.",
+    tags: ["Signs & Graphics", "Quote Requests", "Site Assistant"],
     icon: Signpost,
     isConfidential: false
   },
@@ -160,8 +160,8 @@ const PROJECTS = [
     url: "https://www.collectivecovet.com",
     domain: "collectivecovet.com",
     screenshot: "collective-covet",
-    desc: "A fine line tattoo and permanent makeup studio in Lehi, Utah. Clients can browse the portfolio and book a service online, and the mentorship page lays out three ways to learn with Vanessa.",
-    tags: ["Tattoo Studio", "Online Booking", "Mentorship"],
+    desc: "To book a tattoo with Vanessa, clients used to fill out a Google Form and message her on Instagram. Now they book on her Lehi studio site. They pay the deposit and send Vanessa the design details there, too.",
+    tags: ["Tattoo Studio", "Online Booking", "Deposits"],
     icon: PenTool,
     isConfidential: false
   },
@@ -171,8 +171,8 @@ const PROJECTS = [
     url: "https://mychristmaslightinstallation.com",
     domain: "mychristmaslightinstallation.com",
     screenshot: "my-christmas-lights",
-    desc: "A Utah Christmas light installation site for homes and businesses. Visitors can compare renting a seasonal setup with using their own lights, see how the process works, and request a free quote.",
-    tags: ["Holiday Lighting", "Homes & Businesses", "Quote Requests"],
+    desc: "Anthony wanted a site of his own for his seasonal Christmas lights business, separate from his window cleaning company. We built it so homeowners and businesses can rent a setup or use the lights they already own, then request a quote.",
+    tags: ["Holiday Lighting", "Seasonal Site", "Quote Requests"],
     icon: Snowflake,
     isConfidential: false
   },
