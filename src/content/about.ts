@@ -1,4 +1,4 @@
-import { FOUNDERS, LEGAL_NAME } from './organization';
+import { FOUNDERS } from './organization';
 
 export const aboutFaq = [
   {
@@ -10,7 +10,7 @@ export const aboutFaq = [
     answer: `${FOUNDERS[0].name} and ${FOUNDERS[1].name} founded and own KCG.`,
   },
   {
-    question: 'Is KCG affiliated with the business at keystonecg.com?',
-    answer: `${LEGAL_NAME} has no affiliation with the business at keystonecg.com.`,
+    question: 'Is KCG affiliated with other companies that use the Keystone name?',
+    answer: 'No. Keystone Consulting Group LLC is the Utah-based team of Hunter Lodwick and Seth Redford and isn’t affiliated with any other company using the Keystone name.',
   },
 ];

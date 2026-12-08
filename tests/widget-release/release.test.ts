@@ -42,10 +42,10 @@ test('exactly 20 source pins; every changed or missing source fails closed', () 
     assert.throws(()=>verifySources(p=>{if(p === path) throw Error('missing'); return readFileSync(p,'utf8');}));
   }
 });
-test('254 unique packaged approvals, with no raw provenance or source paths', () => {
-  assert.equal(availablePassages().length,254);
-  assert.equal(new Set(availablePassages().map(p=>p.id)).size,254);
-  assert.equal(validateArtifact(artifact,APPROVED_ARTIFACT_HASH).length,254);
+test('264 unique packaged approvals, with no raw provenance or source paths', () => {
+  assert.equal(availablePassages().length,264);
+  assert.equal(new Set(availablePassages().map(p=>p.id)).size,264);
+  assert.equal(validateArtifact(artifact,APPROVED_ARTIFACT_HASH).length,264);
   assert.equal(JSON.stringify(artifact).includes('sourceHashes'),false);
   assert.equal(JSON.stringify(artifact).includes('rendered-public-main'),false);
 });

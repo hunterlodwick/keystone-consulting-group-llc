@@ -93,16 +93,16 @@
       "heading": "Shop Management Integration",
       "parentHeading": "What Actually Moves the Needle for Your Auto Repair Business",
       "href": "/auto-repair",
-      "passage": "Estimates, invoices, and payments in one flow with Mitchell, ShopWare, and the tools you already live in. Less double entry, fewer mistakes.",
+      "passage": "Turn estimates into invoices and collect payments in one flow with Mitchell, ShopWare, and the tools you already live in. Less double entry, fewer mistakes.",
       "provenance": {
         "kind": "rendered-public-main",
         "ordinal": 53,
         "blocks": [
-          "Estimates, invoices, and payments in one flow with Mitchell, ShopWare, and the tools you already live in. Less double entry, fewer mistakes."
+          "Turn estimates into invoices and collect payments in one flow with Mitchell, ShopWare, and the tools you already live in. Less double entry, fewer mistakes."
         ],
         "visualException": null
       },
-      "hash": "2f417b9902f39be23fac7a4c182e34a928994e68d48ebcd131b11cbdcff428e4"
+      "hash": "a67b0b989c5065f0f0d002659851efecc61289011d6151a6f2b23d1edde88a71"
     },
     {
       "id": "public.auto-repair.62.0",
@@ -213,16 +213,16 @@
       "heading": "Unified Fuel + C-Store POS",
       "parentHeading": "What Actually Moves the Needle for Your Gas Stations Business",
       "href": "/gas-stations",
-      "passage": "Two systems means blind spots. One dashboard for pumps, inventory, lottery, and tobacco so you finally see the whole station.",
+      "passage": "Two systems means blind spots. See pumps and inventory in one dashboard with lottery and tobacco sales.",
       "provenance": {
         "kind": "rendered-public-main",
         "ordinal": 43,
         "blocks": [
-          "Two systems means blind spots. One dashboard for pumps, inventory, lottery, and tobacco so you finally see the whole station."
+          "Two systems means blind spots. See pumps and inventory in one dashboard with lottery and tobacco sales."
         ],
         "visualException": null
       },
-      "hash": "98d41793bf9d482700d701f474efdd5560b8e7b13298c6a901685bfcbabae54b"
+      "hash": "8fdce6d08861a2aa6fe30b7969cb41d0a1ce26ca37f3df6358c880ad12feb305"
     },
     {
       "id": "public.gas-stations.54.0",
@@ -333,36 +333,37 @@
       "heading": "What should I check before connecting an AI agent to my CRM?",
       "parentHeading": "",
       "href": "/guides/ai-crm-integration",
-      "passage": "Define exactly which CRM records the agent may read, create, or update before connecting it. Use limited access and test with non-production records. Require review for sensitive changes and verify how duplicates, failures, and retries are handled. Assign a person to monitor the integration and revoke access when it is no longer needed.",
+      "passage": "Before connecting an AI agent to your CRM, give it only the access its job needs and test that it cannot make unapproved changes. Keystone Consulting Group (KCG) reviewed NIST, OWASP, HubSpot and Salesforce guidance to build a checklist for teams setting up their first CRM agent. Use it with your CRM admin to check the app’s permissions, who approves writes, and who can turn the integration off.",
       "provenance": {
         "kind": "rendered-public-main",
         "ordinal": 16,
         "blocks": [
-          "Define exactly which CRM records the agent may read, create, or update before connecting it. Use limited access and test with non-production records. Require review for sensitive changes and verify how duplicates, failures, and retries are handled. Assign a person to monitor the integration and revoke access when it is no longer needed."
+          "Before connecting an AI agent to your CRM, give it only the access its job needs and test that it cannot make unapproved changes.",
+          "Keystone Consulting Group (KCG) reviewed NIST, OWASP, HubSpot and Salesforce guidance to build a checklist for teams setting up their first CRM agent. Use it with your CRM admin to check the app’s permissions, who approves writes, and who can turn the integration off."
         ],
         "visualException": null
       },
-      "hash": "0e6feb4fb3bc4256cc63734082562a8c2bcf334effc89cfda2ee7147322809f2"
+      "hash": "eceeb3cf9e437719911653c3f52b5ed28f5535ded8b839918396658658a6442a"
     },
     {
       "id": "public.guides.ai-crm-integration.33.0",
       "sourceId": "public.guides.ai-crm-integration.33.0",
       "route": "/guides/ai-crm-integration",
       "title": "What should I check before connecting an AI agent to my CRM?",
-      "label": "What should I check before connecting an AI agent to my CRM? — Specify permitted actions",
-      "heading": "Specify permitted actions",
+      "label": "What should I check before connecting an AI agent to my CRM? — Does the agent need administrator access?",
+      "heading": "Does the agent need administrator access?",
       "parentHeading": "",
-      "href": "/guides/ai-crm-integration#section-1",
-      "passage": "List the required fields and operations for the pilot. Distinguish drafting a note from changing a customer record or triggering outreach. Ask the provider to demonstrate the proposed permission settings and the record of changes, instead of granting broad access to simplify setup.",
+      "href": "/guides/ai-crm-integration#faq",
+      "passage": "Give it the narrowest role and scopes for its assigned task. Verify that it cannot read or change unrelated records.",
       "provenance": {
         "kind": "rendered-public-main",
-        "ordinal": 33,
+        "ordinal": 168,
         "blocks": [
-          "List the required fields and operations for the pilot. Distinguish drafting a note from changing a customer record or triggering outreach. Ask the provider to demonstrate the proposed permission settings and the record of changes, instead of granting broad access to simplify setup."
+          "Give it the narrowest role and scopes for its assigned task. Verify that it cannot read or change unrelated records."
         ],
         "visualException": null
       },
-      "hash": "c6953b33551669b64b839e4ce6b135dac50743af9fa3e3911d17fca4f295b1fa"
+      "hash": "a10867a7baae289c1bb1346fe4b59ccb8fbcda63d037851adfc8b8976f5f9d2b"
     },
     {
       "id": "public.guides.ai-human-handoff.16.0",
@@ -413,16 +414,16 @@
       "heading": "Does AI search need different SEO or special markup?",
       "parentHeading": "",
       "href": "/guides/ai-search-seo",
-      "passage": "Google says its established SEO practices also apply to AI Overviews and AI Mode, with no special schema or AI text file required. Pages must be indexed and eligible for a search snippet to appear as supporting links. Prioritize accessible content, helpful answers, internal links, and accurate structured data without promising AI placement.",
+      "passage": "Google says its established SEO practices also apply to AI Overviews and AI Mode, with no special schema or AI text file required. Google says eligible pages must be indexed and able to show a search snippet. The site must also be included in Search generative AI features in Search Console. Prioritize crawlable pages and helpful answers.",
       "provenance": {
         "kind": "rendered-public-main",
         "ordinal": 16,
         "blocks": [
-          "Google says its established SEO practices also apply to AI Overviews and AI Mode, with no special schema or AI text file required. Pages must be indexed and eligible for a search snippet to appear as supporting links. Prioritize accessible content, helpful answers, internal links, and accurate structured data without promising AI placement."
+          "Google says its established SEO practices also apply to AI Overviews and AI Mode, with no special schema or AI text file required. Google says eligible pages must be indexed and able to show a search snippet. The site must also be included in Search generative AI features in Search Console. Prioritize crawlable pages and helpful answers."
         ],
         "visualException": null
       },
-      "hash": "b6af85239c974d7c270c2af3b2c77689b3900df82641c808cc1ba964575e9f2a"
+      "hash": "cd53f35f268b3995baced2b5c7df4c420fdaca440c8ac263aed66c7ed995e382"
     },
     {
       "id": "public.guides.ai-search-seo.33.0",
@@ -453,16 +454,16 @@
       "heading": "Do AI voice agents work for service businesses?",
       "parentHeading": "",
       "href": "/guides/ai-voice-agents",
-      "passage": "An AI voice agent is worth evaluating for a defined task such as inbound intake or appointment routing, but suitability depends on your calls and integrations. Test realistic conversations, exceptions, and human handoff before relying on it. Judge the pilot by accurate completed tasks and staff corrections, not by how natural one demonstration sounds.",
+      "passage": "An AI voice agent is worth evaluating for a defined task such as inbound intake or appointment routing, but suitability depends on your calls and integrations. Test realistic conversations and exceptions. Check that the agent can hand the call to a person. Judge the pilot by accurate completed tasks and staff corrections, not by how natural one demonstration sounds.",
       "provenance": {
         "kind": "rendered-public-main",
         "ordinal": 16,
         "blocks": [
-          "An AI voice agent is worth evaluating for a defined task such as inbound intake or appointment routing, but suitability depends on your calls and integrations. Test realistic conversations, exceptions, and human handoff before relying on it. Judge the pilot by accurate completed tasks and staff corrections, not by how natural one demonstration sounds."
+          "An AI voice agent is worth evaluating for a defined task such as inbound intake or appointment routing, but suitability depends on your calls and integrations. Test realistic conversations and exceptions. Check that the agent can hand the call to a person. Judge the pilot by accurate completed tasks and staff corrections, not by how natural one demonstration sounds."
         ],
         "visualException": null
       },
-      "hash": "28808288654e82c1f783a2b7e7ec7eb7357a1b2cdbb8ee0ef8d4e8de30ceedf5"
+      "hash": "86910513870d6c4727f96b4159a806f0b576eca2f34a10be0d12bf2dece01e39"
     },
     {
       "id": "public.guides.ai-voice-agents.33.0",
@@ -493,16 +494,16 @@
       "heading": "Should a local business use an AI-built website?",
       "parentHeading": "",
       "href": "/guides/ai-websites-for-local-businesses",
-      "passage": "A local business can consider an AI-built website when the finished site accurately explains its services and makes it easy for customers to enquire. Judge the result by content accuracy, mobile usability, ownership, and maintenance. Have a person verify every business claim and test the contact or booking path before launch.",
+      "passage": "A local business can consider an AI-built website when the finished site accurately explains its services and makes it easy for customers to enquire. Check content accuracy and test the site on a phone. Confirm who owns and maintains it. Have a person verify every business claim and test the contact or booking path before launch.",
       "provenance": {
         "kind": "rendered-public-main",
         "ordinal": 16,
         "blocks": [
-          "A local business can consider an AI-built website when the finished site accurately explains its services and makes it easy for customers to enquire. Judge the result by content accuracy, mobile usability, ownership, and maintenance. Have a person verify every business claim and test the contact or booking path before launch."
+          "A local business can consider an AI-built website when the finished site accurately explains its services and makes it easy for customers to enquire. Check content accuracy and test the site on a phone. Confirm who owns and maintains it. Have a person verify every business claim and test the contact or booking path before launch."
         ],
         "visualException": null
       },
-      "hash": "de9bfc6a5ef916d1ab259e66317995ee458af6d8fb6b85b7eec0dcb9ac1a461b"
+      "hash": "e282719f92ddc23ee2398e890284836a29a7c90b34408a494e704dbb017b3650"
     },
     {
       "id": "public.guides.ai-websites-for-local-businesses.33.0",
@@ -513,20 +514,20 @@
       "heading": "Use a launch checklist",
       "parentHeading": "",
       "href": "/guides/ai-websites-for-local-businesses#section-1",
-      "passage": "Evaluate the finished website against the same requirements you would give any website provider. Verify services, service areas, hours, and contact details. Remove invented reviews, results, and business claims. Test contact and booking on a phone. Confirm domain, hosting, file ownership, and ongoing editing access.",
+      "passage": "Evaluate the finished website against the same requirements you would give any website provider. Verify services and service areas. Check hours and contact details. Remove invented reviews and unsupported claims about the business or its results. Test contact and booking on a phone. Confirm domain, hosting, file ownership, and ongoing editing access.",
       "provenance": {
         "kind": "rendered-public-main",
         "ordinal": 33,
         "blocks": [
           "Evaluate the finished website against the same requirements you would give any website provider.",
-          "Verify services, service areas, hours, and contact details.",
-          "Remove invented reviews, results, and business claims.",
+          "Verify services and service areas. Check hours and contact details.",
+          "Remove invented reviews and unsupported claims about the business or its results.",
           "Test contact and booking on a phone.",
           "Confirm domain, hosting, file ownership, and ongoing editing access."
         ],
         "visualException": null
       },
-      "hash": "a3194ee0a11e7ffe0d1df33236c2311f72600383f261481e754ac71519052557"
+      "hash": "7020b0c51f18655da15424fed479a81dcb66175fa4ac83b2c7644e933eb2c4a9"
     },
     {
       "id": "public.guides.business-websites.14.0",
@@ -537,16 +538,16 @@
       "heading": "Choose a website around the next customer decision",
       "parentHeading": "",
       "href": "/guides/business-websites",
-      "passage": "Start a business website project by deciding what a visitor needs to understand and do: request an estimate, book a visit, or buy. Then define the pages, content, integrations, ownership, and maintenance. Ask for a written scope and a working demonstration of the enquiry path before approving launch.",
+      "passage": "Start a business website project by deciding what a visitor needs to understand and do: request an estimate, book a visit, or buy. Then define the pages and content. Agree who owns and maintains the site and which integrations it needs. Ask for a written scope and a working demonstration of the enquiry path before approving launch.",
       "provenance": {
         "kind": "rendered-public-main",
         "ordinal": 14,
         "blocks": [
-          "Start a business website project by deciding what a visitor needs to understand and do: request an estimate, book a visit, or buy. Then define the pages, content, integrations, ownership, and maintenance. Ask for a written scope and a working demonstration of the enquiry path before approving launch."
+          "Start a business website project by deciding what a visitor needs to understand and do: request an estimate, book a visit, or buy. Then define the pages and content. Agree who owns and maintains the site and which integrations it needs. Ask for a written scope and a working demonstration of the enquiry path before approving launch."
         ],
         "visualException": null
       },
-      "hash": "c466ed90207769bc9c9324c5b41baf719e6d1a48bd5538df693658091c3231df"
+      "hash": "9e62399f4b1d886f8da5841100469c5025c03cc5d687af2746c58be120076683"
     },
     {
       "id": "public.guides.business-websites.32.0",
@@ -572,42 +573,43 @@
       "id": "public.guides.california-dual-pricing.16.0",
       "sourceId": "public.guides.california-dual-pricing.16.0",
       "route": "/guides/california-dual-pricing",
-      "title": "California: dual pricing and credit-card surcharge rules",
-      "label": "California: dual pricing and credit-card surcharge rules — California: dual pricing and credit-card surcharge rules",
-      "heading": "California: dual pricing and credit-card surcharge rules",
+      "title": "Is dual pricing legal in California?",
+      "label": "Is dual pricing legal in California? — Is dual pricing legal in California?",
+      "heading": "Is dual pricing legal in California?",
       "parentHeading": "",
       "href": "/guides/california-dual-pricing",
-      "passage": "Short answer: California’s SB 478 generally requires advertised consumer prices to include mandatory fees. The Attorney General says an avoidable credit-card fee generally is not mandatory, but a fee is mandatory when a business only accepts credit cards. Dual pricing and surcharging still need separate review under applicable laws and card-network rules. Not legal advice. This is general information from the linked sources, reviewed October 28, 2026. Laws and network rules can change. Have your legal adviser and acquirer review your actual pricing, locations, and checkout before implementation.",
+      "passage": "Yes. Dual pricing is legal in California when it is set up as a cash discount offered to all buyers. Keystone Consulting Group recommends reviewing your posted prices and checkout together. California’s Attorney General says it generally applies the Italian Colors decision to merchants in circumstances like those of the plaintiffs. Customers should see the price difference before paying. Not legal advice. This is general information from the linked sources, reviewed December 7, 2026. Laws and network rules can change. Have your legal adviser and acquirer review your actual pricing and checkout at each location before implementation.",
       "provenance": {
         "kind": "rendered-public-main",
         "ordinal": 16,
         "blocks": [
-          "Short answer: California’s SB 478 generally requires advertised consumer prices to include mandatory fees. The Attorney General says an avoidable credit-card fee generally is not mandatory, but a fee is mandatory when a business only accepts credit cards. Dual pricing and surcharging still need separate review under applicable laws and card-network rules.",
-          "Not legal advice. This is general information from the linked sources, reviewed October 28, 2026. Laws and network rules can change. Have your legal adviser and acquirer review your actual pricing, locations, and checkout before implementation."
+          "Yes. Dual pricing is legal in California when it is set up as a cash discount offered to all buyers.",
+          "Keystone Consulting Group recommends reviewing your posted prices and checkout together. California’s Attorney General says it generally applies the Italian Colors decision to merchants in circumstances like those of the plaintiffs. Customers should see the price difference before paying.",
+          "Not legal advice. This is general information from the linked sources, reviewed December 7, 2026. Laws and network rules can change. Have your legal adviser and acquirer review your actual pricing and checkout at each location before implementation."
         ],
         "visualException": null
       },
-      "hash": "568d64ab27c2e78fe7888a3ece0540daad010945ff8cd355b4030b6863723b97"
+      "hash": "4ed4df204c6a2689d52b130a28b3adf4a3e7770be137fec540b162938747857c"
     },
     {
       "id": "public.guides.california-dual-pricing.36.0",
       "sourceId": "public.guides.california-dual-pricing.36.0",
       "route": "/guides/california-dual-pricing",
-      "title": "California: dual pricing and credit-card surcharge rules",
-      "label": "California: dual pricing and credit-card surcharge rules — The payment options change the advertised-price analysis",
-      "heading": "The payment options change the advertised-price analysis",
+      "title": "Is dual pricing legal in California?",
+      "label": "Is dual pricing legal in California? — Can I offer a cash discount in California?",
+      "heading": "Can I offer a cash discount in California?",
       "parentHeading": "",
-      "href": "/guides/california-dual-pricing#section-1",
-      "passage": "SB 478 took effect July 1, 2024. California’s DOJ FAQ says a card processing fee generally is not mandatory when the customer can avoid it by paying another way, such as cash. If credit cards are the only accepted payment method, the fee must be included in the advertised price. Do not describe SB 478 as a blanket ban on all surcharges.",
+      "href": "/guides/california-dual-pricing#faq",
+      "passage": "Yes. Civil Code §1748.1(a) permits a discount for cash, check, or other non-credit payment if it is offered to all prospective buyers.",
       "provenance": {
         "kind": "rendered-public-main",
-        "ordinal": 36,
+        "ordinal": 112,
         "blocks": [
-          "SB 478 took effect July 1, 2024. California’s DOJ FAQ says a card processing fee generally is not mandatory when the customer can avoid it by paying another way, such as cash. If credit cards are the only accepted payment method, the fee must be included in the advertised price. Do not describe SB 478 as a blanket ban on all surcharges."
+          "Yes. Civil Code §1748.1(a) permits a discount for cash, check, or other non-credit payment if it is offered to all prospective buyers."
         ],
         "visualException": null
       },
-      "hash": "bd00bbabfb185a72dab30cc58501abe8727c8aa5538abde579a30e4d10c06fdb"
+      "hash": "fc9c7e56f36d1e3adc48aac036210e46ff61bcfe460516d0218d48dc3eae4a90"
     },
     {
       "id": "public.guides.cash-discount-for-restaurants.16.0",
@@ -618,41 +620,40 @@
       "heading": "How does a cash discount program work for a restaurant?",
       "parentHeading": "",
       "href": "/guides/cash-discount-for-restaurants",
-      "passage": "A restaurant cash discount program gives customers a lower price when they pay cash instead of the displayed card price. Dual pricing shows both prices before payment. Review menus, signs, checkout screens, and receipts together, then have your provider review the setup for your locations before training staff or changing prices. Not legal advice. This is general information from the linked sources, reviewed October 28, 2026. Laws and network rules can change. Have your legal adviser and acquirer review your actual pricing, locations, and checkout before implementation.",
+      "passage": "With a restaurant cash discount, diners see the card price before ordering and pay a lower price if they choose cash. Keystone Consulting Group uses Payments Hub in the Edge Program to show a card price and a lower cash price before payment. Ask us to review what diners see at each step, from the menu to the terminal and the final receipt. Not legal advice. This is general information from the linked sources, reviewed December 7, 2026. Laws and network rules can change. Have your legal adviser and acquirer review your actual pricing and checkout at each location before implementation.",
       "provenance": {
         "kind": "rendered-public-main",
         "ordinal": 16,
         "blocks": [
-          "A restaurant cash discount program gives customers a lower price when they pay cash instead of the displayed card price. Dual pricing shows both prices before payment. Review menus, signs, checkout screens, and receipts together, then have your provider review the setup for your locations before training staff or changing prices.",
-          "Not legal advice. This is general information from the linked sources, reviewed October 28, 2026. Laws and network rules can change. Have your legal adviser and acquirer review your actual pricing, locations, and checkout before implementation."
+          "With a restaurant cash discount, diners see the card price before ordering and pay a lower price if they choose cash.",
+          "Keystone Consulting Group uses Payments Hub in the Edge Program to show a card price and a lower cash price before payment. Ask us to review what diners see at each step, from the menu to the terminal and the final receipt.",
+          "Not legal advice. This is general information from the linked sources, reviewed December 7, 2026. Laws and network rules can change. Have your legal adviser and acquirer review your actual pricing and checkout at each location before implementation."
         ],
         "visualException": null
       },
-      "hash": "d614f9e150b467e15a0c7f2cb2414b55fb8b8ff3d185d90960f4cc308a2fce13"
+      "hash": "3197e1818448b63ac9599db6b96951d3708958915da318958448ad33d4c3399a"
     },
     {
       "id": "public.guides.cash-discount-for-restaurants.35.0",
       "sourceId": "public.guides.cash-discount-for-restaurants.35.0",
       "route": "/guides/cash-discount-for-restaurants",
       "title": "How does a cash discount program work for a restaurant?",
-      "label": "How does a cash discount program work for a restaurant? — Start with a restaurant checklist",
-      "heading": "Start with a restaurant checklist",
+      "label": "How does a cash discount program work for a restaurant? — Sample sign and receipt wording",
+      "heading": "Sample sign and receipt wording",
       "parentHeading": "",
       "href": "/guides/cash-discount-for-restaurants#section-1",
-      "passage": "Bring the customer’s complete ordering and payment path to the review. List dine-in, takeout, online ordering, and telephone payments. Check the prices on menus, signs, and checkout screens. Ask for demonstrations of cash, credit, debit, tips, and refunds. Request the full processing, gateway, and equipment proposal.",
+      "passage": "Show the prices where the customer orders. Use the receipt label that matches the price applied. Door or counter sign: “Cash price and card price are shown on the menu.” Receipt line: “Cash price” or “Card price,” followed by the amount paid.",
       "provenance": {
         "kind": "rendered-public-main",
-        "ordinal": 35,
+        "ordinal": 81,
         "blocks": [
-          "Bring the customer’s complete ordering and payment path to the review.",
-          "List dine-in, takeout, online ordering, and telephone payments.",
-          "Check the prices on menus, signs, and checkout screens.",
-          "Ask for demonstrations of cash, credit, debit, tips, and refunds.",
-          "Request the full processing, gateway, and equipment proposal."
+          "Show the prices where the customer orders. Use the receipt label that matches the price applied.",
+          "Door or counter sign: “Cash price and card price are shown on the menu.”",
+          "Receipt line: “Cash price” or “Card price,” followed by the amount paid."
         ],
         "visualException": null
       },
-      "hash": "e95fe1d8dca42efa2c1f1d4a0e427f66e1db1ded65d94ce6452a9fa8a000d584"
+      "hash": "f683c1b858211a510597854f2e14c785d9bc60ee0d1e180021eeb9c58eb06b08"
     },
     {
       "id": "public.guides.chatgpt-recommendations.16.0",
@@ -723,82 +724,80 @@
       "heading": "Use a short selection checklist",
       "parentHeading": "",
       "href": "/guides/choose-merchant-services-consultant#section-1",
-      "passage": "Give each consultant the same business requirements so their proposals can be compared. Request a statement review and a complete written proposal. Separate processing, gateway, software, and equipment costs. Ask who handles support and account changes. Confirm cancellation, data access, and migration responsibilities.",
+      "passage": "Give each consultant the same business requirements so their proposals can be compared. Request a statement review and a complete written proposal. List processing and gateway costs separately. Itemize software and equipment. Ask who handles support and account changes. Confirm cancellation, data access, and migration responsibilities.",
       "provenance": {
         "kind": "rendered-public-main",
         "ordinal": 31,
         "blocks": [
           "Give each consultant the same business requirements so their proposals can be compared.",
           "Request a statement review and a complete written proposal.",
-          "Separate processing, gateway, software, and equipment costs.",
+          "List processing and gateway costs separately. Itemize software and equipment.",
           "Ask who handles support and account changes.",
           "Confirm cancellation, data access, and migration responsibilities."
         ],
         "visualException": null
       },
-      "hash": "1a3982c20081610ce6cf58dec0482c8e2ddfa34ae8fafd83e3a91bb6cef5ea93"
+      "hash": "e6aaa2eeb5ad03bcd5fb6dffdf4e1c9ef3e25a90b29195d80c5cdac6f8d86a3e"
     },
     {
       "id": "public.guides.colorado-dual-pricing.16.0",
       "sourceId": "public.guides.colorado-dual-pricing.16.0",
       "route": "/guides/colorado-dual-pricing",
-      "title": "Colorado: dual pricing and credit-card surcharge rules",
-      "label": "Colorado: dual pricing and credit-card surcharge rules — Colorado: dual pricing and credit-card surcharge rules",
-      "heading": "Colorado: dual pricing and credit-card surcharge rules",
+      "title": "Is dual pricing legal in Colorado?",
+      "label": "Is dual pricing legal in Colorado? — Is dual pricing legal in Colorado?",
+      "heading": "Is dual pricing legal in Colorado?",
       "parentHeading": "",
-      "href": "/guides/colorado-dual-pricing",
-      "passage": "Short answer: Colorado’s enacted SB21-091 permits a credit-card surcharge within a framework of 2% of the transaction or the actual merchant discount fee. It requires notice and excludes debit, cash, check, and gift-card payments. Card-network limits still apply. Have the acquirer document the permitted calculation and presentation for your proposed setup. Not legal advice. This is general information from the linked sources, reviewed October 28, 2026. Laws and network rules can change. Have your legal adviser and acquirer review your actual pricing, locations, and checkout before implementation.",
+      "href": "/guides/colorado-dual-pricing#faq",
+      "passage": "In Colorado, a clearly disclosed cash discount offered to all buyers does not count as a finance charge. The statute does not name dual pricing.",
       "provenance": {
         "kind": "rendered-public-main",
-        "ordinal": 16,
+        "ordinal": 73,
         "blocks": [
-          "Short answer: Colorado’s enacted SB21-091 permits a credit-card surcharge within a framework of 2% of the transaction or the actual merchant discount fee. It requires notice and excludes debit, cash, check, and gift-card payments. Card-network limits still apply. Have the acquirer document the permitted calculation and presentation for your proposed setup.",
-          "Not legal advice. This is general information from the linked sources, reviewed October 28, 2026. Laws and network rules can change. Have your legal adviser and acquirer review your actual pricing, locations, and checkout before implementation."
+          "In Colorado, a clearly disclosed cash discount offered to all buyers does not count as a finance charge. The statute does not name dual pricing."
         ],
         "visualException": null
       },
-      "hash": "578a0399dbc5e60c557e294b988451223877da708dbe8ab3312eb439ed6ffd60"
+      "hash": "1236910804542909734874346c2ad3cd0dd6a4e8148cadb9586eb3380b868d3f"
     },
     {
       "id": "public.guides.colorado-dual-pricing.36.0",
       "sourceId": "public.guides.colorado-dual-pricing.36.0",
       "route": "/guides/colorado-dual-pricing",
-      "title": "Colorado: dual pricing and credit-card surcharge rules",
-      "label": "Colorado: dual pricing and credit-card surcharge rules — Do not flatten the rule into one universal cap",
-      "heading": "Do not flatten the rule into one universal cap",
+      "title": "Is dual pricing legal in Colorado?",
+      "label": "Is dual pricing legal in Colorado? — What the statute says about cash discounts",
+      "heading": "What the statute says about cash discounts",
       "parentHeading": "",
-      "href": "/guides/colorado-dual-pricing#section-1",
-      "passage": "The enacted summary describes a limit of 2% of the transaction or the merchant discount fee, defined as the actual fee paid to process it. It does not support describing Colorado as an unconditional permission to pass through any amount. Ask for review of the chosen calculation and supporting records.",
+      "href": "/guides/colorado-dual-pricing#section-3",
+      "passage": "Section 5-2-212(2), which SB21-091 left unchanged, covers a discount offered to induce payment by cash, check, or other means not involving a credit card: it is not a finance charge if offered to all prospective buyers and its availability is disclosed clearly and conspicuously under the administrator’s regulations. It does not set rules for displaying dual prices; Visa’s display rules for discount offers still apply.",
       "provenance": {
         "kind": "rendered-public-main",
-        "ordinal": 36,
+        "ordinal": 59,
         "blocks": [
-          "The enacted summary describes a limit of 2% of the transaction or the merchant discount fee, defined as the actual fee paid to process it. It does not support describing Colorado as an unconditional permission to pass through any amount. Ask for review of the chosen calculation and supporting records."
+          "Section 5-2-212(2), which SB21-091 left unchanged, covers a discount offered to induce payment by cash, check, or other means not involving a credit card: it is not a finance charge if offered to all prospective buyers and its availability is disclosed clearly and conspicuously under the administrator’s regulations. It does not set rules for displaying dual prices; Visa’s display rules for discount offers still apply."
         ],
         "visualException": null
       },
-      "hash": "999ed680d5b806d6ae89d5f535cac3488d35f348cddcec05293d65ac2d1619cb"
+      "hash": "c0f77d3aaa68283eec039ed17a787eae10fbbbf8f93b029cf36edad71a5383a0"
     },
     {
       "id": "public.guides.connecticut-dual-pricing.16.0",
       "sourceId": "public.guides.connecticut-dual-pricing.16.0",
       "route": "/guides/connecticut-dual-pricing",
-      "title": "Connecticut: dual pricing and credit-card surcharge rules",
-      "label": "Connecticut: dual pricing and credit-card surcharge rules — Connecticut: dual pricing and credit-card surcharge rules",
-      "heading": "Connecticut: dual pricing and credit-card surcharge rules",
+      "title": "Is dual pricing legal in Connecticut?",
+      "label": "Is dual pricing legal in Connecticut? — Is dual pricing legal in Connecticut?",
+      "heading": "Is dual pricing legal in Connecticut?",
       "parentHeading": "",
-      "href": "/guides/connecticut-dual-pricing",
-      "passage": "Short answer: Connecticut prohibits businesses from adding a surcharge for one payment method over another, while allowing genuine cash discounts. Its consumer agency identifies posting both cash and card prices as a compliant approach. An added transaction fee or non-cash adjustment can still be a prohibited surcharge. Review the actual prices and receipts before launch. Not legal advice. This is general information from the linked sources, reviewed October 28, 2026. Laws and network rules can change. Have your legal adviser and acquirer review your actual pricing, locations, and checkout before implementation.",
+      "href": "/guides/connecticut-dual-pricing#faq",
+      "passage": "Yes, with a posted notice. Connecticut recognizes posted cash and card prices. Disclose the discount before completing an online or oral transaction.",
       "provenance": {
         "kind": "rendered-public-main",
-        "ordinal": 16,
+        "ordinal": 79,
         "blocks": [
-          "Short answer: Connecticut prohibits businesses from adding a surcharge for one payment method over another, while allowing genuine cash discounts. Its consumer agency identifies posting both cash and card prices as a compliant approach. An added transaction fee or non-cash adjustment can still be a prohibited surcharge. Review the actual prices and receipts before launch.",
-          "Not legal advice. This is general information from the linked sources, reviewed October 28, 2026. Laws and network rules can change. Have your legal adviser and acquirer review your actual pricing, locations, and checkout before implementation."
+          "Yes, with a posted notice. Connecticut recognizes posted cash and card prices. Disclose the discount before completing an online or oral transaction."
         ],
         "visualException": null
       },
-      "hash": "9e798d8bc210c7a1ba3ef14bb66358d65931bb76ff4693c14f17379cb271a9d9"
+      "hash": "ab01ccc911bde89604dbbe658a1600256adf442a16ab96893c977d3aeafb4b73"
     },
     {
       "id": "public.guides.connecticut-dual-pricing.37.0",
@@ -825,41 +824,20 @@
       "sourceId": "public.guides.dual-pricing-laws.16.0",
       "route": "/guides/dual-pricing-laws",
       "title": "Is dual pricing legal?",
-      "label": "Is dual pricing legal? — Is dual pricing legal?",
-      "heading": "Is dual pricing legal?",
+      "label": "Is dual pricing legal? — Can one setup cover all my locations?",
+      "heading": "Can one setup cover all my locations?",
       "parentHeading": "",
-      "href": "/guides/dual-pricing-laws",
-      "passage": "Dual pricing can be lawful when the displayed cash and card prices, checkout behavior, and receipts follow applicable law and card rules. It is not a universal exemption from surcharge restrictions. A fee added to a posted price may be a surcharge regardless of its name. Review each location before implementation. Not legal advice. This is general information from the linked sources, reviewed October 28, 2026. Laws and network rules can change. Have your legal adviser and acquirer review your actual pricing, locations, and checkout before implementation.",
+      "href": "/guides/dual-pricing-laws#faq",
+      "passage": "Do not assume so. Review the rules for each location and channel, then test the displayed prices and receipts under the approved configuration.",
       "provenance": {
         "kind": "rendered-public-main",
-        "ordinal": 16,
+        "ordinal": 329,
         "blocks": [
-          "Dual pricing can be lawful when the displayed cash and card prices, checkout behavior, and receipts follow applicable law and card rules. It is not a universal exemption from surcharge restrictions. A fee added to a posted price may be a surcharge regardless of its name. Review each location before implementation.",
-          "Not legal advice. This is general information from the linked sources, reviewed October 28, 2026. Laws and network rules can change. Have your legal adviser and acquirer review your actual pricing, locations, and checkout before implementation."
+          "Do not assume so. Review the rules for each location and channel, then test the displayed prices and receipts under the approved configuration."
         ],
         "visualException": null
       },
-      "hash": "b9954e5a894570f015a7e5f8edc40a7dd8ae70656cca02bceb0c4462462e2c44"
-    },
-    {
-      "id": "public.guides.dual-pricing-laws.38.0",
-      "sourceId": "public.guides.dual-pricing-laws.38.0",
-      "route": "/guides/dual-pricing-laws",
-      "title": "Is dual pricing legal?",
-      "label": "Is dual pricing legal? — Follow the money and the displayed price",
-      "heading": "Follow the money and the displayed price",
-      "parentHeading": "",
-      "href": "/guides/dual-pricing-laws#section-1",
-      "passage": "Visa describes a genuine cash discount as a reduction from the displayed card price, or from card and cash prices shown side by side. Adding a fee at checkout to reach the card price can be treated as a surcharge. Review the shelf label, online product page, invoice, and receipt together.",
-      "provenance": {
-        "kind": "rendered-public-main",
-        "ordinal": 38,
-        "blocks": [
-          "Visa describes a genuine cash discount as a reduction from the displayed card price, or from card and cash prices shown side by side. Adding a fee at checkout to reach the card price can be treated as a surcharge. Review the shelf label, online product page, invoice, and receipt together."
-        ],
-        "visualException": null
-      },
-      "hash": "4fecc6c3913f0357afaabd11fe8082ab12c795c9d1f0c2e341897a59213fe7b9"
+      "hash": "29b8c7a185fdcf53c83905f3a97b28945b445710a3422bfa93488c29bd2dba55"
     },
     {
       "id": "public.guides.embedded-checkout.16.0",
@@ -870,16 +848,16 @@
       "heading": "What is an embedded checkout?",
       "parentHeading": "",
       "href": "/guides/embedded-checkout",
-      "passage": "An embedded checkout places a provider’s payment form inside your website so customers can enter payment details without leaving that page. A hosted checkout redirects to a provider page. Choose between them by reviewing supported payment methods, mobile behavior, maintenance, and your order workflow, then test both successful and failed payments.",
+      "passage": "An embedded checkout places a provider’s payment form inside your website so customers can enter payment details without leaving that page. A hosted checkout redirects to a provider page. Check supported payment methods and try each option on a phone. Ask who handles maintenance and test how successful and failed payments show up in your order system.",
       "provenance": {
         "kind": "rendered-public-main",
         "ordinal": 16,
         "blocks": [
-          "An embedded checkout places a provider’s payment form inside your website so customers can enter payment details without leaving that page. A hosted checkout redirects to a provider page. Choose between them by reviewing supported payment methods, mobile behavior, maintenance, and your order workflow, then test both successful and failed payments."
+          "An embedded checkout places a provider’s payment form inside your website so customers can enter payment details without leaving that page. A hosted checkout redirects to a provider page. Check supported payment methods and try each option on a phone. Ask who handles maintenance and test how successful and failed payments show up in your order system."
         ],
         "visualException": null
       },
-      "hash": "19ba06db5a9d37d0b7120b28dbdd548aa398600a4633c6781c678d3e9cb6bc02"
+      "hash": "7fbb919eecbdd2d54aef5e3ee57272b2789a6368f6efac7614c8c8c3a55f9cad"
     },
     {
       "id": "public.guides.embedded-checkout.33.0",
@@ -910,16 +888,16 @@
       "heading": "Will FAQ schema get my business rich results or AI citations?",
       "parentHeading": "",
       "href": "/guides/faq-schema",
-      "passage": "FAQ schema describes visible questions and answers, but it does not guarantee a rich result or an AI citation. Google currently limits FAQ rich results to well-known authoritative government and health websites. A business should use accurate markup that matches its page and focus on genuinely useful answers rather than a promised search enhancement.",
+      "passage": "Google Search no longer shows FAQ rich results. FAQ markup can describe questions and answers visible on the page, and Google requires no special schema for its AI features. If you keep the markup, use the same questions and answers readers see on the page.",
       "provenance": {
         "kind": "rendered-public-main",
         "ordinal": 16,
         "blocks": [
-          "FAQ schema describes visible questions and answers, but it does not guarantee a rich result or an AI citation. Google currently limits FAQ rich results to well-known authoritative government and health websites. A business should use accurate markup that matches its page and focus on genuinely useful answers rather than a promised search enhancement."
+          "Google Search no longer shows FAQ rich results. FAQ markup can describe questions and answers visible on the page, and Google requires no special schema for its AI features. If you keep the markup, use the same questions and answers readers see on the page."
         ],
         "visualException": null
       },
-      "hash": "21e5060b08f065dacbe49e352d462e86d98c3a75043ecaa4c1a2724534906e19"
+      "hash": "6c6e019fb3f100e74f535d158c3e9e71b447e77d9a18f97b38d987f37d40bbc2"
     },
     {
       "id": "public.guides.faq-schema.34.0",
@@ -930,16 +908,16 @@
       "heading": "Keep markup consistent with the page",
       "parentHeading": "",
       "href": "/guides/faq-schema#section-1",
-      "passage": "Google’s FAQ guidance requires that the marked-up questions and answers be visible to visitors. Use the same content source for the displayed FAQ and JSON-LD so later edits cannot leave contradictory answers. Do not add claims to schema that are absent from the page.",
+      "passage": "Google’s structured data guidelines say markup should describe content that readers can see. Use the same content source for the displayed FAQ and JSON-LD so the two stay in sync.",
       "provenance": {
         "kind": "rendered-public-main",
-        "ordinal": 34,
+        "ordinal": 35,
         "blocks": [
-          "Google’s FAQ guidance requires that the marked-up questions and answers be visible to visitors. Use the same content source for the displayed FAQ and JSON-LD so later edits cannot leave contradictory answers. Do not add claims to schema that are absent from the page."
+          "Google’s structured data guidelines say markup should describe content that readers can see. Use the same content source for the displayed FAQ and JSON-LD so the two stay in sync."
         ],
         "visualException": null
       },
-      "hash": "3dd7193195ceda6c6538a2895d68143a7477f70ed5789ef01f369e3122f708f0"
+      "hash": "04d4d0749f2d1a7ea72f9d1903df35fcfd269e6068f3e230741997c501cf5af4"
     },
     {
       "id": "public.guides.first-automation.16.0",
@@ -970,37 +948,36 @@
       "heading": "Describe the task without naming a tool",
       "parentHeading": "",
       "href": "/guides/first-automation#section-1",
-      "passage": "Write down the trigger, input, decision, action, and exception path. A useful candidate might be routing an enquiry for review or preparing a draft response from approved information. Exclude tasks whose rules your team cannot yet explain consistently.",
+      "passage": "Write down what starts the task and what information it needs. Specify the decision and action, including what happens in an exception. A useful candidate might be routing an enquiry for review or preparing a draft response from approved information. Exclude tasks whose rules your team cannot yet explain consistently.",
       "provenance": {
         "kind": "rendered-public-main",
         "ordinal": 33,
         "blocks": [
-          "Write down the trigger, input, decision, action, and exception path. A useful candidate might be routing an enquiry for review or preparing a draft response from approved information. Exclude tasks whose rules your team cannot yet explain consistently."
+          "Write down what starts the task and what information it needs. Specify the decision and action, including what happens in an exception. A useful candidate might be routing an enquiry for review or preparing a draft response from approved information. Exclude tasks whose rules your team cannot yet explain consistently."
         ],
         "visualException": null
       },
-      "hash": "aac376a9200736666afb0d773b67608adac57eabad03026d71f7097a2ab0209b"
+      "hash": "db7886814d765ea94d555f7cc09e4777869db5899780707cdcf66bdfba6502b3"
     },
     {
       "id": "public.guides.fluid-pay-vs-clover.16.0",
       "sourceId": "public.guides.fluid-pay-vs-clover.16.0",
       "route": "/guides/fluid-pay-vs-clover",
-      "title": "KCG / Fluid Pay vs Clover: separate hardware from processing",
-      "label": "KCG / Fluid Pay vs Clover: separate hardware from processing — KCG / Fluid Pay vs Clover: separate hardware from processing",
-      "heading": "KCG / Fluid Pay vs Clover: separate hardware from processing",
+      "title": "Fluid Pay vs Clover",
+      "label": "Fluid Pay vs Clover — How do I sign up for Fluid Pay?",
+      "heading": "How do I sign up for Fluid Pay?",
       "parentHeading": "",
-      "href": "/guides/fluid-pay-vs-clover",
-      "passage": "Fluid Pay is partner-only: merchants cannot sign up directly. Merchants get the Fluid Pay plan by applying through Keystone Consulting Group (KCG). Compare Clover and a KCG Fluid Pay proposal by separating hardware, software, and payment processing. Clover’s public pricing organizes packages by business type and distinguishes equipment subscriptions from processing charges. KCG’s Fluid Pay plan is $30/month. That statement does not establish terms for separate hardware or other agreements. As of Oct 2026, check current. Competitor details come from each provider’s public pricing page linked above. Features, eligibility, agreements, and fees vary. No comparative savings or performance guarantee is made.",
+      "href": "/guides/fluid-pay-vs-clover#faq",
+      "passage": "Apply through Keystone Consulting Group (KCG) for its $30/month Fluid Pay plan. Fluid Pay is partner-only, so merchants cannot sign up directly. Ask KCG for the complete proposal and processing terms.",
       "provenance": {
         "kind": "rendered-public-main",
-        "ordinal": 16,
+        "ordinal": 76,
         "blocks": [
-          "Fluid Pay is partner-only: merchants cannot sign up directly. Merchants get the Fluid Pay plan by applying through Keystone Consulting Group (KCG). Compare Clover and a KCG Fluid Pay proposal by separating hardware, software, and payment processing. Clover’s public pricing organizes packages by business type and distinguishes equipment subscriptions from processing charges. KCG’s Fluid Pay plan is $30/month. That statement does not establish terms for separate hardware or other agreements.",
-          "As of Oct 2026, check current. Competitor details come from each provider’s public pricing page linked above. Features, eligibility, agreements, and fees vary. No comparative savings or performance guarantee is made."
+          "Apply through Keystone Consulting Group (KCG) for its $30/month Fluid Pay plan. Fluid Pay is partner-only, so merchants cannot sign up directly. Ask KCG for the complete proposal and processing terms."
         ],
         "visualException": null
       },
-      "hash": "8154e631b32e5b0de1ed65cd1dd46be04472a988723d79c18f14debc6e1cc612"
+      "hash": "c08924215f589f4f4d96ceaa0ba031d27fe69843fd4d6cbab2201dcc68e2c472"
     },
     {
       "id": "public.guides.fluid-pay-vs-clover.55.0",
@@ -1026,83 +1003,81 @@
       "id": "public.guides.fluid-pay-vs-square.16.0",
       "sourceId": "public.guides.fluid-pay-vs-square.16.0",
       "route": "/guides/fluid-pay-vs-square",
-      "title": "KCG / Fluid Pay vs Square: compare the workflow",
-      "label": "KCG / Fluid Pay vs Square: compare the workflow — KCG / Fluid Pay vs Square: compare the workflow",
-      "heading": "KCG / Fluid Pay vs Square: compare the workflow",
+      "title": "Fluid Pay vs Square",
+      "label": "Fluid Pay vs Square — Fluid Pay vs Square",
+      "heading": "Fluid Pay vs Square",
       "parentHeading": "",
       "href": "/guides/fluid-pay-vs-square",
-      "passage": "Fluid Pay is partner-only: merchants cannot sign up directly. Merchants get the Fluid Pay plan by applying through Keystone Consulting Group (KCG). Compare Square and a KCG Fluid Pay proposal by listing the checkout, software, hardware, and billing workflow you need. Square’s public pricing includes Free, Plus, and Premium plans, with processing charges varying by plan and channel. KCG’s Fluid Pay plan is $30/month; ask for its complete processing, cancellation, and integration proposal. As of Oct 2026, check current. Competitor details come from each provider’s public pricing page linked above. Features, eligibility, agreements, and fees vary. No comparative savings or performance guarantee is made.",
+      "passage": "Fluid Pay is partner-only: merchants cannot sign up directly. Merchants get the Fluid Pay plan by applying through Keystone Consulting Group (KCG). KCG’s Fluid Pay plan is $30/month. Ask for the complete processing, cancellation and integration terms in writing. Compare the options using the checkout, software, hardware and billing tools you need. Square publishes pricing by plan and payment channel.",
       "provenance": {
         "kind": "rendered-public-main",
         "ordinal": 16,
         "blocks": [
-          "Fluid Pay is partner-only: merchants cannot sign up directly. Merchants get the Fluid Pay plan by applying through Keystone Consulting Group (KCG). Compare Square and a KCG Fluid Pay proposal by listing the checkout, software, hardware, and billing workflow you need. Square’s public pricing includes Free, Plus, and Premium plans, with processing charges varying by plan and channel. KCG’s Fluid Pay plan is $30/month; ask for its complete processing, cancellation, and integration proposal.",
-          "As of Oct 2026, check current. Competitor details come from each provider’s public pricing page linked above. Features, eligibility, agreements, and fees vary. No comparative savings or performance guarantee is made."
+          "Fluid Pay is partner-only: merchants cannot sign up directly. Merchants get the Fluid Pay plan by applying through Keystone Consulting Group (KCG). KCG’s Fluid Pay plan is $30/month. Ask for the complete processing, cancellation and integration terms in writing. Compare the options using the checkout, software, hardware and billing tools you need. Square publishes pricing by plan and payment channel."
         ],
         "visualException": null
       },
-      "hash": "7fb2c7019f782e6d2871d0760b874b4f399a66346cbff013b52d305afaafa613"
+      "hash": "56fe405a411872fa90b590ab308fe4e74d773cf7f0762937b682244de363176b"
     },
     {
       "id": "public.guides.fluid-pay-vs-square.55.0",
       "sourceId": "public.guides.fluid-pay-vs-square.55.0",
       "route": "/guides/fluid-pay-vs-square",
-      "title": "KCG / Fluid Pay vs Square: compare the workflow",
-      "label": "KCG / Fluid Pay vs Square: compare the workflow — Start with the tools you use every day",
-      "heading": "Start with the tools you use every day",
+      "title": "Fluid Pay vs Square",
+      "label": "Fluid Pay vs Square — When Square is the better choice",
+      "heading": "When Square is the better choice",
       "parentHeading": "",
       "href": "/guides/fluid-pay-vs-square#section-1",
-      "passage": "Square’s pricing page separates plan features and payment channels and states that Plus and Premium monthly fees apply per location. Inventory the registers, appointment tools, invoices, and staff workflows you need before comparing a replacement. Ask for a live demonstration of each required task.",
+      "passage": "Square is a good fit when you want direct signup, its own point-of-sale hardware and a plan with no monthly subscription. Price the channels you actually use. If your staff already uses Square at the counter, test a proposed replacement with the same payments, refunds and end-of-day reports before switching.",
       "provenance": {
         "kind": "rendered-public-main",
-        "ordinal": 55,
+        "ordinal": 105,
         "blocks": [
-          "Square’s pricing page separates plan features and payment channels and states that Plus and Premium monthly fees apply per location. Inventory the registers, appointment tools, invoices, and staff workflows you need before comparing a replacement. Ask for a live demonstration of each required task."
+          "Square is a good fit when you want direct signup, its own point-of-sale hardware and a plan with no monthly subscription. Price the channels you actually use. If your staff already uses Square at the counter, test a proposed replacement with the same payments, refunds and end-of-day reports before switching."
         ],
         "visualException": null
       },
-      "hash": "1ae2428cd4ad361c31142ced3c3a01eea5ed2f0f287ebd31be35275b06af744d"
+      "hash": "2f02c64f1ba2b93c0b2e88a7a1044ff6c4441c5d03f027e8a775d949a4f30648"
     },
     {
       "id": "public.guides.fluid-pay-vs-stripe.16.0",
       "sourceId": "public.guides.fluid-pay-vs-stripe.16.0",
       "route": "/guides/fluid-pay-vs-stripe",
-      "title": "KCG / Fluid Pay vs Stripe: what to compare",
-      "label": "KCG / Fluid Pay vs Stripe: what to compare — KCG / Fluid Pay vs Stripe: what to compare",
-      "heading": "KCG / Fluid Pay vs Stripe: what to compare",
+      "title": "Fluid Pay vs Stripe",
+      "label": "Fluid Pay vs Stripe — Fluid Pay vs Stripe",
+      "heading": "Fluid Pay vs Stripe",
       "parentHeading": "",
       "href": "/guides/fluid-pay-vs-stripe",
-      "passage": "Fluid Pay is partner-only: merchants cannot sign up directly. Merchants get the Fluid Pay plan by applying through Keystone Consulting Group (KCG). Compare KCG’s Fluid Pay proposal and Stripe using your actual payment channels and billing requirements. KCG’s Fluid Pay plan is $30/month; request cancellation and processing terms in writing. Stripe publishes standard US online domestic-card pricing of 2.9% plus 30¢. These are different pricing components, so neither figure alone establishes your complete cost or the better fit. As of Oct 2026, check current. Competitor details come from each provider’s public pricing page linked above. Features, eligibility, agreements, and fees vary. No comparative savings or performance guarantee is made.",
+      "passage": "Fluid Pay is partner-only: merchants cannot sign up directly. Merchants get the Fluid Pay plan by applying through Keystone Consulting Group (KCG). KCG’s Fluid Pay plan is $30/month. Ask for the complete processing, cancellation and integration terms in writing. Compare the options using the payment channels and billing tools you need. Stripe publishes standard U.S. online domestic card pricing of 2.9% plus 30¢. These figures cover different parts of the total cost.",
       "provenance": {
         "kind": "rendered-public-main",
         "ordinal": 16,
         "blocks": [
-          "Fluid Pay is partner-only: merchants cannot sign up directly. Merchants get the Fluid Pay plan by applying through Keystone Consulting Group (KCG). Compare KCG’s Fluid Pay proposal and Stripe using your actual payment channels and billing requirements. KCG’s Fluid Pay plan is $30/month; request cancellation and processing terms in writing. Stripe publishes standard US online domestic-card pricing of 2.9% plus 30¢. These are different pricing components, so neither figure alone establishes your complete cost or the better fit.",
-          "As of Oct 2026, check current. Competitor details come from each provider’s public pricing page linked above. Features, eligibility, agreements, and fees vary. No comparative savings or performance guarantee is made."
+          "Fluid Pay is partner-only: merchants cannot sign up directly. Merchants get the Fluid Pay plan by applying through Keystone Consulting Group (KCG). KCG’s Fluid Pay plan is $30/month. Ask for the complete processing, cancellation and integration terms in writing. Compare the options using the payment channels and billing tools you need. Stripe publishes standard U.S. online domestic card pricing of 2.9% plus 30¢. These figures cover different parts of the total cost."
         ],
         "visualException": null
       },
-      "hash": "1d4e4700a8f15dad86f481ca923be7482806fb73f79d22955b998dbf39806af1"
+      "hash": "e9b90b7f3418f2f961813ce1e10ec7e060034821445745ac4b6ad5cae7e5162f"
     },
     {
       "id": "public.guides.fluid-pay-vs-stripe.56.0",
       "sourceId": "public.guides.fluid-pay-vs-stripe.56.0",
       "route": "/guides/fluid-pay-vs-stripe",
-      "title": "KCG / Fluid Pay vs Stripe: what to compare",
-      "label": "KCG / Fluid Pay vs Stripe: what to compare — Compare the complete proposal",
-      "heading": "Compare the complete proposal",
+      "title": "Fluid Pay vs Stripe",
+      "label": "Fluid Pay vs Stripe — What to get in a written proposal",
+      "heading": "What to get in a written proposal",
       "parentHeading": "",
-      "href": "/guides/fluid-pay-vs-stripe#section-1",
-      "passage": "Stripe’s standard Payments pricing is pay-as-you-go, while other products and payment methods have their own pricing. Ask KCG to identify processing, gateway, equipment, and optional software charges. Use the same transaction mix and billing workflow in both proposals without assuming the monthly gateway price replaces transaction costs.",
+      "href": "/guides/fluid-pay-vs-stripe#section-2",
+      "passage": "Ask who provides processing, what the gateway and terminals cost, and when funds reach your bank. Confirm the term, cancellation process, access to your records after closing and who handles disputes. If you need dual pricing, ask to see it at each checkout you use.",
       "provenance": {
         "kind": "rendered-public-main",
-        "ordinal": 56,
+        "ordinal": 107,
         "blocks": [
-          "Stripe’s standard Payments pricing is pay-as-you-go, while other products and payment methods have their own pricing. Ask KCG to identify processing, gateway, equipment, and optional software charges. Use the same transaction mix and billing workflow in both proposals without assuming the monthly gateway price replaces transaction costs."
+          "Ask who provides processing, what the gateway and terminals cost, and when funds reach your bank. Confirm the term, cancellation process, access to your records after closing and who handles disputes. If you need dual pricing, ask to see it at each checkout you use."
         ],
         "visualException": null
       },
-      "hash": "471e514219d2c59c8596f97ed79ae9f18b07761382c33c2a06b83c6ed96ead69"
+      "hash": "18418abe1cb764a9fb7e6fe81631e90b9abfb4dc84fd915b90eb3ee394b24792"
     },
     {
       "id": "public.guides.google-map-pack.16.0",
@@ -1113,16 +1088,16 @@
       "heading": "How do I rank in Google’s map pack?",
       "parentHeading": "",
       "href": "/guides/google-map-pack",
-      "passage": "Improve the accuracy and usefulness of your eligible Google Business Profile and website, then build a process for genuine customer reviews. Google says local results primarily depend on relevance, distance, and prominence. You cannot buy a better organic local ranking, and no provider can promise your business a particular map-pack position.",
+      "passage": "Improve the accuracy and usefulness of your eligible Google Business Profile and website, then build a process for genuine customer reviews. Google says local results primarily depend on relevance, distance, and how well known the business is. You cannot buy a better organic local ranking, and no provider can promise your business a particular map-pack position.",
       "provenance": {
         "kind": "rendered-public-main",
         "ordinal": 16,
         "blocks": [
-          "Improve the accuracy and usefulness of your eligible Google Business Profile and website, then build a process for genuine customer reviews. Google says local results primarily depend on relevance, distance, and prominence. You cannot buy a better organic local ranking, and no provider can promise your business a particular map-pack position."
+          "Improve the accuracy and usefulness of your eligible Google Business Profile and website, then build a process for genuine customer reviews. Google says local results primarily depend on relevance, distance, and how well known the business is. You cannot buy a better organic local ranking, and no provider can promise your business a particular map-pack position."
         ],
         "visualException": null
       },
-      "hash": "b2b991da2f36ad20d19c0b6859996792c56dbf89ead25699b71b71be669735f2"
+      "hash": "eb538c827f346a2040c860ce1a87f0d927d1908d36b35c5d0ef38df7facbe857"
     },
     {
       "id": "public.guides.google-map-pack.35.0",
@@ -1193,16 +1168,16 @@
       "heading": "A practical guide to Google Business Profile and local SEO",
       "parentHeading": "",
       "href": "/guides/local-seo",
-      "passage": "Start local SEO with an accurate eligible Google Business Profile and useful website pages about the services you actually provide. Google describes local ranking through relevance, distance, and prominence. Keep information consistent, invite genuine reviews, and measure enquiries. Neither map placement nor inclusion in an AI answer can be guaranteed.",
+      "passage": "Start local SEO with an accurate eligible Google Business Profile and useful website pages about the services you actually provide. Google describes local ranking through relevance, distance, and how well known the business is. Keep information consistent, invite genuine reviews, and measure enquiries. Neither map placement nor inclusion in an AI answer can be guaranteed.",
       "provenance": {
         "kind": "rendered-public-main",
         "ordinal": 14,
         "blocks": [
-          "Start local SEO with an accurate eligible Google Business Profile and useful website pages about the services you actually provide. Google describes local ranking through relevance, distance, and prominence. Keep information consistent, invite genuine reviews, and measure enquiries. Neither map placement nor inclusion in an AI answer can be guaranteed."
+          "Start local SEO with an accurate eligible Google Business Profile and useful website pages about the services you actually provide. Google describes local ranking through relevance, distance, and how well known the business is. Keep information consistent, invite genuine reviews, and measure enquiries. Neither map placement nor inclusion in an AI answer can be guaranteed."
         ],
         "visualException": null
       },
-      "hash": "7b5344ec6106a91afa5057b9ba3eb2ede354c62b5232345c908ee990cf1b1ca2"
+      "hash": "6bc90b644f7fc4bed152b41075abdac2532fd97a518e67f4c67417b002346dc7"
     },
     {
       "id": "public.guides.local-seo.35.0",
@@ -1228,83 +1203,81 @@
       "id": "public.guides.maine-dual-pricing.16.0",
       "sourceId": "public.guides.maine-dual-pricing.16.0",
       "route": "/guides/maine-dual-pricing",
-      "title": "Maine: dual pricing and credit-card surcharge rules",
-      "label": "Maine: dual pricing and credit-card surcharge rules — Maine: dual pricing and credit-card surcharge rules",
-      "heading": "Maine: dual pricing and credit-card surcharge rules",
+      "title": "Is dual pricing legal in Maine?",
+      "label": "Is dual pricing legal in Maine? — A reduction is different from an added charge",
+      "heading": "A reduction is different from an added charge",
       "parentHeading": "",
-      "href": "/guides/maine-dual-pricing",
-      "passage": "Short answer: Maine’s Title 9-A, section 8-509 prohibits seller surcharges for credit or debit cards and defines a discount from the regular price as outside that surcharge definition. The statute includes a specific governmental-entity exception. Private businesses should review displayed prices and payment logic rather than treating that exception as general permission. Not legal advice. This is general information from the linked sources, reviewed October 28, 2026. Laws and network rules can change. Have your legal adviser and acquirer review your actual pricing, locations, and checkout before implementation.",
+      "href": "/guides/maine-dual-pricing#section-2",
+      "passage": "The statute says a discount or reduction from the regular price is not a surcharge. The regular price customers see should be the card price, with the cash price shown as the reduction.",
       "provenance": {
         "kind": "rendered-public-main",
-        "ordinal": 16,
+        "ordinal": 42,
         "blocks": [
-          "Short answer: Maine’s Title 9-A, section 8-509 prohibits seller surcharges for credit or debit cards and defines a discount from the regular price as outside that surcharge definition. The statute includes a specific governmental-entity exception. Private businesses should review displayed prices and payment logic rather than treating that exception as general permission.",
-          "Not legal advice. This is general information from the linked sources, reviewed October 28, 2026. Laws and network rules can change. Have your legal adviser and acquirer review your actual pricing, locations, and checkout before implementation."
+          "The statute says a discount or reduction from the regular price is not a surcharge. The regular price customers see should be the card price, with the cash price shown as the reduction."
         ],
         "visualException": null
       },
-      "hash": "d5c97b4755539f7ebc1df362b96d5697ebeb78ccde18f7f90ee8229d77b401ff"
+      "hash": "a03de9625d10d4cacc4a66ed3fa6580daaa446295185fc1736945d92ea6b40b5"
     },
     {
       "id": "public.guides.maine-dual-pricing.36.0",
       "sourceId": "public.guides.maine-dual-pricing.36.0",
       "route": "/guides/maine-dual-pricing",
-      "title": "Maine: dual pricing and credit-card surcharge rules",
-      "label": "Maine: dual pricing and credit-card surcharge rules — Both credit and debit are named in the statute",
-      "heading": "Both credit and debit are named in the statute",
+      "title": "Is dual pricing legal in Maine?",
+      "label": "Is dual pricing legal in Maine? — Does Maine’s prohibition include debit cards?",
+      "heading": "Does Maine’s prohibition include debit cards?",
       "parentHeading": "",
-      "href": "/guides/maine-dual-pricing#section-1",
-      "passage": "Maine defines a surcharge as increasing the regular price for a cardholder when the same increase is not imposed on someone paying cash, check, or similar means. The prohibition explicitly names both credit and debit. Review what your regular price is and when a customer learns it.",
+      "href": "/guides/maine-dual-pricing#faq",
+      "passage": "Yes. Section 8-509 expressly names credit cards and debit cards.",
       "provenance": {
         "kind": "rendered-public-main",
-        "ordinal": 36,
+        "ordinal": 66,
         "blocks": [
-          "Maine defines a surcharge as increasing the regular price for a cardholder when the same increase is not imposed on someone paying cash, check, or similar means. The prohibition explicitly names both credit and debit. Review what your regular price is and when a customer learns it."
+          "Yes. Section 8-509 expressly names credit cards and debit cards."
         ],
         "visualException": null
       },
-      "hash": "86ff1ba6e1a505780b296fcbfe0ab9cb0a45d1b1a10723ccc756ec50e491c32f"
+      "hash": "6d918e0ef91717fb109737bd6f9d670e0891e28c57f390ff0fd6faee45fb3570"
     },
     {
       "id": "public.guides.massachusetts-dual-pricing.16.0",
       "sourceId": "public.guides.massachusetts-dual-pricing.16.0",
       "route": "/guides/massachusetts-dual-pricing",
-      "title": "Massachusetts: dual pricing and credit-card surcharge rules",
-      "label": "Massachusetts: dual pricing and credit-card surcharge rules — Massachusetts: dual pricing and credit-card surcharge rules",
-      "heading": "Massachusetts: dual pricing and credit-card surcharge rules",
+      "title": "Is dual pricing legal in Massachusetts?",
+      "label": "Is dual pricing legal in Massachusetts? — How the statute treats a discount",
+      "heading": "How the statute treats a discount",
       "parentHeading": "",
-      "href": "/guides/massachusetts-dual-pricing",
-      "passage": "Short answer: Massachusetts General Laws chapter 140D, section 28A prohibits a seller from imposing a surcharge when a cardholder chooses a credit card instead of cash, check, or similar means. The statute separately addresses cash discounts. Review a proposed dual-pricing program as an actual discount arrangement, rather than assuming its label avoids the prohibition. Not legal advice. This is general information from the linked sources, reviewed October 28, 2026. Laws and network rules can change. Have your legal adviser and acquirer review your actual pricing, locations, and checkout before implementation.",
+      "href": "/guides/massachusetts-dual-pricing#section-2",
+      "passage": "Section 28A(b) covers a discount from the regular price offered to induce payment by cash, check, or other means not involving a credit card. It is not a finance charge if offered to all prospective buyers and its availability is disclosed clearly and conspicuously. Visa’s rules separately require the card price alone, or card and cash prices side by side, to be displayed.",
       "provenance": {
         "kind": "rendered-public-main",
-        "ordinal": 16,
+        "ordinal": 43,
         "blocks": [
-          "Short answer: Massachusetts General Laws chapter 140D, section 28A prohibits a seller from imposing a surcharge when a cardholder chooses a credit card instead of cash, check, or similar means. The statute separately addresses cash discounts. Review a proposed dual-pricing program as an actual discount arrangement, rather than assuming its label avoids the prohibition.",
-          "Not legal advice. This is general information from the linked sources, reviewed October 28, 2026. Laws and network rules can change. Have your legal adviser and acquirer review your actual pricing, locations, and checkout before implementation."
+          "Section 28A(b) covers a discount from the regular price offered to induce payment by cash, check, or other means not involving a credit card. It is not a finance charge if offered to all prospective buyers and its availability is disclosed clearly and conspicuously. Visa’s rules separately require the card price alone, or card and cash prices side by side, to be displayed."
         ],
         "visualException": null
       },
-      "hash": "b58747b4db92e683395548d59c9b4640d2130763f5c8546e1583ba3dc031f5cc"
+      "hash": "b698654865dd64e7dda49f271c2434d690cf3bc9d6a5e49da3f4cd1844be90fc"
     },
     {
       "id": "public.guides.massachusetts-dual-pricing.36.0",
       "sourceId": "public.guides.massachusetts-dual-pricing.36.0",
       "route": "/guides/massachusetts-dual-pricing",
-      "title": "Massachusetts: dual pricing and credit-card surcharge rules",
-      "label": "Massachusetts: dual pricing and credit-card surcharge rules — Start with the statutory prohibition",
-      "heading": "Start with the statutory prohibition",
+      "title": "Is dual pricing legal in Massachusetts?",
+      "label": "Is dual pricing legal in Massachusetts? — What does the statute say about discounts?",
+      "heading": "What does the statute say about discounts?",
       "parentHeading": "",
-      "href": "/guides/massachusetts-dual-pricing#section-1",
-      "passage": "Section 28A(a)(2) states the seller surcharge prohibition. Do not rely on a national provider’s general statement that surcharging is available. Ask the provider to explain how its proposed Massachusetts configuration reflects the statute before considering activation.",
+      "href": "/guides/massachusetts-dual-pricing#faq",
+      "passage": "A discount from the regular price for paying by cash, check, or similar means is not a finance charge if it is offered to all prospective buyers and clearly and conspicuously disclosed.",
       "provenance": {
         "kind": "rendered-public-main",
-        "ordinal": 36,
+        "ordinal": 76,
         "blocks": [
-          "Section 28A(a)(2) states the seller surcharge prohibition. Do not rely on a national provider’s general statement that surcharging is available. Ask the provider to explain how its proposed Massachusetts configuration reflects the statute before considering activation."
+          "A discount from the regular price for paying by cash, check, or similar means is not a finance charge if it is offered to all prospective buyers and clearly and conspicuously disclosed."
         ],
         "visualException": null
       },
-      "hash": "9db73d90d8e00cc7802d0e09473d291a72e6288e23832125881c7482b46f02a4"
+      "hash": "dfcc00a0a653863d5602fe7388207deca57022192f7d3a4a3ffdcd0339a92031"
     },
     {
       "id": "public.guides.measure-ai-pilot.16.0",
@@ -1350,83 +1323,81 @@
       "id": "public.guides.new-jersey-dual-pricing.16.0",
       "sourceId": "public.guides.new-jersey-dual-pricing.16.0",
       "route": "/guides/new-jersey-dual-pricing",
-      "title": "New Jersey: dual pricing and credit-card surcharge rules",
-      "label": "New Jersey: dual pricing and credit-card surcharge rules — New Jersey: dual pricing and credit-card surcharge rules",
-      "heading": "New Jersey: dual pricing and credit-card surcharge rules",
+      "title": "Is dual pricing legal in New Jersey?",
+      "label": "Is dual pricing legal in New Jersey? — Can I disclose a percentage in New Jersey?",
+      "heading": "Can I disclose a percentage in New Jersey?",
       "parentHeading": "",
-      "href": "/guides/new-jersey-dual-pricing",
-      "passage": "Short answer: New Jersey limits a credit-card surcharge to the seller’s actual processing cost and requires disclosure before the customer incurs a charge. Its guidance specifies different disclosure locations for stores, restaurants, websites, and telephone sales. A percentage can be disclosed, but a vague notice that a fee applies is not enough. Not legal advice. This is general information from the linked sources, reviewed October 28, 2026. Laws and network rules can change. Have your legal adviser and acquirer review your actual pricing, locations, and checkout before implementation.",
+      "href": "/guides/new-jersey-dual-pricing#faq",
+      "passage": "Yes. The state FAQ permits a percentage, but the amount must be disclosed before the customer incurs any charge and cannot exceed actual processing cost.",
       "provenance": {
         "kind": "rendered-public-main",
-        "ordinal": 16,
+        "ordinal": 70,
         "blocks": [
-          "Short answer: New Jersey limits a credit-card surcharge to the seller’s actual processing cost and requires disclosure before the customer incurs a charge. Its guidance specifies different disclosure locations for stores, restaurants, websites, and telephone sales. A percentage can be disclosed, but a vague notice that a fee applies is not enough.",
-          "Not legal advice. This is general information from the linked sources, reviewed October 28, 2026. Laws and network rules can change. Have your legal adviser and acquirer review your actual pricing, locations, and checkout before implementation."
+          "Yes. The state FAQ permits a percentage, but the amount must be disclosed before the customer incurs any charge and cannot exceed actual processing cost."
         ],
         "visualException": null
       },
-      "hash": "0ef43073b841d05e015b4eedd0a997de9d08ea2df8c7d63f7ad192cdfbd6f08f"
+      "hash": "6ab1d537245f91b7e3d7a358fbc3aef60697576a87eeb6665907dbb8fcd287d3"
     },
     {
       "id": "public.guides.new-jersey-dual-pricing.36.0",
       "sourceId": "public.guides.new-jersey-dual-pricing.36.0",
       "route": "/guides/new-jersey-dual-pricing",
-      "title": "New Jersey: dual pricing and credit-card surcharge rules",
-      "label": "New Jersey: dual pricing and credit-card surcharge rules — Tie the fee to actual processing cost",
+      "title": "Is dual pricing legal in New Jersey?",
+      "label": "Is dual pricing legal in New Jersey? — Tie the fee to actual processing cost",
       "heading": "Tie the fee to actual processing cost",
       "parentHeading": "",
       "href": "/guides/new-jersey-dual-pricing#section-1",
-      "passage": "The Division of Consumer Affairs explains P.L. 2023, c.146, codified at N.J.S.A. 56:8-156.1 and -156.2. A flat rate is possible only if it does not exceed the actual cost of processing the transaction. Request the cost evidence and an approved calculation from your acquirer.",
+      "passage": "P.L. 2023, c.146, codified at N.J.S.A. 56:8-156.1 and -156.2, bars a surcharge greater than the seller’s actual cost to process the credit-card payment and requires sellers to make records available to the Division of Consumer Affairs. The Division’s FAQ says a flat rate is allowed only if it does not exceed the actual cost of processing that transaction.",
       "provenance": {
         "kind": "rendered-public-main",
-        "ordinal": 36,
+        "ordinal": 37,
         "blocks": [
-          "The Division of Consumer Affairs explains P.L. 2023, c.146, codified at N.J.S.A. 56:8-156.1 and -156.2. A flat rate is possible only if it does not exceed the actual cost of processing the transaction. Request the cost evidence and an approved calculation from your acquirer."
+          "P.L. 2023, c.146, codified at N.J.S.A. 56:8-156.1 and -156.2, bars a surcharge greater than the seller’s actual cost to process the credit-card payment and requires sellers to make records available to the Division of Consumer Affairs. The Division’s FAQ says a flat rate is allowed only if it does not exceed the actual cost of processing that transaction."
         ],
         "visualException": null
       },
-      "hash": "3d7066671468eb5adcc7d960492935718e7bf20db2ada1ce2312883b2389fe0d"
+      "hash": "ec7fbf7b47b0fd22b6724cc38727438c4882d821847f0ed51ef837d38afe654a"
     },
     {
       "id": "public.guides.new-york-dual-pricing.16.0",
       "sourceId": "public.guides.new-york-dual-pricing.16.0",
       "route": "/guides/new-york-dual-pricing",
-      "title": "New York: dual pricing and credit-card surcharge rules",
-      "label": "New York: dual pricing and credit-card surcharge rules — New York: dual pricing and credit-card surcharge rules",
-      "heading": "New York: dual pricing and credit-card surcharge rules",
+      "title": "Is dual pricing legal in New York?",
+      "label": "Is dual pricing legal in New York? — Is dual pricing legal in New York?",
+      "heading": "Is dual pricing legal in New York?",
       "parentHeading": "",
-      "href": "/guides/new-york-dual-pricing",
-      "passage": "Short answer: New York requires a seller imposing a credit-card surcharge to clearly post the total credit-card price, including that surcharge. The fee cannot exceed the business’s applicable acceptance cost under section 518. Posting cash and card totals together is permitted. A sign saying only that a percentage will be added is insufficient. Not legal advice. This is general information from the linked sources, reviewed October 28, 2026. Laws and network rules can change. Have your legal adviser and acquirer review your actual pricing, locations, and checkout before implementation.",
+      "href": "/guides/new-york-dual-pricing#faq",
+      "passage": "Yes. New York expressly allows two-tier pricing with the total credit-card price posted alongside the cash price.",
       "provenance": {
         "kind": "rendered-public-main",
-        "ordinal": 16,
+        "ordinal": 64,
         "blocks": [
-          "Short answer: New York requires a seller imposing a credit-card surcharge to clearly post the total credit-card price, including that surcharge. The fee cannot exceed the business’s applicable acceptance cost under section 518. Posting cash and card totals together is permitted. A sign saying only that a percentage will be added is insufficient.",
-          "Not legal advice. This is general information from the linked sources, reviewed October 28, 2026. Laws and network rules can change. Have your legal adviser and acquirer review your actual pricing, locations, and checkout before implementation."
+          "Yes. New York expressly allows two-tier pricing with the total credit-card price posted alongside the cash price."
         ],
         "visualException": null
       },
-      "hash": "680bddabc8c05d72a550e3093e71aa9f70c7bfe50a179e2d87a9160fec73e799"
+      "hash": "5f1c94dce811c2f2da72a8310c7d752795ee7e00a8bde75fadd39c3059bb2bd5"
     },
     {
       "id": "public.guides.new-york-dual-pricing.37.0",
       "sourceId": "public.guides.new-york-dual-pricing.37.0",
       "route": "/guides/new-york-dual-pricing",
-      "title": "New York: dual pricing and credit-card surcharge rules",
-      "label": "New York: dual pricing and credit-card surcharge rules — Show the total, not just the formula",
-      "heading": "Show the total, not just the formula",
+      "title": "Is dual pricing legal in New York?",
+      "label": "Is dual pricing legal in New York? — What the state lists as compliant",
+      "heading": "What the state lists as compliant",
       "parentHeading": "",
-      "href": "/guides/new-york-dual-pricing#section-1",
-      "passage": "General Business Law §518 requires a clearly and conspicuously posted credit-card total. The state’s implementation guidance, effective February 11, 2024, contrasts permissible total-price displays with a percentage-only fee notice. Review menus, labels, estimates, and web prices, not only a sign beside the terminal.",
+      "href": "/guides/new-york-dual-pricing#section-2",
+      "passage": "The Governor’s announcement of the law, which points businesses to the Department of State’s guidance, lists three compliant options. One is to list the higher card price next to a lower cash price. Another is to list the card price and tell customers they receive a discount for cash. The third is to change all prices to the card price.",
       "provenance": {
         "kind": "rendered-public-main",
-        "ordinal": 37,
+        "ordinal": 43,
         "blocks": [
-          "General Business Law §518 requires a clearly and conspicuously posted credit-card total. The state’s implementation guidance, effective February 11, 2024, contrasts permissible total-price displays with a percentage-only fee notice. Review menus, labels, estimates, and web prices, not only a sign beside the terminal."
+          "The Governor’s announcement of the law, which points businesses to the Department of State’s guidance, lists three compliant options. One is to list the higher card price next to a lower cash price. Another is to list the card price and tell customers they receive a discount for cash. The third is to change all prices to the card price."
         ],
         "visualException": null
       },
-      "hash": "e864e57b348c1d5491e59832de3c324a24e0d9feca7032752d3b85d85639d643"
+      "hash": "0c09e72e399bb0db3a81bbf4f19ff7aa6bbd5c3f5b2f932fdbddd910ce2fc52a"
     },
     {
       "id": "public.guides.next-day-funding.16.0",
@@ -1477,16 +1448,16 @@
       "heading": "What should I check about cancellation and term length in a payment plan?",
       "parentHeading": "",
       "href": "/guides/no-contract-processing",
-      "passage": "Ask for every related agreement before signing and separate the gateway plan, processing, hardware, and optional software. KCG’s Fluid Pay plan is $30/month; that price does not establish equipment or other service terms. Confirm cancellation steps, outstanding charges, and data access in writing before you rely on any summary.",
+      "passage": "Ask for every related agreement before signing and separate the gateway plan from processing costs. Check which terms apply to hardware or optional software. KCG’s Fluid Pay plan is $30/month; that price does not establish equipment or other service terms. Confirm cancellation steps, outstanding charges, and data access in writing before you rely on any summary.",
       "provenance": {
         "kind": "rendered-public-main",
         "ordinal": 16,
         "blocks": [
-          "Ask for every related agreement before signing and separate the gateway plan, processing, hardware, and optional software. KCG’s Fluid Pay plan is $30/month; that price does not establish equipment or other service terms. Confirm cancellation steps, outstanding charges, and data access in writing before you rely on any summary."
+          "Ask for every related agreement before signing and separate the gateway plan from processing costs. Check which terms apply to hardware or optional software. KCG’s Fluid Pay plan is $30/month; that price does not establish equipment or other service terms. Confirm cancellation steps, outstanding charges, and data access in writing before you rely on any summary."
         ],
         "visualException": null
       },
-      "hash": "613cac9a2af5e2c45f39aa437f2f7903f656a8b3229a9c7f8696829de5138d22"
+      "hash": "9e143758f3e394e5dcfeb95ab1801b0a830126006504d8026b2f25709b861909"
     },
     {
       "id": "public.guides.no-contract-processing.33.0",
@@ -1497,16 +1468,16 @@
       "heading": "Review each line of the proposal",
       "parentHeading": "",
       "href": "/guides/no-contract-processing#section-1",
-      "passage": "Separate the gateway plan, merchant processing, hardware, optional integrations, and support. Ask whether any item has a term, cancellation charge, return condition, or separate provider agreement. A verbal summary is not a substitute for reviewing the complete documents you will accept.",
+      "passage": "Review gateway and processing terms separately. Check the agreements for equipment and any optional integration or support. Ask whether any item has a term, cancellation charge, return condition, or separate provider agreement. A verbal summary is not a substitute for reviewing the complete documents you will accept.",
       "provenance": {
         "kind": "rendered-public-main",
         "ordinal": 33,
         "blocks": [
-          "Separate the gateway plan, merchant processing, hardware, optional integrations, and support. Ask whether any item has a term, cancellation charge, return condition, or separate provider agreement. A verbal summary is not a substitute for reviewing the complete documents you will accept."
+          "Review gateway and processing terms separately. Check the agreements for equipment and any optional integration or support. Ask whether any item has a term, cancellation charge, return condition, or separate provider agreement. A verbal summary is not a substitute for reviewing the complete documents you will accept."
         ],
         "visualException": null
       },
-      "hash": "210c71b45ecfbd70b8e96644775c8e4acc1e806716a3ddd13ec9f3d27bf2d26d"
+      "hash": "ff8278ad7ef2a1b42842d8153791dc12452ce1d15027a23c70e4bedcb808e8e0"
     },
     {
       "id": "public.guides.payment-processing.14.0",
@@ -1517,17 +1488,17 @@
       "heading": "A business owner’s guide to payment processing",
       "parentHeading": "",
       "href": "/guides/payment-processing",
-      "passage": "Choose payment processing around how your customers pay, how you bill them again, and when you need funds. Compare the full written agreement, then test the checkout and reporting. KCG serves merchants nationwide, with a Fluid Pay plan at $30/month and next-day funding available; confirm eligibility and cancellation terms in writing. Not legal advice. This is general information from the linked sources, reviewed October 28, 2026. Laws and network rules can change. Have your legal adviser and acquirer review your actual pricing, locations, and checkout before implementation.",
+      "passage": "Choose payment processing around how your customers pay, how you bill them again, and when you need funds. Compare the full written agreement, then test the checkout and reporting. KCG serves merchants nationwide, with a Fluid Pay plan at $30/month and next-day funding available; confirm eligibility and cancellation terms in writing. Not legal advice. This is general information from the linked sources, reviewed December 7, 2026. Laws and network rules can change. Have your legal adviser and acquirer review your actual pricing and checkout at each location before implementation.",
       "provenance": {
         "kind": "rendered-public-main",
         "ordinal": 14,
         "blocks": [
           "Choose payment processing around how your customers pay, how you bill them again, and when you need funds. Compare the full written agreement, then test the checkout and reporting. KCG serves merchants nationwide, with a Fluid Pay plan at $30/month and next-day funding available; confirm eligibility and cancellation terms in writing.",
-          "Not legal advice. This is general information from the linked sources, reviewed October 28, 2026. Laws and network rules can change. Have your legal adviser and acquirer review your actual pricing, locations, and checkout before implementation."
+          "Not legal advice. This is general information from the linked sources, reviewed December 7, 2026. Laws and network rules can change. Have your legal adviser and acquirer review your actual pricing and checkout at each location before implementation."
         ],
         "visualException": null
       },
-      "hash": "e41ddb7223245e016f3c4a03691b5e331581610104d2e7948c73f1785fe4876f"
+      "hash": "892e66c1e1c5472902a8e24bd9c2905f162e1d576967e1a4907196ab43d2ef1c"
     },
     {
       "id": "public.guides.payment-processing.37.0",
@@ -1538,16 +1509,16 @@
       "heading": "Start with your payment workflow",
       "parentHeading": "",
       "href": "/guides/payment-processing#section-1",
-      "passage": "Bring a recent statement and a list of payment channels: counter, invoice, website, telephone, and subscriptions. Ask for one written proposal that identifies processing charges, gateway costs, equipment, optional software, support, and cancellation terms. The $30/month Fluid Pay plan is not a claim that every processing expense is included. Confirm plan scope separately from equipment or other services.",
+      "passage": "Bring a recent statement and list how you take payments. Include counter sales and invoices, along with website orders, telephone payments or subscriptions. Ask for one written proposal covering processing and gateway costs. Check equipment and optional software costs as well as support and cancellation terms. The $30/month Fluid Pay plan is not a claim that every processing expense is included. Confirm plan scope separately from equipment or other services.",
       "provenance": {
         "kind": "rendered-public-main",
         "ordinal": 37,
         "blocks": [
-          "Bring a recent statement and a list of payment channels: counter, invoice, website, telephone, and subscriptions. Ask for one written proposal that identifies processing charges, gateway costs, equipment, optional software, support, and cancellation terms. The $30/month Fluid Pay plan is not a claim that every processing expense is included. Confirm plan scope separately from equipment or other services."
+          "Bring a recent statement and list how you take payments. Include counter sales and invoices, along with website orders, telephone payments or subscriptions. Ask for one written proposal covering processing and gateway costs. Check equipment and optional software costs as well as support and cancellation terms. The $30/month Fluid Pay plan is not a claim that every processing expense is included. Confirm plan scope separately from equipment or other services."
         ],
         "visualException": null
       },
-      "hash": "3324bb7c0f771f611b3af846acb070f7c1a8f4c1f0cd5cb73322b1f66197d783"
+      "hash": "209bcf162b5cc47ba9c5ceab5dea2f4f421c7254d0aabc6add3443c896f36037"
     },
     {
       "id": "public.guides.recurring-billing-checklist.16.0",
@@ -1638,16 +1609,16 @@
       "heading": "Can a small business offer buy-now-pay-later?",
       "parentHeading": "",
       "href": "/guides/small-business-bnpl",
-      "passage": "A small business can explore buy-now-pay-later or customer financing through an appropriate provider. KCG offers Flexxbuy as an option to discuss. Before advertising payments over time, confirm business eligibility, customer approval requirements, available terms, merchant costs, funding, and refunds. Do not promise every customer approval or a particular financing offer.",
+      "passage": "A small business can explore buy-now-pay-later or customer financing through an appropriate provider. KCG offers Flexxbuy as an option to discuss. Before advertising payments over time, confirm eligibility for your business and approval requirements for customers. Review the terms and merchant costs. Ask how funding and refunds work. Do not promise every customer approval or a particular financing offer.",
       "provenance": {
         "kind": "rendered-public-main",
         "ordinal": 16,
         "blocks": [
-          "A small business can explore buy-now-pay-later or customer financing through an appropriate provider. KCG offers Flexxbuy as an option to discuss. Before advertising payments over time, confirm business eligibility, customer approval requirements, available terms, merchant costs, funding, and refunds. Do not promise every customer approval or a particular financing offer."
+          "A small business can explore buy-now-pay-later or customer financing through an appropriate provider. KCG offers Flexxbuy as an option to discuss. Before advertising payments over time, confirm eligibility for your business and approval requirements for customers. Review the terms and merchant costs. Ask how funding and refunds work. Do not promise every customer approval or a particular financing offer."
         ],
         "visualException": null
       },
-      "hash": "6d9592fd8c37886403d60bcdd00e2a2c635372d8dfe22e22c5707291f8236de0"
+      "hash": "ada56cc2b7d6d56d41b95d2b4abad17d1699001f984eebce4225309f3f9419af"
     },
     {
       "id": "public.guides.small-business-bnpl.33.0",
@@ -1673,22 +1644,22 @@
       "id": "public.guides.stripe-recurring-alternatives.16.0",
       "sourceId": "public.guides.stripe-recurring-alternatives.16.0",
       "route": "/guides/stripe-recurring-alternatives",
-      "title": "Stripe alternatives for recurring billing: a buyer’s checklist",
-      "label": "Stripe alternatives for recurring billing: a buyer’s checklist — Stripe alternatives for recurring billing: a buyer’s checklist",
-      "heading": "Stripe alternatives for recurring billing: a buyer’s checklist",
+      "title": "Stripe alternatives for recurring billing",
+      "label": "Stripe alternatives for recurring billing — Stripe alternatives for recurring billing",
+      "heading": "Stripe alternatives for recurring billing",
       "parentHeading": "",
       "href": "/guides/stripe-recurring-alternatives",
-      "passage": "Fluid Pay is partner-only: merchants cannot sign up directly. Merchants get the Fluid Pay plan by applying through Keystone Consulting Group (KCG). Evaluate a Stripe recurring-billing alternative by testing subscriptions, failed payments, changes, cancellation, reporting, and portability before comparing cost. Ask KCG to demonstrate the proposed Fluid Pay workflow. Square and Clover publish their own plans, but a pricing page alone does not prove feature parity or a seamless migration from your current setup. As of Oct 2026, check current. Competitor details come from each provider’s public pricing page linked above. Features, eligibility, agreements, and fees vary. No comparative savings or performance guarantee is made.",
+      "passage": "Evaluate Fluid Pay, Square, and Clover as Stripe alternatives for recurring billing. Test renewals, retries, plan changes, and cancellations, and confirm what data can move before comparing costs. Fluid Pay is partner-only: merchants cannot sign up directly. Merchants get the Fluid Pay plan by applying through Keystone Consulting Group (KCG). As of Oct 2026, check current. Competitor details come from each provider’s public pricing page linked above. Check the features and eligibility for your account. Agreements and charges vary. No comparative savings or performance guarantee is made.",
       "provenance": {
         "kind": "rendered-public-main",
         "ordinal": 16,
         "blocks": [
-          "Fluid Pay is partner-only: merchants cannot sign up directly. Merchants get the Fluid Pay plan by applying through Keystone Consulting Group (KCG). Evaluate a Stripe recurring-billing alternative by testing subscriptions, failed payments, changes, cancellation, reporting, and portability before comparing cost. Ask KCG to demonstrate the proposed Fluid Pay workflow. Square and Clover publish their own plans, but a pricing page alone does not prove feature parity or a seamless migration from your current setup.",
-          "As of Oct 2026, check current. Competitor details come from each provider’s public pricing page linked above. Features, eligibility, agreements, and fees vary. No comparative savings or performance guarantee is made."
+          "Evaluate Fluid Pay, Square, and Clover as Stripe alternatives for recurring billing. Test renewals, retries, plan changes, and cancellations, and confirm what data can move before comparing costs. Fluid Pay is partner-only: merchants cannot sign up directly. Merchants get the Fluid Pay plan by applying through Keystone Consulting Group (KCG).",
+          "As of Oct 2026, check current. Competitor details come from each provider’s public pricing page linked above. Check the features and eligibility for your account. Agreements and charges vary. No comparative savings or performance guarantee is made."
         ],
         "visualException": null
       },
-      "hash": "98f0d93a988bd6f339360cc74183e5bc02ec20d5d0703b6554f6df8db585e73d"
+      "hash": "e815100cbad3d0576513de48d59023399dfe0338e60b59a18d7cb3a3c06b974b"
     },
     {
       "id": "public.guides.stripe-recurring-alternatives.62.0",
@@ -1719,17 +1690,17 @@
       "heading": "How much can a business surcharge a credit card?",
       "parentHeading": "",
       "href": "/guides/surcharge-cap",
-      "passage": "For US Visa credit transactions, the surcharge cannot exceed the lower of the applicable merchant discount rate or 3%. Mastercard publishes a separate cost-based rule with a 4% maximum. State restrictions and cross-brand conditions also matter. Do not choose a rate from a headline cap without reviewing your actual acceptance costs. Not legal advice. This is general information from the linked sources, reviewed October 28, 2026. Laws and network rules can change. Have your legal adviser and acquirer review your actual pricing, locations, and checkout before implementation.",
+      "passage": "For US Visa credit transactions, the surcharge cannot exceed the lower of the applicable merchant discount rate or 3%. Mastercard publishes a separate cost-based rule with a 4% maximum. State restrictions and cross-brand conditions also matter. Do not choose a rate from a headline cap without reviewing your actual acceptance costs. Not legal advice. This is general information from the linked sources, reviewed December 7, 2026. Laws and network rules can change. Have your legal adviser and acquirer review your actual pricing and checkout at each location before implementation.",
       "provenance": {
         "kind": "rendered-public-main",
         "ordinal": 16,
         "blocks": [
           "For US Visa credit transactions, the surcharge cannot exceed the lower of the applicable merchant discount rate or 3%. Mastercard publishes a separate cost-based rule with a 4% maximum. State restrictions and cross-brand conditions also matter. Do not choose a rate from a headline cap without reviewing your actual acceptance costs.",
-          "Not legal advice. This is general information from the linked sources, reviewed October 28, 2026. Laws and network rules can change. Have your legal adviser and acquirer review your actual pricing, locations, and checkout before implementation."
+          "Not legal advice. This is general information from the linked sources, reviewed December 7, 2026. Laws and network rules can change. Have your legal adviser and acquirer review your actual pricing and checkout at each location before implementation."
         ],
         "visualException": null
       },
-      "hash": "a8da0e109f129e1e776eb85dc0e3156e59d13ed85ed0ccea2c89276ec5c8a85c"
+      "hash": "99c3e365aa379b23adc25f1a409450e3ff80225b9c52d609b2c66f39346da0e7"
     },
     {
       "id": "public.guides.surcharge-cap.38.0",
@@ -1760,17 +1731,17 @@
       "heading": "Can I surcharge debit cards?",
       "parentHeading": "",
       "href": "/guides/surcharge-debit-cards",
-      "passage": "No. Visa and Mastercard prohibit surcharges on their debit and prepaid cards under their US surcharge rules. Selecting credit at the terminal does not turn a debit card into a credit card. Ask your processor to demonstrate automatic card-type detection and verify that debit and prepaid payments receive no surcharge. Not legal advice. This is general information from the linked sources, reviewed October 28, 2026. Laws and network rules can change. Have your legal adviser and acquirer review your actual pricing, locations, and checkout before implementation.",
+      "passage": "No. Visa and Mastercard prohibit surcharges on their debit and prepaid cards under their US surcharge rules. Selecting credit at the terminal does not turn a debit card into a credit card. Ask your processor to demonstrate automatic card-type detection and verify that debit and prepaid payments receive no surcharge. Not legal advice. This is general information from the linked sources, reviewed December 7, 2026. Laws and network rules can change. Have your legal adviser and acquirer review your actual pricing and checkout at each location before implementation.",
       "provenance": {
         "kind": "rendered-public-main",
         "ordinal": 16,
         "blocks": [
           "No. Visa and Mastercard prohibit surcharges on their debit and prepaid cards under their US surcharge rules. Selecting credit at the terminal does not turn a debit card into a credit card. Ask your processor to demonstrate automatic card-type detection and verify that debit and prepaid payments receive no surcharge.",
-          "Not legal advice. This is general information from the linked sources, reviewed October 28, 2026. Laws and network rules can change. Have your legal adviser and acquirer review your actual pricing, locations, and checkout before implementation."
+          "Not legal advice. This is general information from the linked sources, reviewed December 7, 2026. Laws and network rules can change. Have your legal adviser and acquirer review your actual pricing and checkout at each location before implementation."
         ],
         "visualException": null
       },
-      "hash": "95b18af6ee0487fce68252e3f8f017f2bc761c75e59d31401f1c3d3a286376ca"
+      "hash": "f04b1527cd3ee683ed4379d68631bab50c26a7f852b4396c9b7f35ead498ef48"
     },
     {
       "id": "public.guides.surcharge-debit-cards.36.0",
@@ -1796,63 +1767,62 @@
       "id": "public.guides.surcharge-notice.16.0",
       "sourceId": "public.guides.surcharge-notice.16.0",
       "route": "/guides/surcharge-notice",
-      "title": "Do I need to register or give notice before surcharging?",
-      "label": "Do I need to register or give notice before surcharging? — Do I need to register or give notice before surcharging?",
-      "heading": "Do I need to register or give notice before surcharging?",
+      "title": "Do I need to register or give notice before surcharging credit cards?",
+      "label": "Do I need to register or give notice before surcharging credit cards? — Do I need to register or give notice before surcharging credit cards?",
+      "heading": "Do I need to register or give notice before surcharging credit cards?",
       "parentHeading": "",
       "href": "/guides/surcharge-notice",
-      "passage": "Visa requires notice to your acquirer at least 30 days before surcharging. Mastercard’s older summary also describes advance notice, but its current registration page says US web registration is not presently required while rules are updated. Confirm the current network and acquirer process in writing before enabling any surcharge. Not legal advice. This is general information from the linked sources, reviewed October 28, 2026. Laws and network rules can change. Have your legal adviser and acquirer review your actual pricing, locations, and checkout before implementation.",
+      "passage": "Keystone Consulting Group (KCG) reviewed the public U.S. network guidance and state examples below. Ask the company that processes your card payments for its written requirements before announcing a start date. Also check your state’s price disclosure rules and test which cards the checkout excludes. Not legal advice. This is general information from the linked sources, reviewed December 7, 2026. Laws and network rules can change. Have your legal adviser and acquirer review your actual pricing and checkout at each location before implementation.",
       "provenance": {
         "kind": "rendered-public-main",
         "ordinal": 16,
         "blocks": [
-          "Visa requires notice to your acquirer at least 30 days before surcharging. Mastercard’s older summary also describes advance notice, but its current registration page says US web registration is not presently required while rules are updated. Confirm the current network and acquirer process in writing before enabling any surcharge.",
-          "Not legal advice. This is general information from the linked sources, reviewed October 28, 2026. Laws and network rules can change. Have your legal adviser and acquirer review your actual pricing, locations, and checkout before implementation."
+          "Keystone Consulting Group (KCG) reviewed the public U.S. network guidance and state examples below. Ask the company that processes your card payments for its written requirements before announcing a start date. Also check your state’s price disclosure rules and test which cards the checkout excludes.",
+          "Not legal advice. This is general information from the linked sources, reviewed December 7, 2026. Laws and network rules can change. Have your legal adviser and acquirer review your actual pricing and checkout at each location before implementation."
         ],
         "visualException": null
       },
-      "hash": "4c65995d48883cda4045e3e795a21681c1aba7dee6c92512acba32987589ced9"
+      "hash": "c1242198e3f7ce2faf69493960460c3cf0ecf6addd3c9cc62cc433da6bcf86af"
     },
     {
       "id": "public.guides.surcharge-notice.37.0",
       "sourceId": "public.guides.surcharge-notice.37.0",
       "route": "/guides/surcharge-notice",
-      "title": "Do I need to register or give notice before surcharging?",
-      "label": "Do I need to register or give notice before surcharging? — Separate notice from customer disclosure",
-      "heading": "Separate notice from customer disclosure",
+      "title": "Do I need to register or give notice before surcharging credit cards?",
+      "label": "Do I need to register or give notice before surcharging credit cards? — Does a checkout sign satisfy the notice rule?",
+      "heading": "Does a checkout sign satisfy the notice rule?",
       "parentHeading": "",
-      "href": "/guides/surcharge-notice#section-1",
-      "passage": "Notifying the acquirer is only one step. Visa also requires customer disclosures at entry, at the transaction, and on receipts, plus appropriate transaction-message reporting through the acquirer. Give your provider the launch date and the proposed in-store and online presentation for review.",
+      "href": "/guides/surcharge-notice#faq",
+      "passage": "Customer disclosure and acquirer notice are separate steps. Visa also requires a disclosure on every receipt.",
       "provenance": {
         "kind": "rendered-public-main",
-        "ordinal": 37,
+        "ordinal": 143,
         "blocks": [
-          "Notifying the acquirer is only one step. Visa also requires customer disclosures at entry, at the transaction, and on receipts, plus appropriate transaction-message reporting through the acquirer. Give your provider the launch date and the proposed in-store and online presentation for review."
+          "Customer disclosure and acquirer notice are separate steps. Visa also requires a disclosure on every receipt."
         ],
         "visualException": null
       },
-      "hash": "21e3009c7284f7cef2cd9115facf47e940decce3a0ea517d0a26b89fda9decd0"
+      "hash": "8c33760d3a162a3bd09a2f63b1948754189f0334c7c7bc8cdd20cab23a3ab162"
     },
     {
       "id": "public.guides.surcharge-vs-cash-discount.16.0",
       "sourceId": "public.guides.surcharge-vs-cash-discount.16.0",
       "route": "/guides/surcharge-vs-cash-discount",
       "title": "What is the difference between a surcharge and a cash discount?",
-      "label": "What is the difference between a surcharge and a cash discount? — What is the difference between a surcharge and a cash discount?",
-      "heading": "What is the difference between a surcharge and a cash discount?",
+      "label": "What is the difference between a surcharge and a cash discount? — Keep legal and terminal reviews together",
+      "heading": "Keep legal and terminal reviews together",
       "parentHeading": "",
-      "href": "/guides/surcharge-vs-cash-discount",
-      "passage": "A surcharge adds a fee for paying by credit card. A genuine cash discount reduces a displayed regular price for an alternative payment method. Dual pricing shows cash and card prices before payment. The price the customer sees and the amount charged matter more than the program’s marketing name. Not legal advice. This is general information from the linked sources, reviewed October 28, 2026. Laws and network rules can change. Have your legal adviser and acquirer review your actual pricing, locations, and checkout before implementation.",
+      "href": "/guides/surcharge-vs-cash-discount#section-2",
+      "passage": "A lawful discount arrangement still needs consistent signs and menus along with matching receipts and online prices. Ask your provider to demonstrate cash, credit, debit, refund and partial-refund scenarios. Have the legal reviewer approve the presentation before staff begin explaining a new policy to customers.",
       "provenance": {
         "kind": "rendered-public-main",
-        "ordinal": 16,
+        "ordinal": 42,
         "blocks": [
-          "A surcharge adds a fee for paying by credit card. A genuine cash discount reduces a displayed regular price for an alternative payment method. Dual pricing shows cash and card prices before payment. The price the customer sees and the amount charged matter more than the program’s marketing name.",
-          "Not legal advice. This is general information from the linked sources, reviewed October 28, 2026. Laws and network rules can change. Have your legal adviser and acquirer review your actual pricing, locations, and checkout before implementation."
+          "A lawful discount arrangement still needs consistent signs and menus along with matching receipts and online prices. Ask your provider to demonstrate cash, credit, debit, refund and partial-refund scenarios. Have the legal reviewer approve the presentation before staff begin explaining a new policy to customers."
         ],
         "visualException": null
       },
-      "hash": "2066c65a046fe7c7ddadf5922581b2b26e5ac030c1b796d25dd06e8c898b84d9"
+      "hash": "4fbf159172fe8b0a7461a583363229bc1435825521cd30d99b2d6a70c06ec163"
     },
     {
       "id": "public.guides.surcharge-vs-cash-discount.36.0",
@@ -1878,21 +1848,21 @@
       "id": "public.guides.switch-from-stripe.16.0",
       "sourceId": "public.guides.switch-from-stripe.16.0",
       "route": "/guides/switch-from-stripe",
-      "title": "How do I switch from Stripe without losing recurring billing?",
-      "label": "How do I switch from Stripe without losing recurring billing? — How do I switch from Stripe without losing recurring billing?",
-      "heading": "How do I switch from Stripe without losing recurring billing?",
+      "title": "How to switch from Stripe without losing recurring billing",
+      "label": "How to switch from Stripe without losing recurring billing — How to switch from Stripe without losing recurring billing",
+      "heading": "How to switch from Stripe without losing recurring billing",
       "parentHeading": "",
       "href": "/guides/switch-from-stripe",
-      "passage": "Treat switching from Stripe as two migrations: payment credentials and billing logic. Stripe can securely transfer eligible card data to a receiving processor, but subscriptions and payment history are not part of that export. Map schedules, balances, retries, and customer permissions separately, then test a controlled cutover before stopping existing billing.",
+      "passage": "To switch from Stripe without losing recurring billing, confirm that your new processor can receive eligible saved cards, then rebuild and test subscription schedules before stopping Stripe billing. Stripe’s secure transfer excludes Link credentials, subscription objects, and payment history. Track balances and retries separately from customer permissions. Reconcile the first billing cycle.",
       "provenance": {
         "kind": "rendered-public-main",
         "ordinal": 16,
         "blocks": [
-          "Treat switching from Stripe as two migrations: payment credentials and billing logic. Stripe can securely transfer eligible card data to a receiving processor, but subscriptions and payment history are not part of that export. Map schedules, balances, retries, and customer permissions separately, then test a controlled cutover before stopping existing billing."
+          "To switch from Stripe without losing recurring billing, confirm that your new processor can receive eligible saved cards, then rebuild and test subscription schedules before stopping Stripe billing. Stripe’s secure transfer excludes Link credentials, subscription objects, and payment history. Track balances and retries separately from customer permissions. Reconcile the first billing cycle."
         ],
         "visualException": null
       },
-      "hash": "69628a8e93b5b7ad548985729b49f0fd26548816a0c6be085affa9c285ac83cf"
+      "hash": "e7ad647d8f3af1deb007594f21b8803a9b9fe0b40d478dbfdd83b1a9b036ad55"
     },
     {
       "id": "public.guides.switch-from-stripe.33.0",
@@ -1923,16 +1893,16 @@
       "heading": "How much does a small business website cost?",
       "parentHeading": "",
       "href": "/guides/website-cost",
-      "passage": "A useful website budget starts with scope, not a universal price. Define the pages, content, design, booking or payment integrations, migration, and maintenance you need. Ask vendors to quote the same requirements and identify recurring expenses separately. KCG provides a project-specific discussion rather than an unsupported public price range here.",
+      "passage": "A useful website budget starts with scope, not a universal price. Define the pages and content. Specify any booking or payment integrations, then agree on the design, migration work and ongoing maintenance. Ask vendors to quote the same requirements and identify recurring expenses separately. KCG provides a project-specific discussion rather than an unsupported public price range here.",
       "provenance": {
         "kind": "rendered-public-main",
         "ordinal": 16,
         "blocks": [
-          "A useful website budget starts with scope, not a universal price. Define the pages, content, design, booking or payment integrations, migration, and maintenance you need. Ask vendors to quote the same requirements and identify recurring expenses separately. KCG provides a project-specific discussion rather than an unsupported public price range here."
+          "A useful website budget starts with scope, not a universal price. Define the pages and content. Specify any booking or payment integrations, then agree on the design, migration work and ongoing maintenance. Ask vendors to quote the same requirements and identify recurring expenses separately. KCG provides a project-specific discussion rather than an unsupported public price range here."
         ],
         "visualException": null
       },
-      "hash": "5869d7d31fa45c53fc061af1d3c7d7c910fbdf6d5effda5b1696b6b65e90b35b"
+      "hash": "ada59e73bcd31b2c1f8a3f41316dde8635d2357cd21f445390c9f51f35c3a2e0"
     },
     {
       "id": "public.guides.website-cost.31.0",
@@ -2003,16 +1973,16 @@
       "heading": "Who should own my domain and website accounts?",
       "parentHeading": "",
       "href": "/guides/website-ownership",
-      "passage": "Ask for business-controlled ownership of the domain and essential website accounts, with named access for vendors who need it. Document what files, content, licenses, and services the agreement includes. Before approving a project, agree how access, backups, edits, and a future provider change will be handled, including any transfer conditions.",
+      "passage": "Ask for business-controlled ownership of the domain and essential website accounts, with named access for vendors who need it. Document which files and content the agreement includes, along with the licenses and services. Before approving a project, agree how access, backups, edits, and a future provider change will be handled, including any transfer conditions.",
       "provenance": {
         "kind": "rendered-public-main",
         "ordinal": 16,
         "blocks": [
-          "Ask for business-controlled ownership of the domain and essential website accounts, with named access for vendors who need it. Document what files, content, licenses, and services the agreement includes. Before approving a project, agree how access, backups, edits, and a future provider change will be handled, including any transfer conditions."
+          "Ask for business-controlled ownership of the domain and essential website accounts, with named access for vendors who need it. Document which files and content the agreement includes, along with the licenses and services. Before approving a project, agree how access, backups, edits, and a future provider change will be handled, including any transfer conditions."
         ],
         "visualException": null
       },
-      "hash": "72ba246e19cc8c57937972310f6a6e7774850b7596f8097b745262f154aaa9fc"
+      "hash": "eff1075d25621e076ca530c5e8be290b2620dea214d2f0c9adc21b167d3e2816"
     },
     {
       "id": "public.guides.website-ownership.31.0",
@@ -2023,16 +1993,16 @@
       "heading": "Request an account inventory",
       "parentHeading": "",
       "href": "/guides/website-ownership#section-1",
-      "passage": "List the domain registrar, hosting, business email, site editor, analytics, booking, and payments. Identify the account owner and who can recover access. Ask the provider to document the renewal and billing owner for each service so an expired card or staff departure does not leave responsibilities unclear.",
+      "passage": "List the registrar, hosting provider and site editor. Include accounts for business email, analytics and any booking or payments tools. Identify the account owner and who can recover access. Ask the provider to document the renewal and billing owner for each service so an expired card or staff departure does not leave responsibilities unclear.",
       "provenance": {
         "kind": "rendered-public-main",
         "ordinal": 31,
         "blocks": [
-          "List the domain registrar, hosting, business email, site editor, analytics, booking, and payments. Identify the account owner and who can recover access. Ask the provider to document the renewal and billing owner for each service so an expired card or staff departure does not leave responsibilities unclear."
+          "List the registrar, hosting provider and site editor. Include accounts for business email, analytics and any booking or payments tools. Identify the account owner and who can recover access. Ask the provider to document the renewal and billing owner for each service so an expired card or staff departure does not leave responsibilities unclear."
         ],
         "visualException": null
       },
-      "hash": "370e310df2563f2affc9e90aecd41817603c3099d85308373e6d703c6dcc7a09"
+      "hash": "16f09b71c53294ae178854ad94a1e7ca157a9b34c502ccddf90f3f78c138defd"
     },
     {
       "id": "public.guides.website-scope.16.0",
@@ -2079,21 +2049,20 @@
       "sourceId": "public.guides.zero-fee-processing.16.0",
       "route": "/guides/zero-fee-processing",
       "title": "Is zero-fee credit card processing really free?",
-      "label": "Is zero-fee credit card processing really free? — Is zero-fee credit card processing really free?",
-      "heading": "Is zero-fee credit card processing really free?",
+      "label": "Is zero-fee credit card processing really free? — Understand how customers pay the cost",
+      "heading": "Understand how customers pay the cost",
       "parentHeading": "",
-      "href": "/guides/zero-fee-processing",
-      "passage": "No, a zero-fee processing offer does not make card acceptance cost disappear. Cash discount or dual-pricing programs shift that cost to customers through the displayed card price while offering a lower cash price. Ask which processing, gateway, equipment, and software charges remain, and review the price presentation before adopting a program. Not legal advice. This is general information from the linked sources, reviewed October 28, 2026. Laws and network rules can change. Have your legal adviser and acquirer review your actual pricing, locations, and checkout before implementation.",
+      "href": "/guides/zero-fee-processing#section-2",
+      "passage": "With cash discount or dual pricing, the card price carries costs that a lower cash price avoids. The expense has shifted into pricing; it has not vanished. Ask what the customer sees on a sign, menu, invoice, or website and compare that with the final amount charged.",
       "provenance": {
         "kind": "rendered-public-main",
-        "ordinal": 16,
+        "ordinal": 44,
         "blocks": [
-          "No, a zero-fee processing offer does not make card acceptance cost disappear. Cash discount or dual-pricing programs shift that cost to customers through the displayed card price while offering a lower cash price. Ask which processing, gateway, equipment, and software charges remain, and review the price presentation before adopting a program.",
-          "Not legal advice. This is general information from the linked sources, reviewed October 28, 2026. Laws and network rules can change. Have your legal adviser and acquirer review your actual pricing, locations, and checkout before implementation."
+          "With cash discount or dual pricing, the card price carries costs that a lower cash price avoids. The expense has shifted into pricing; it has not vanished. Ask what the customer sees on a sign, menu, invoice, or website and compare that with the final amount charged."
         ],
         "visualException": null
       },
-      "hash": "7f83ad043ac3f645fe7141e67c807f224dc9d0968c8ac641294da285a4e060c3"
+      "hash": "b303efd5deb3da97ee4a6befbd85ed82d2b3be77714e25cf4cd7ab87ef09d2c9"
     },
     {
       "id": "public.guides.zero-fee-processing.35.0",
@@ -2104,7 +2073,7 @@
       "heading": "Check what zero-fee actually covers",
       "parentHeading": "",
       "href": "/guides/zero-fee-processing#section-1",
-      "passage": "Ask the provider to explain the offer using your current statement and proposed customer checkout. Identify which costs shift into the customer’s card price. Request all remaining monthly and transaction charges. Separate gateway, equipment, and optional software terms. Review displayed prices and test cash, credit, debit, and refunds.",
+      "passage": "Ask the provider to explain the offer using your current statement and proposed customer checkout. Identify which costs shift into the customer’s card price. Request all remaining monthly and transaction charges. Check the gateway and equipment terms separately from optional software. Review displayed prices and test cash and card payments. Include credit, debit and refunds in the test.",
       "provenance": {
         "kind": "rendered-public-main",
         "ordinal": 35,
@@ -2112,12 +2081,12 @@
           "Ask the provider to explain the offer using your current statement and proposed customer checkout.",
           "Identify which costs shift into the customer’s card price.",
           "Request all remaining monthly and transaction charges.",
-          "Separate gateway, equipment, and optional software terms.",
-          "Review displayed prices and test cash, credit, debit, and refunds."
+          "Check the gateway and equipment terms separately from optional software.",
+          "Review displayed prices and test cash and card payments. Include credit, debit and refunds in the test."
         ],
         "visualException": null
       },
-      "hash": "fc34388f5ba7350817e11293fe7cab9001c51797006545c95bb2df8eb7146ba3"
+      "hash": "6ac1ad37e06c231b083e03c56fb721b0f9b60ab2cf8155b6196502d089bbd90f"
     },
     {
       "id": "public.healthcare.55.0",
@@ -2148,16 +2117,16 @@
       "heading": "Custom Patient CRM",
       "parentHeading": "What Actually Moves the Needle for Your Healthcare Business",
       "href": "/healthcare",
-      "passage": "Reminders, referrals, and follow-ups stop living in sticky notes. A CRM built for how a practice actually runs keeps the pipeline warm.",
+      "passage": "Keep referrals in the CRM alongside reminders and follow-ups. A CRM built for how a practice actually runs keeps the pipeline warm.",
       "provenance": {
         "kind": "rendered-public-main",
         "ordinal": 88,
         "blocks": [
-          "Reminders, referrals, and follow-ups stop living in sticky notes. A CRM built for how a practice actually runs keeps the pipeline warm."
+          "Keep referrals in the CRM alongside reminders and follow-ups. A CRM built for how a practice actually runs keeps the pipeline warm."
         ],
         "visualException": null
       },
-      "hash": "d0740f9a2c7b08f62786107c8db05bf20838de24f4d4d8c3d486f8debb477032"
+      "hash": "ddb9a1f65b4a1cc76b19ff47accdcef06192137c62745ef023dafa1437e17b57"
     },
     {
       "id": "public.high-risk.42.0",
@@ -2428,16 +2397,16 @@
       "heading": "Gift Cards & Memberships",
       "parentHeading": "What Actually Moves the Needle for Your Salons Business",
       "href": "/salons",
-      "passage": "Holiday traffic and memberships are recurring revenue waiting to happen. Sell, track, and redeem without a separate clunky system.",
+      "passage": "Holiday traffic and memberships are recurring revenue waiting to happen. Sell and redeem gift cards in the same system that tracks them.",
       "provenance": {
         "kind": "rendered-public-main",
         "ordinal": 51,
         "blocks": [
-          "Holiday traffic and memberships are recurring revenue waiting to happen. Sell, track, and redeem without a separate clunky system."
+          "Holiday traffic and memberships are recurring revenue waiting to happen. Sell and redeem gift cards in the same system that tracks them."
         ],
         "visualException": null
       },
-      "hash": "8473a2ba4b5a73a4c3b508f79c892d9db9402232597da92b5e980eb7d21e6c3d"
+      "hash": "d3fe970928a07fddd068c1f7e695628c3d0d8365f4f8cf1f72771fb363b5247e"
     },
     {
       "id": "public.services.95.0",
@@ -2464,21 +2433,21 @@
       "sourceId": "public.services.182.0",
       "route": "/services",
       "title": "Turn Savings Into Something That Pays You Back.",
-      "label": "Turn Savings Into Something That Pays You Back. — CRM Systems",
-      "heading": "CRM Systems",
+      "label": "Turn Savings Into Something That Pays You Back. — Custom CRM for small service businesses",
+      "heading": "Custom CRM for small service businesses",
       "parentHeading": "",
       "href": "/services#crm",
-      "passage": "Know who needs a call before the deal goes quiet. Your team should be able to open the pipeline and know what happens next. We build custom CRMs or configure the HubSpot, Salesforce or GoHighLevel you already pay for. The aim is simple: keep customer history and follow-up with the business, instead of scattered across phones and notebooks.",
+      "passage": "Know who needs a call before the deal goes quiet. Keystone Consulting Group builds custom CRM software for small service businesses. We can also configure the HubSpot, Salesforce or GoHighLevel you already use, so customer history and follow-up stay with the business.",
       "provenance": {
         "kind": "rendered-public-main",
-        "ordinal": 182,
+        "ordinal": 191,
         "blocks": [
           "Know who needs a call before the deal goes quiet.",
-          "Your team should be able to open the pipeline and know what happens next. We build custom CRMs or configure the HubSpot, Salesforce or GoHighLevel you already pay for. The aim is simple: keep customer history and follow-up with the business, instead of scattered across phones and notebooks."
+          "Keystone Consulting Group builds custom CRM software for small service businesses. We can also configure the HubSpot, Salesforce or GoHighLevel you already use, so customer history and follow-up stay with the business."
         ],
         "visualException": null
       },
-      "hash": "887242da10a6c06444e20e4e1c5da6ca7159aa3492715ad64f772c537abc8682"
+      "hash": "348b7df85fabe741f649a4d436cce22fe3e4288cbecb24b06fc2b0c2140ac170"
     },
     {
       "id": "public.services.302.0",
@@ -2677,17 +2646,17 @@
       "heading": "Virtual Assistants for Ongoing Jobs",
       "parentHeading": "",
       "href": "/services/ai-agents",
-      "passage": "KCG configures named virtual assistants that keep doing a real job in the apps you already run: sales follow-up, customer service, scheduling, and ops. You keep a named reviewer before irreversible sends, publishes, or spend. These are not a Slack product and not a one-off demo script. Pick the assistant by the ongoing job: always-on follow-through, proactive briefs, a role signed into your tools, or customer messaging and content on business channels. Each page names different connectors and limits. We do not pretend all four can send email or write your CRM the same way. Existing custom AI automations stay at the service page above.",
+      "passage": "KCG configures named virtual assistants that keep doing a real job in the apps you already run: sales follow-up, customer service, scheduling, and ops. You keep a named reviewer before irreversible sends, publishes, or spend. These are not a Slack product and not a one-off demo script. Pick the assistant by the ongoing job: ongoing tasks, proactive briefs, a role signed into your tools, or customer messaging and content on business channels. Each page names different connectors and limits. We do not pretend all four can send email or write your CRM the same way. Existing custom AI automations stay at the service page above.",
       "provenance": {
         "kind": "rendered-public-main",
         "ordinal": 5,
         "blocks": [
           "KCG configures named virtual assistants that keep doing a real job in the apps you already run: sales follow-up, customer service, scheduling, and ops. You keep a named reviewer before irreversible sends, publishes, or spend. These are not a Slack product and not a one-off demo script.",
-          "Pick the assistant by the ongoing job: always-on follow-through, proactive briefs, a role signed into your tools, or customer messaging and content on business channels. Each page names different connectors and limits. We do not pretend all four can send email or write your CRM the same way. Existing custom AI automations stay at the service page above."
+          "Pick the assistant by the ongoing job: ongoing tasks, proactive briefs, a role signed into your tools, or customer messaging and content on business channels. Each page names different connectors and limits. We do not pretend all four can send email or write your CRM the same way. Existing custom AI automations stay at the service page above."
         ],
         "visualException": null
       },
-      "hash": "ca1b80442b0ec225324883211eaf23453c7a238c46f8c518e2a96c7e81309999"
+      "hash": "d6877cb7445468a73795df104433f8fbf38816a6f9af37d9a4a49285f848173c"
     },
     {
       "id": "public.services.ai-agents.15.0",
@@ -2722,16 +2691,16 @@
       "heading": "Named reviewer before actions",
       "parentHeading": "",
       "href": "/services/ai-agents",
-      "passage": "Every KCG install names the human who approves outbound sends, publishes, and spend. The tools differ. The review rule does not. We configure access. You keep the final tap.",
+      "passage": "Every KCG install names the human who approves outbound messages and publishing, along with spending. The tools differ. The review rule does not. We configure access. You keep the final tap.",
       "provenance": {
         "kind": "rendered-public-main",
         "ordinal": 81,
         "blocks": [
-          "Every KCG install names the human who approves outbound sends, publishes, and spend. The tools differ. The review rule does not. We configure access. You keep the final tap."
+          "Every KCG install names the human who approves outbound messages and publishing, along with spending. The tools differ. The review rule does not. We configure access. You keep the final tap."
         ],
         "visualException": null
       },
-      "hash": "eaeb9daa1798e3c4f2dda8595e39279f05aad78fcd4507e370d0c825f01ae6c0"
+      "hash": "4aecb3b652a7ba572c2de0b5a7f52f55dba22bba9e686f9adf025811a4b2b2c5"
     },
     {
       "id": "public.services.automations.27.0",
@@ -2986,16 +2955,16 @@
       "heading": "Compare offers beyond the headline payment",
       "parentHeading": "What we build",
       "href": "/services/business-loans#what-we-build",
-      "passage": "Know what an offer asks of the business. We organise the information needed to compare proceeds received, total repayment and payment frequency, alongside fees and security terms. A factor rate is not an annual percentage rate. We identify unclear terms for the provider to explain in writing.",
+      "passage": "Know what an offer asks of the business. We organise the information needed to compare proceeds received, total repayment and payment frequency, alongside costs and security terms. A factor rate is not an annual percentage rate. We identify unclear terms for the provider to explain in writing.",
       "provenance": {
         "kind": "rendered-public-main",
         "ordinal": 46,
         "blocks": [
-          "Know what an offer asks of the business. We organise the information needed to compare proceeds received, total repayment and payment frequency, alongside fees and security terms. A factor rate is not an annual percentage rate. We identify unclear terms for the provider to explain in writing."
+          "Know what an offer asks of the business. We organise the information needed to compare proceeds received, total repayment and payment frequency, alongside costs and security terms. A factor rate is not an annual percentage rate. We identify unclear terms for the provider to explain in writing."
         ],
         "visualException": null
       },
-      "hash": "2104edf0f7d902df034e9a8479aafbf54bd44c61683e45a76708d66b5a007367"
+      "hash": "1d6fc24ae85baee4c527ac2bd63eeec1b5045119326b169efd2fef7492da3f44"
     },
     {
       "id": "public.services.claude-duet.54.0",
@@ -3006,7 +2975,7 @@
       "heading": "What KCG configures",
       "parentHeading": "",
       "href": "/services/claude-duet",
-      "passage": "Waitlist and plan eligibility checks for Pro, Max, or Ultra in supported regions Connector selection from tools your business already uses, with least-privilege defaults Brief preferences: what counts as urgent, who gets messaged, and how often Duet should check Approval gates so outbound sends, payments, signatures, and deletes wait for a named person A written map of which decisions stay with the owner versus background prep work",
+      "passage": "Waitlist and plan eligibility checks for Pro, Max, or Ultra in supported regions Connector selection from tools your business already uses, with least-privilege defaults Brief preferences: what counts as urgent, who gets messaged, and how often Duet should check Approval gates so outbound messages and payments, as well as signatures or deletions wait for a named person A written map of which decisions stay with the owner versus background prep work",
       "provenance": {
         "kind": "rendered-public-main",
         "ordinal": 54,
@@ -3014,12 +2983,12 @@
           "Waitlist and plan eligibility checks for Pro, Max, or Ultra in supported regions",
           "Connector selection from tools your business already uses, with least-privilege defaults",
           "Brief preferences: what counts as urgent, who gets messaged, and how often Duet should check",
-          "Approval gates so outbound sends, payments, signatures, and deletes wait for a named person",
+          "Approval gates so outbound messages and payments, as well as signatures or deletions wait for a named person",
           "A written map of which decisions stay with the owner versus background prep work"
         ],
         "visualException": null
       },
-      "hash": "58b01ddef2b934050ae5aeda95e5764dc0e778b94a498263ffdaad22feb1cb85"
+      "hash": "99c23a9ba289b7ff09a8b029623294f5c866f8680199abf1ec3b5290cb8d22d1"
     },
     {
       "id": "public.services.claude-duet.157.0",
@@ -3125,21 +3094,21 @@
       "heading": "DocuSign, Canva, Shopify, LinkedIn, Slack",
       "parentHeading": "Connectors by time saved and input / output",
       "href": "/services/claude-duet",
-      "passage": "Time / rework saved Keeps signatures, creative, store, and channel prep in one brief instead of four logins. Input Only the connectors required for the first job. Output Prepared docs, creative, store, or channel drafts. Publish, send, sign, and delete stay behind approval.",
+      "passage": "Time / rework saved Keeps signatures and creative work in the same brief as store and channel preparation. Input Only the connectors required for the first job. Output Prepared docs, creative, store, or channel drafts. Publishing and sending require approval, as do signatures and deletions.",
       "provenance": {
         "kind": "rendered-public-main",
         "ordinal": 204,
         "blocks": [
           "Time / rework saved",
-          "Keeps signatures, creative, store, and channel prep in one brief instead of four logins.",
+          "Keeps signatures and creative work in the same brief as store and channel preparation.",
           "Input",
           "Only the connectors required for the first job.",
           "Output",
-          "Prepared docs, creative, store, or channel drafts. Publish, send, sign, and delete stay behind approval."
+          "Prepared docs, creative, store, or channel drafts. Publishing and sending require approval, as do signatures and deletions."
         ],
         "visualException": null
       },
-      "hash": "e0f304f883c88b7cf9bfde3ca0cff1a8d78fe28ab9ca0a9b93ad6640f2f1dee1"
+      "hash": "87cb3addacf45457a32f47972ccf2ee70c6073e5515d395aedff366f4f07ae1a"
     },
     {
       "id": "public.services.claude-duet.218.0",
@@ -3262,13 +3231,13 @@
       "heading": "Payroll prep in Gusto",
       "parentHeading": "Worked examples across industries",
       "href": "/services/claude-duet",
-      "passage": "Problem Payroll eats owner hours gathering hours, bonuses, and reimbursements before the run. Input Connected Gusto plus the approved hours and exception notes for the period. Draft Filled payroll package ready for review, with open questions flagged. Human decision Owner confirms pay amounts and approves the run. Duet does not move money without confirmation. Business benefit Payroll arrives prepared while payment authority stays human.",
+      "passage": "Problem Payroll eats owner hours checking hours and collecting bonus and reimbursement details before the run. Input Connected Gusto plus the approved hours and exception notes for the period. Draft Filled payroll package ready for review, with open questions flagged. Human decision Owner confirms pay amounts and approves the run. Duet does not move money without confirmation. Business benefit Payroll arrives prepared while payment authority stays human.",
       "provenance": {
         "kind": "rendered-public-main",
         "ordinal": 296,
         "blocks": [
           "Problem",
-          "Payroll eats owner hours gathering hours, bonuses, and reimbursements before the run.",
+          "Payroll eats owner hours checking hours and collecting bonus and reimbursement details before the run.",
           "Input",
           "Connected Gusto plus the approved hours and exception notes for the period.",
           "Draft",
@@ -3280,7 +3249,7 @@
         ],
         "visualException": null
       },
-      "hash": "93adbb6f438566c9db0fb5ea3ba9bc149b14aa8d493c71b808b75a7207b2e996"
+      "hash": "9f20950fff98de19069bd02a49d3be595d29aa05ee17503ee16bbc8f70e58e14"
     },
     {
       "id": "public.services.claude-duet.379.0",
@@ -3940,7 +3909,7 @@
       "heading": "Limits",
       "parentHeading": "",
       "href": "/services/grok-bot",
-      "passage": "Grok Bot needs an eligible plan and tool access. Team and Enterprise setups differ from an individual seat. Bots can take initiative, so review settings and narrow account access matter more than clever prompts. Teaching a task helps repeatability, but a bad demo teaches a bad routine. KCG records the steps before the Bot runs alone. Slack, Teams, and meeting join are optional interfaces. We only enable what the team will actually use. KCG does not install Bots into production accounts during a sales walkthrough.",
+      "passage": "Grok Bot needs an eligible plan and tool access. Team and Enterprise setups differ from an individual seat. Bots can take initiative, so review settings and narrow account access matter more than clever prompts. Teaching a task helps repeatability, but a bad demo teaches a bad routine. KCG records the steps before the Bot runs alone. Slack and Teams are optional, as is joining meetings. We only enable what the team will actually use. KCG does not install Bots into production accounts during a sales walkthrough.",
       "provenance": {
         "kind": "rendered-public-main",
         "ordinal": 379,
@@ -3948,12 +3917,12 @@
           "Grok Bot needs an eligible plan and tool access. Team and Enterprise setups differ from an individual seat.",
           "Bots can take initiative, so review settings and narrow account access matter more than clever prompts.",
           "Teaching a task helps repeatability, but a bad demo teaches a bad routine. KCG records the steps before the Bot runs alone.",
-          "Slack, Teams, and meeting join are optional interfaces. We only enable what the team will actually use.",
+          "Slack and Teams are optional, as is joining meetings. We only enable what the team will actually use.",
           "KCG does not install Bots into production accounts during a sales walkthrough."
         ],
         "visualException": null
       },
-      "hash": "91967b4b580076983cfda216bc33d050930449c2aca2bf961cf7d37a06231ede"
+      "hash": "0a727f9f24cb826d5e29206b2f493902ccaddfc890a38aac4235133a55ebf45d"
     },
     {
       "id": "public.services.grok-bot.390.0",
@@ -3984,20 +3953,20 @@
       "heading": "What KCG configures",
       "parentHeading": "",
       "href": "/services/meta-muse",
-      "passage": "Muse business connectors for the channels and commerce tools you already run Brand voice and inventory sources the offer or reply draft is allowed to read Publish, send, and spend locks that require owner approval every time A Canva-connected draft path when creative needs to stay editable in tools you own A messaging-and-content checklist covering stock, price floor, claims, and named reviewer",
+      "passage": "Muse business connectors for the channels and commerce tools you already run Brand voice and inventory sources the offer or reply draft is allowed to read Owner approval required for publishing and sending as well as spending A Canva-connected draft path when creative needs to stay editable in tools you own A messaging-and-content checklist covering stock and the price floor along with claims and the assigned reviewer",
       "provenance": {
         "kind": "rendered-public-main",
         "ordinal": 54,
         "blocks": [
           "Muse business connectors for the channels and commerce tools you already run",
           "Brand voice and inventory sources the offer or reply draft is allowed to read",
-          "Publish, send, and spend locks that require owner approval every time",
+          "Owner approval required for publishing and sending as well as spending",
           "A Canva-connected draft path when creative needs to stay editable in tools you own",
-          "A messaging-and-content checklist covering stock, price floor, claims, and named reviewer"
+          "A messaging-and-content checklist covering stock and the price floor along with claims and the assigned reviewer"
         ],
         "visualException": null
       },
-      "hash": "82acabd4042c2305af00e914c75ca6ff13baf0a0db8879e93a9ce1ab8925b40a"
+      "hash": "72d38adcd27e360bd3874fea7fd0297e5d3b756c5f3b8d08100073aeeb53f45c"
     },
     {
       "id": "public.services.meta-muse.157.0",
@@ -4240,7 +4209,7 @@
       "heading": "Sales and campaign read for next week",
       "parentHeading": "Worked examples across industries",
       "href": "/services/meta-muse",
-      "passage": "Problem The owner wants a growth plan but cannot pull sales, ads, and social into one view. Input Connected sales, campaign, and social sources Muse is allowed to read. Draft Short growth plan with flagged expenses and suggested content or ad changes in draft. Human decision Owner accepts, edits, or rejects the plan. Ad spend still needs explicit approval. Business benefit Planning starts from actual channel data without auto-spend.",
+      "passage": "Problem The owner wants a growth plan but cannot pull sales, ads, and social into one view. Input Connected sales and campaign sources plus social accounts Muse is allowed to read. Draft Short growth plan with flagged expenses and suggested content or ad changes in draft. Human decision Owner accepts, edits, or rejects the plan. Ad spend still needs explicit approval. Business benefit Planning starts from actual channel data without auto-spend.",
       "provenance": {
         "kind": "rendered-public-main",
         "ordinal": 296,
@@ -4248,7 +4217,7 @@
           "Problem",
           "The owner wants a growth plan but cannot pull sales, ads, and social into one view.",
           "Input",
-          "Connected sales, campaign, and social sources Muse is allowed to read.",
+          "Connected sales and campaign sources plus social accounts Muse is allowed to read.",
           "Draft",
           "Short growth plan with flagged expenses and suggested content or ad changes in draft.",
           "Human decision",
@@ -4258,7 +4227,7 @@
         ],
         "visualException": null
       },
-      "hash": "23184c896d211b76163f0626014a281e3ae3fcdf8cb3943ed056fa264a874101"
+      "hash": "082b116f1a5d102158e3b67ce34a3ffd46a794bc54f9aa7352b8b8fcc4d696de"
     },
     {
       "id": "public.services.meta-muse.379.0",
@@ -4293,16 +4262,16 @@
       "heading": "Named reviewer before actions",
       "parentHeading": "",
       "href": "/services/meta-muse",
-      "passage": "Meta states that nothing publishes, sends, or spends without approval. Your named owner is the reviewer for every customer reply, offer, and content set before it leaves draft.",
+      "passage": "Meta states that nothing publishes, sends, or spends without approval. The named owner reviews every customer reply and offer as well as each content draft.",
       "provenance": {
         "kind": "rendered-public-main",
         "ordinal": 390,
         "blocks": [
-          "Meta states that nothing publishes, sends, or spends without approval. Your named owner is the reviewer for every customer reply, offer, and content set before it leaves draft."
+          "Meta states that nothing publishes, sends, or spends without approval. The named owner reviews every customer reply and offer as well as each content draft."
         ],
         "visualException": null
       },
-      "hash": "6c66a9705dd5a1a5c07b4a214b274650a7089248c544125b73e490e06075148c"
+      "hash": "a2010294d07bb0615a5c5482f82aece25d6284380d09ab9d71286db46ee36565"
     },
     {
       "id": "public.services.openai-dot.54.0",
@@ -4332,21 +4301,21 @@
       "id": "public.services.openai-dot.157.0",
       "sourceId": "public.services.openai-dot.157.0",
       "route": "/services/openai-dot",
-      "title": "OpenAI dots for Always-On Follow-Through",
-      "label": "OpenAI dots for Always-On Follow-Through — Connectors by time saved and input / output",
+      "title": "OpenAI dots for Ongoing Work",
+      "label": "OpenAI dots for Ongoing Work — Connectors by time saved and input / output",
       "heading": "Connectors by time saved and input / output",
       "parentHeading": "",
       "href": "/services/openai-dot#openai-dot-connectors",
-      "passage": "Dots can research, draft, and keep scheduled checks running, but permission to read is not permission to change or send. Asking for a draft does not authorize sending it. KCG does not invent equal send or CRM-write ability across every app you name.",
+      "passage": "Dots can research and draft material and keep scheduled checks running, but permission to read is not permission to change or send. Asking for a draft does not authorize sending it. KCG does not invent equal send or CRM-write ability across every app you name.",
       "provenance": {
         "kind": "rendered-public-main",
         "ordinal": 157,
         "blocks": [
-          "Dots can research, draft, and keep scheduled checks running, but permission to read is not permission to change or send. Asking for a draft does not authorize sending it. KCG does not invent equal send or CRM-write ability across every app you name."
+          "Dots can research and draft material and keep scheduled checks running, but permission to read is not permission to change or send. Asking for a draft does not authorize sending it. KCG does not invent equal send or CRM-write ability across every app you name."
         ],
         "visualException": null
       },
-      "hash": "c967105c4f0620b38f1e198f674710f90af32319894b216737e35e2bf90de64c"
+      "hash": "ab533e99f9ab832247403e558b8f4c2956fa83f35b3f6cda667f7ccce76ebe57"
     },
     {
       "id": "public.services.openai-dot.162.0",
@@ -5207,16 +5176,240 @@
       "heading": "Operations Dashboards",
       "parentHeading": "Custom Software Builds",
       "href": "/work",
-      "passage": "Replace the spreadsheet stack with a tool your team actually opens. Job tracking, pipelines, and live reporting in one place.",
+      "passage": "Replace the spreadsheet stack with a tool your team actually opens. Track jobs and pipelines in one place with live reporting.",
       "provenance": {
         "kind": "rendered-public-main",
         "ordinal": 356,
         "blocks": [
-          "Replace the spreadsheet stack with a tool your team actually opens. Job tracking, pipelines, and live reporting in one place."
+          "Replace the spreadsheet stack with a tool your team actually opens. Track jobs and pipelines in one place with live reporting."
         ],
         "visualException": null
       },
-      "hash": "553a0b7dad5f61fe23c576073715f31ffee9aaa4813596d918f0f7d60bf4edae"
+      "hash": "f371f7490cd272b678d36e2221e00f3299ddf262c1c3b6cf9f9ed0acd29c5c77"
+    },
+    {
+      "id": "public.about.7.0",
+      "sourceId": "public.about.7.0",
+      "route": "/about",
+      "title": "About Keystone Consulting Group",
+      "label": "About Keystone Consulting Group — About Keystone Consulting Group",
+      "heading": "About Keystone Consulting Group",
+      "parentHeading": "",
+      "href": "/about",
+      "passage": "Keystone Consulting Group helps businesses nationwide with payment processing, websites, AI automation and local SEO. We operate from Utah as Keystone Consulting Group LLC, a Montana limited liability company.",
+      "provenance": {
+        "kind": "rendered-public-main",
+        "ordinal": 7,
+        "blocks": [
+          "Keystone Consulting Group helps businesses nationwide with payment processing, websites, AI automation and local SEO. We operate from Utah as Keystone Consulting Group LLC, a Montana limited liability company."
+        ],
+        "visualException": null
+      },
+      "hash": "44fa398e00fc2fe9fcc12733f11927244e14adb4343e0828e80a4a5b3098e67f"
+    },
+    {
+      "id": "public.about.66.0",
+      "sourceId": "public.about.66.0",
+      "route": "/about",
+      "title": "About Keystone Consulting Group",
+      "label": "About Keystone Consulting Group — Who we are not",
+      "heading": "Who we are not",
+      "parentHeading": "",
+      "href": "/about",
+      "passage": "Keystone Consulting Group LLC is the Utah-based team of Hunter Lodwick and Seth Redford and isn’t affiliated with any other company using the Keystone name.",
+      "provenance": {
+        "kind": "rendered-public-main",
+        "ordinal": 66,
+        "blocks": [
+          "Keystone Consulting Group LLC is the Utah-based team of Hunter Lodwick and Seth Redford and isn’t affiliated with any other company using the Keystone name."
+        ],
+        "visualException": null
+      },
+      "hash": "d2e787154890e863101cee254a85dfd4ad5b4accefe526c55e5c0edf38a7b310"
+    },
+    {
+      "id": "public.services.aeo.10.0",
+      "sourceId": "public.services.aeo.10.0",
+      "route": "/services/aeo",
+      "title": "Get your business recommended by ChatGPT",
+      "label": "Get your business recommended by ChatGPT — Get your business recommended by ChatGPT",
+      "heading": "Get your business recommended by ChatGPT",
+      "parentHeading": "",
+      "href": "/services/aeo",
+      "passage": "Keystone Consulting Group provides answer engine optimization, which means writing clear answers to customer questions and making them easy for search systems to find.",
+      "provenance": {
+        "kind": "rendered-public-main",
+        "ordinal": 10,
+        "blocks": [
+          "Keystone Consulting Group provides answer engine optimization, which means writing clear answers to customer questions and making them easy for search systems to find."
+        ],
+        "visualException": null
+      },
+      "hash": "23847ad933611381fc1f642e87a06db5db9290feefbfdcfe8431e89bf392db64"
+    },
+    {
+      "id": "public.services.aeo.28.0",
+      "sourceId": "public.services.aeo.28.0",
+      "route": "/services/aeo",
+      "title": "Get your business recommended by ChatGPT",
+      "label": "Get your business recommended by ChatGPT — What we check and improve",
+      "heading": "What we check and improve",
+      "parentHeading": "",
+      "href": "/services/aeo",
+      "passage": "We inspect indexing, internal links and redirects, then prioritize what needs attention. We write answers to questions about where you work, when you’re open, what a service includes and how customers can book. The visible copy and structured data should agree.",
+      "provenance": {
+        "kind": "rendered-public-main",
+        "ordinal": 28,
+        "blocks": [
+          "We inspect indexing, internal links and redirects, then prioritize what needs attention. We write answers to questions about where you work, when you’re open, what a service includes and how customers can book. The visible copy and structured data should agree."
+        ],
+        "visualException": null
+      },
+      "hash": "609f834ad20896fbfdb1537cc1668b9e41dd0e9b6d1d840ceffe8f033b42db26"
+    },
+    {
+      "id": "public.services.ai-voice-receptionist.10.0",
+      "sourceId": "public.services.ai-voice-receptionist.10.0",
+      "route": "/services/ai-voice-receptionist",
+      "title": "AI voice receptionist for HVAC and pest control companies",
+      "label": "AI voice receptionist for HVAC and pest control companies — AI voice receptionist for HVAC and pest control companies",
+      "heading": "AI voice receptionist for HVAC and pest control companies",
+      "parentHeading": "",
+      "href": "/services/ai-voice-receptionist",
+      "passage": "Keystone Consulting Group builds AI voice receptionists for HVAC and pest control companies that answer calls, capture job details and route urgent requests to a person.",
+      "provenance": {
+        "kind": "rendered-public-main",
+        "ordinal": 10,
+        "blocks": [
+          "Keystone Consulting Group builds AI voice receptionists for HVAC and pest control companies that answer calls, capture job details and route urgent requests to a person."
+        ],
+        "visualException": null
+      },
+      "hash": "000122d54bd0e4677be2d6e18c3e161996a341f44e262ed053ec7d2749293f92"
+    },
+    {
+      "id": "public.services.ai-voice-receptionist.18.0",
+      "sourceId": "public.services.ai-voice-receptionist.18.0",
+      "route": "/services/ai-voice-receptionist",
+      "title": "AI voice receptionist for HVAC and pest control companies",
+      "label": "AI voice receptionist for HVAC and pest control companies — HVAC calls",
+      "heading": "HVAC calls",
+      "parentHeading": "",
+      "href": "/services/ai-voice-receptionist",
+      "passage": "Set up intake for a system that stopped heating or cooling, a maintenance request or a change to an appointment. Collect the caller’s name, callback number, service address and what happened. Route calls that meet your urgent-call rules to the person your team designates.",
+      "provenance": {
+        "kind": "rendered-public-main",
+        "ordinal": 18,
+        "blocks": [
+          "Set up intake for a system that stopped heating or cooling, a maintenance request or a change to an appointment. Collect the caller’s name, callback number, service address and what happened. Route calls that meet your urgent-call rules to the person your team designates."
+        ],
+        "visualException": null
+      },
+      "hash": "90d7017b56f05c5570bafcef965dd9a09fa0cd5c7d60ab205764b36b02b4d857"
+    },
+    {
+      "id": "public.services.ai-voice-receptionist.21.0",
+      "sourceId": "public.services.ai-voice-receptionist.21.0",
+      "route": "/services/ai-voice-receptionist",
+      "title": "AI voice receptionist for HVAC and pest control companies",
+      "label": "AI voice receptionist for HVAC and pest control companies — Pest control calls",
+      "heading": "Pest control calls",
+      "parentHeading": "",
+      "href": "/services/ai-voice-receptionist",
+      "passage": "Set up intake for a new pest sighting, a follow-up visit or a change to an appointment. Ask what the caller saw, where they saw it and how to reach them. Send cases that need treatment advice or a staff decision to a person.",
+      "provenance": {
+        "kind": "rendered-public-main",
+        "ordinal": 21,
+        "blocks": [
+          "Set up intake for a new pest sighting, a follow-up visit or a change to an appointment. Ask what the caller saw, where they saw it and how to reach them. Send cases that need treatment advice or a staff decision to a person."
+        ],
+        "visualException": null
+      },
+      "hash": "2f011db3870f843204cf8dd5061e8df7da031f23655a98d3c8b82b96e5937fad"
+    },
+    {
+      "id": "public.services.website-and-payment-processing.10.0",
+      "sourceId": "public.services.website-and-payment-processing.10.0",
+      "route": "/services/website-and-payment-processing",
+      "title": "Website design and payment processing from one company",
+      "label": "Website design and payment processing from one company — Website design and payment processing from one company",
+      "heading": "Website design and payment processing from one company",
+      "parentHeading": "",
+      "href": "/services/website-and-payment-processing",
+      "passage": "Keystone Consulting Group builds your website and sets up payment processing with you, including checkout that can show a card price and a cash price where eligible.",
+      "provenance": {
+        "kind": "rendered-public-main",
+        "ordinal": 10,
+        "blocks": [
+          "Keystone Consulting Group builds your website and sets up payment processing with you, including checkout that can show a card price and a cash price where eligible."
+        ],
+        "visualException": null
+      },
+      "hash": "2fc6bb9e9c6e68f4ae95a844c9e41cb91140a560d367316189de0ab837dac8e0"
+    },
+    {
+      "id": "public.services.website-and-payment-processing.18.0",
+      "sourceId": "public.services.website-and-payment-processing.18.0",
+      "route": "/services/website-and-payment-processing",
+      "title": "Website design and payment processing from one company",
+      "label": "Website design and payment processing from one company — What you get from one team",
+      "heading": "What you get from one team",
+      "parentHeading": "",
+      "href": "/services/website-and-payment-processing",
+      "passage": "We build business websites with storefronts or booking paths. We also review your merchant statement, compare payment options and work with the processor on checkout setup and disclosures.",
+      "provenance": {
+        "kind": "rendered-public-main",
+        "ordinal": 18,
+        "blocks": [
+          "We build business websites with storefronts or booking paths. We also review your merchant statement, compare payment options and work with the processor on checkout setup and disclosures."
+        ],
+        "visualException": null
+      },
+      "hash": "69485c9b7f88b829d1414c3a179dc3ede0126c245b756e82aff3b8acadb35288"
+    },
+    {
+      "id": "public.guides.stop-paying-credit-card-processing-fees.16.0",
+      "sourceId": "public.guides.stop-paying-credit-card-processing-fees.16.0",
+      "route": "/guides/stop-paying-credit-card-processing-fees",
+      "title": "How to stop paying credit card processing fees (2026)",
+      "label": "How to stop paying credit card processing fees (2026) — How to stop paying credit card processing fees (2026)",
+      "heading": "How to stop paying credit card processing fees (2026)",
+      "parentHeading": "",
+      "href": "/guides/stop-paying-credit-card-processing-fees",
+      "passage": "Keystone Consulting Group reviews merchant statements and compares payment options for small businesses. Start by checking which customers can pay another way, what your current agreement costs, and which state, card network and processor rules apply where you accept payments. Not legal advice. This is general information from the linked sources, reviewed December 7, 2026. Laws and network rules can change. Have your legal adviser and acquirer review your actual pricing and checkout at each location before implementation.",
+      "provenance": {
+        "kind": "rendered-public-main",
+        "ordinal": 16,
+        "blocks": [
+          "Keystone Consulting Group reviews merchant statements and compares payment options for small businesses. Start by checking which customers can pay another way, what your current agreement costs, and which state, card network and processor rules apply where you accept payments.",
+          "Not legal advice. This is general information from the linked sources, reviewed December 7, 2026. Laws and network rules can change. Have your legal adviser and acquirer review your actual pricing and checkout at each location before implementation."
+        ],
+        "visualException": null
+      },
+      "hash": "d32937ca0a6095dcc425b94d833546ac652a56b614e1af17a8d19dae2dbf247b"
+    },
+    {
+      "id": "public.guides.stop-paying-credit-card-processing-fees.table-dual-pricing.0",
+      "sourceId": "public.guides.stop-paying-credit-card-processing-fees.table-dual-pricing.0",
+      "route": "/guides/stop-paying-credit-card-processing-fees",
+      "title": "How to stop paying credit card processing fees (2026)",
+      "label": "How to stop paying credit card processing fees (2026) — Dual pricing row of the strategy table",
+      "heading": "Dual pricing",
+      "parentHeading": "",
+      "href": "/guides/stop-paying-credit-card-processing-fees",
+      "passage": "Dual pricing Post a card price and a lower cash price so customers can choose before paying. Merchants that accept cash and can show both prices clearly. Check state rules and have the processor review each checkout.",
+      "provenance": {
+        "kind": "rendered-public-main",
+        "ordinal": 0,
+        "blocks": [
+          "Dual pricing",
+          "Post a card price and a lower cash price so customers can choose before paying.",
+          "Merchants that accept cash and can show both prices clearly.",
+          "Check state rules and have the processor review each checkout."
+        ],
+        "visualException": "Visible table row (strategy table, dual pricing row, source column omitted)"
+      },
+      "hash": "7c487c9b181834e279de1f7ac649d5a339de613524f6842680ec2c29f8b7295e"
     }
   ]
 }

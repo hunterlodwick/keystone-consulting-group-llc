@@ -32,8 +32,8 @@ export function packageWidget(root = process.cwd()) {
     return readFileSync(real, 'utf8');
   };
   verifySources(read);
-  if (review.schema !== 1 || evidence.schema !== 1 || review.approvals.length !== 242 || new Set(review.approvals.map(a=>a.id)).size !== 242 ||
-      evidence.records.length !== 242 || reviewedPublicRecords().length !== 242) throw Error('Invalid public approvals');
+  if (review.schema !== 1 || evidence.schema !== 1 || review.approvals.length !== 252 || new Set(review.approvals.map(a=>a.id)).size !== 252 ||
+      evidence.records.length !== 252 || reviewedPublicRecords().length !== 252) throw Error('Invalid public approvals');
   for (const r of evidence.records) {
     const { hash, ...payload } = r;
     if (hash !== hashPublicRecord(payload) || !safeRoute(r.route) || !safeHref(r.href, r.route)) throw Error('Unsafe evidence');
@@ -49,10 +49,10 @@ export function packageWidget(root = process.cwd()) {
     ({id,sourceId,route,href,label,passage,title,heading,parentHeading}))];
   const artifact = { schema: 1, passages };
   const hash = digest(artifact);
-  if (validateArtifact(artifact, hash).length !== 254) throw Error('Invalid packaged artifact');
+  if (validateArtifact(artifact, hash).length !== 264) throw Error('Invalid packaged artifact');
   mkdirSync(out, { recursive: true });
   writeFileSync(resolve(out, 'approved-evidence.json'), JSON.stringify(artifact) + '\n');
   writeFileSync(resolve(out, 'approved-evidence-pin.ts'), `// Generated only after source and approval validation.\nexport const APPROVED_ARTIFACT_HASH = '${hash}';\n`);
-  console.log('Validated 20 source pins; packaged 254 approved passages for the server function.');
+  console.log('Validated 20 source pins; packaged 264 approved passages for the server function.');
 }
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) packageWidget();

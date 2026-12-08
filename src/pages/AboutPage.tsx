@@ -11,13 +11,6 @@ const services = [
   ['/services/seo', 'Local SEO'],
 ];
 
-const similarNames = [
-  ['keystonecg.com', 'A business and IT consulting firm in the Houston area, Texas'],
-  ['keystonecgrp.com', 'A business in Melville, New York'],
-  ['thekeystonecg.com', 'A civil engineering and construction consulting firm'],
-  ['keystoneconsulting.com', 'Another business that uses a similar name'],
-];
-
 const domain = new URL(SITE).hostname.replace(/^www\./, '');
 
 export default function AboutPage() {
@@ -71,8 +64,7 @@ export default function AboutPage() {
         </section>
         <section className="guide-section">
           <h2>Who we are not</h2>
-          <p>{LEGAL_NAME} is not affiliated with these businesses that use a similar name.</p>
-          <ul>{similarNames.map(([name, description]) => <li key={name}>{name}. {description}.</li>)}</ul>
+          <p>Keystone Consulting Group LLC is the Utah-based team of Hunter Lodwick and Seth Redford and isn’t affiliated with any other company using the Keystone name.</p>
           <h3>How to tell us apart</h3>
           <ul>
             <li>Our website is {domain}. There are two g's at the end of “consultingg.”</li>

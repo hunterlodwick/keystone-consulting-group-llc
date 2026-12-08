@@ -1,2 +1,2 @@
 // Generated only after source and approval validation.
-export const APPROVED_ARTIFACT_HASH = 'd95972a629c812f1c298fc2c20c86274d896fc957c7c9c92129513c5016a5c28';
+export const APPROVED_ARTIFACT_HASH = '7ea6aedd0b25f02bd13eef4c1a9b914c4ee4e98c81bbb06cbb2e4187482b66e9';
