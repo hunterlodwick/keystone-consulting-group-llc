@@ -16,6 +16,9 @@ import {
   Database,
   Workflow,
   Scissors,
+  Signpost,
+  PenTool,
+  Snowflake,
   Code
 } from 'lucide-react';
 import { ContactForm } from '../App';
@@ -47,20 +50,31 @@ const PROJECTS = [
     url: "https://www.ensignpropertiesmanagement.com",
     domain: "ensignpropertiesmanagement.com",
     screenshot: "ensign-properties",
-    desc: "Rentals fill faster when tenants can filter listings as they browse and apply online. No phone tag, no empty units sitting on the market for weeks while the phone never rings.",
+    desc: "Rentals fill faster when tenants can browse and filter listings, then apply online. No phone tag, no empty units sitting on the market for weeks while the phone never rings.",
     tags: ["Property Management", "Listings", "Search"],
     icon: Building2,
     isConfidential: false
   },
   {
-    name: "Prism Silks",
-    label: "Prism Silks",
-    url: "https://www.prismsilks.com",
-    domain: "prismsilks.com",
-    screenshot: "prism-silks",
-    desc: "A 25-year fabric shop paying $38,000 to $48,000 a year in platform fees. We built her a real storefront, one catalog brain under Etsy, eBay, and the new shop, and an assistant that answers what she used to retype by hand. Oversells stopped. Cards clear without the marketplace cut.",
-    tags: ["E-commerce", "Inventory Sync", "Payment Savings", "AI Assistant"],
-    icon: Scissors,
+    name: "Collective Covet",
+    label: "Collective Covet",
+    url: "https://www.collectivecovet.com",
+    domain: "collectivecovet.com",
+    screenshot: "collective-covet",
+    desc: "To book a tattoo with Vanessa, clients used to fill out a Google Form and message her on Instagram. Now they book on her Lehi studio site. They pay the deposit and send Vanessa the design details there, too.",
+    tags: ["Tattoo Studio", "Online Booking", "Deposits"],
+    icon: PenTool,
+    isConfidential: false
+  },
+  {
+    name: "Gill Signs",
+    label: "Gill Signs",
+    url: "https://gillsigns.com",
+    domain: "gillsigns.com",
+    screenshot: "gill-signs",
+    desc: "Debbie's family sign shop in Sedalia has been around nearly 40 years. Custom jobs vary too much to post prices. We built the site around a quote request, with a page for each service and a gallery of past jobs. The assistant answers customer questions, so nobody has to call in.",
+    tags: ["Signs & Graphics", "Quote Requests", "Site Assistant"],
+    icon: Signpost,
     isConfidential: false
   },
   {
@@ -72,6 +86,28 @@ const PROJECTS = [
     desc: "An online showroom for arcade machines and pinball. Shoppers can compare cabinet dimensions, power needs, and delivery details before choosing a machine.",
     tags: ["E-commerce", "Product Catalog", "Product Details"],
     icon: ShoppingCart,
+    isConfidential: false
+  },
+  {
+    name: "My Christmas Lights Installation",
+    label: "My Christmas Lights",
+    url: "https://mychristmaslightinstallation.com",
+    domain: "mychristmaslightinstallation.com",
+    screenshot: "my-christmas-lights",
+    desc: "Anthony wanted a site of his own for his seasonal Christmas lights business, separate from his window cleaning company. We built it so homeowners and businesses can rent a setup or use the lights they already own, then request a quote.",
+    tags: ["Holiday Lighting", "Seasonal Site", "Quote Requests"],
+    icon: Snowflake,
+    isConfidential: false
+  },
+  {
+    name: "Prism Silks",
+    label: "Prism Silks",
+    url: "https://www.prismsilks.com",
+    domain: "prismsilks.com",
+    screenshot: "prism-silks",
+    desc: "A 25-year fabric shop paying $38,000 to $48,000 a year in platform fees. We built her a real storefront, one catalog brain under Etsy, eBay, and the new shop, and an assistant that answers what she used to retype by hand. Oversells stopped. Cards clear without the marketplace cut.",
+    tags: ["E-commerce", "Inventory Sync", "Payment Savings", "AI Assistant"],
+    icon: Scissors,
     isConfidential: false
   },
   {
@@ -146,7 +182,7 @@ const PROJECTS = [
     url: "https://keystone-os-dashboard.vercel.app",
     domain: "keystone-os-dashboard.vercel.app",
     screenshot: "keystone-os",
-    desc: "See each client’s projects and deadlines in one place. We built this to run our own agency. Now we can build one shaped around how your team actually works.",
+    desc: "Every project, client and deadline in one place. We built this to run our own agency. Now we can build one shaped around how your team actually works.",
     tags: ["Custom CRM", "Kanban", "Internal Tools"],
     icon: LayoutDashboard,
     isConfidential: true
@@ -156,12 +192,12 @@ const PROJECTS = [
 const CUSTOM_BUILDS = [
   {
     title: "AI Chat Assistants",
-    desc: "Answer questions about stock and pricing, plus store policies, in real time so customers get what they need and you stop playing phone tag for hours every day.",
+    desc: "Answer stock, pricing and policy questions in real time so customers get what they need and you stop playing phone tag for hours every day.",
     icon: Bot
   },
   {
     title: "Operations Dashboards",
-    desc: "Replace the spreadsheet stack with a tool your team actually opens. Track jobs and pipelines in one place with live reporting.",
+    desc: "Replace the spreadsheet stack with a tool your team actually opens. Job tracking, pipelines and live reporting in one place.",
     icon: LayoutDashboard
   },
   {

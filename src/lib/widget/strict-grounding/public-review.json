@@ -22,7 +22,7 @@
     "src/pages/IndustryPageTemplate.tsx": "da8e7d8fc48bb5e838019fee4186665fb749f6dbf066a01794e9b83d901dc798",
     "src/pages/LegalPage.tsx": "20490788e065801ced1d02a40218f666fe800d62c8c475e14c2515a7e0b779df",
     "src/pages/ServicesPage.tsx": "73ca5db2a772fa5aad296b535b9d735eb90b9074d8aedca9f59d11d9d0186d02",
-    "src/pages/WorkPage.tsx": "5819738298ff3a27a4d06044a81b8c3f51685301d867061a92cbd1d2ee800c41"
+    "src/pages/WorkPage.tsx": "cb178989ed600b0edc4b4718cc67d6a1c13e000ae703629cfadb04059b14702b"
   },
   "routes": [
     "/",
@@ -1558,7 +1558,7 @@
     },
     {
       "id": "public.work.356.0",
-      "hash": "f371f7490cd272b678d36e2221e00f3299ddf262c1c3b6cf9f9ed0acd29c5c77",
+      "hash": "553a0b7dad5f61fe23c576073715f31ffee9aaa4813596d918f0f7d60bf4edae",
       "decision": "approved",
       "reason": "Concrete visible workflow, constraints or worked example; retained whole semantic blocks and verified canonical/real-anchor citation."
     },

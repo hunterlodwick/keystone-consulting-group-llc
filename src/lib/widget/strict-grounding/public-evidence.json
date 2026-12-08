@@ -5176,16 +5176,16 @@
       "heading": "Operations Dashboards",
       "parentHeading": "Custom Software Builds",
       "href": "/work",
-      "passage": "Replace the spreadsheet stack with a tool your team actually opens. Track jobs and pipelines in one place with live reporting.",
+      "passage": "Replace the spreadsheet stack with a tool your team actually opens. Job tracking, pipelines, and live reporting in one place.",
       "provenance": {
         "kind": "rendered-public-main",
         "ordinal": 356,
         "blocks": [
-          "Replace the spreadsheet stack with a tool your team actually opens. Track jobs and pipelines in one place with live reporting."
+          "Replace the spreadsheet stack with a tool your team actually opens. Job tracking, pipelines, and live reporting in one place."
         ],
         "visualException": null
       },
-      "hash": "f371f7490cd272b678d36e2221e00f3299ddf262c1c3b6cf9f9ed0acd29c5c77"
+      "hash": "553a0b7dad5f61fe23c576073715f31ffee9aaa4813596d918f0f7d60bf4edae"
     },
     {
       "id": "public.about.7.0",
