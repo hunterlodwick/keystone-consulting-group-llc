@@ -42,6 +42,7 @@ export const landingPages: Landing[] = [
     links: [
       { href: '/services/web-design', label: 'Website builds' },
       { href: '/services/payment-processing', label: 'Payment processing' },
+      { href: '/pricing', label: 'Website quotes and Fluid Pay pricing' },
       { href: '/guides/embedded-checkout', label: 'Compare embedded and hosted checkout' },
     ],
   },
@@ -77,7 +78,7 @@ export const landingPages: Landing[] = [
     path: '/services/ai-voice-receptionist',
     label: 'AI voice receptionist',
     title: 'AI voice receptionist for HVAC and pest control companies',
-    seoTitle: 'AI Voice Receptionist for HVAC and Pest Control',
+    seoTitle: 'AI Voice Agents for Small Service Businesses',
     description: 'Keystone Consulting Group builds AI voice receptionists for HVAC and pest control companies that answer calls, capture job details and route urgent requests.',
     opening: 'Keystone Consulting Group builds AI voice receptionists for HVAC and pest control companies that answer calls, capture job details and route urgent requests to a person.',
     sections: [
@@ -106,6 +107,7 @@ export const landingPages: Landing[] = [
       { href: '/services/automations', label: 'AI implementation services' },
       { href: '/guides/ai-voice-agents', label: 'How to evaluate AI voice agents' },
       { href: '/guides/ai-human-handoff', label: 'When to transfer to a person' },
+      { href: '/guides/ai-crm-integration', label: 'What to check before connecting your CRM' },
     ],
   },
 ];

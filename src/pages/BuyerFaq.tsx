@@ -9,5 +9,10 @@ export function BuyerFaq({ path }: { path: string }) {
       <h3 className="text-xl font-medium text-white">{question}</h3>
       <p className="mt-2 max-w-3xl leading-relaxed text-offwhite/80">{answer}</p>
     </div>)}
+    <nav aria-label="Related services and guides" className="mt-3 flex flex-col items-start gap-3">
+      {offer.links.map(({ href, label }) =>
+        <a key={href} href={href} className="text-teal-soft underline underline-offset-4 [[data-theme=light]_&]:text-teal">{label}</a>
+      )}
+    </nav>
   </section>;
 }

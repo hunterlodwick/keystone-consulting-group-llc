@@ -21,7 +21,9 @@ export function verifyAnswerSeo(path: string, html: string, meta: ReturnType<typ
   const h1 = html.match(/<h1[^>]*>([\s\S]*?)<\/h1>/)?.[1];
   const heading = buyerHeadings.get(path);
   if (heading) {
-    assert.equal(meta.title, heading + ' | KCG', path);
+    const brand = path === '/restaurants' ? 'Keystone Consulting Group' : 'KCG';
+    assert.equal(meta.title, `${heading} | ${brand}`, path);
+    assert.ok(meta.description.length <= 160, path + ' buyer summary');
     assert.equal(h1, escapeHtml(heading), path);
     assert.ok(html.includes(escapeHtml(meta.description)), path);
     const faq = meta.jsonLd['@graph'].find(node => node['@type'] === 'FAQPage');

@@ -39,6 +39,7 @@ for (const path of unknownPaths) {
 }
 for (const [path, destination] of [['/privacy-policy', '/privacy'], ['/terms-of-service', '/terms']]) {
   const response = await fetch(base + path, { redirect: 'manual' });
+  await response.arrayBuffer();
   assert.equal(response.status, 308, path);
   assert.equal(response.headers.get('location'), destination);
 }
@@ -165,6 +166,8 @@ try {
   }
   for (const path of existingRoutes.map(r => r.path)) {
     const response = await fetch(base + path, { redirect: 'manual' });
+    // Consume the response so Node can release the connection after the status check.
+    await response.arrayBuffer();
     assert.equal(response.status, 200, path);
   }
   await live.close();

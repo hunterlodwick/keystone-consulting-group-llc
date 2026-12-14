@@ -12,6 +12,10 @@ export const paymentProcessingFaq = [
     answer: 'The Edge Program uses Payments Hub to display a card price and a lower cash price before payment. The cash price is the discount. We check fit, disclosures, and checkout setup with the processor. Eligibility depends on applicable law, card-network rules, and processor requirements.',
   },
   {
+    question: 'How do I compare dual pricing providers for my small business?',
+    answer: 'Give each provider the same statement and ask for the total monthly cost in writing. Have them show you both prices at checkout. Then check the receipt and ask what happens to the equipment if you cancel.',
+  },
+  {
     question: 'What costs should I check before signing up?',
     answer: 'Ask for a written proposal showing the cost of Payments Hub and any separate equipment terms. Compare the full cost with what you pay today.',
   },
@@ -26,6 +30,9 @@ export const paymentProcessingFaq = [
 ];
 
 export const paymentProcessingGuides = [
+  { slug: 'payment-processing', title: 'Compare the full cost of processing' },
+  { slug: 'choose-merchant-services-consultant', title: 'Choosing a merchant services consultant' },
+  { slug: 'no-contract-processing', title: 'What to check in a no-contract offer' },
   { slug: 'stop-paying-credit-card-processing-fees', title: 'Ways to lower card processing costs' },
   { slug: 'california-dual-pricing', title: 'California rules for dual pricing' },
   { slug: 'connecticut-dual-pricing', title: 'Connecticut rules for dual pricing' },
@@ -33,4 +40,5 @@ export const paymentProcessingGuides = [
   { slug: 'zero-fee-processing', title: 'What to check in a processing offer' },
   { slug: 'cash-discount-for-restaurants', title: 'Cash discount programs for restaurants' },
   { slug: 'fluid-pay-vs-stripe', title: 'Fluid Pay vs Stripe' },
+  { slug: 'stripe-recurring-alternatives', title: 'Stripe alternatives for recurring billing' },
 ];

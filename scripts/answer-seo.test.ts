@@ -28,6 +28,28 @@ test('buyer offers and guide questions match the rendered pages', () => {
   }
 });
 
+test('buyers can reach prices and decision guides from the relevant page body', () => {
+  const paths = {
+    '/about': ['/pricing'],
+    '/pricing': ['/guides/stripe-recurring-alternatives', '/guides/switch-from-stripe', '/guides/no-contract-processing'],
+    '/services/payment-processing': ['/guides/payment-processing', '/guides/choose-merchant-services-consultant', '/guides/no-contract-processing', '/guides/stripe-recurring-alternatives'],
+    '/services/consulting': ['/guides/choose-merchant-services-consultant', '/services/payment-processing#statement-review'],
+    '/services/web-design': ['/guides/ai-websites-for-local-businesses', '/work', '/pricing'],
+    '/services/consumer-financing': ['/guides/small-business-bnpl'],
+    '/services/ai-voice-receptionist': ['/guides/ai-voice-agents', '/guides/ai-crm-integration'],
+    '/restaurants': ['/guides/cash-discount-for-restaurants'],
+    '/guides/cash-discount-for-restaurants': ['/restaurants'],
+    '/guides/stop-paying-credit-card-processing-fees': ['/pricing'],
+  };
+  for (const [path, links] of Object.entries(paths)) {
+    const main = renderPage(path).match(/<main\b[\s\S]*?<\/main>/)?.[0];
+    for (const link of links) {
+      assert.ok(main?.includes(`href="${link}"`), `${path} to ${link}`);
+      assert.ok(publicRoutes.includes(link.split('#')[0]), link);
+    }
+  }
+});
+
 for (const slug of [
   'surcharge-vs-cash-discount', 'no-contract-processing', 'cash-discount-for-restaurants',
   'zero-fee-processing', 'stop-paying-credit-card-processing-fees', 'next-day-funding', 'dual-pricing-laws',

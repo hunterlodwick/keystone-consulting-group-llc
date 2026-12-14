@@ -31,7 +31,10 @@ export const restaurantGuide: Guide = {
   ],
   related: ['dual-pricing-laws', 'california-dual-pricing', 'connecticut-dual-pricing', 'surcharge-vs-cash-discount'],
   relatedLabels: { 'surcharge-vs-cash-discount': 'Compare ways to price card and cash payments' },
-  links: [{ href: '/services/payment-processing', label: 'Payment processing and the Edge Program' }],
+  links: [
+    { href: '/restaurants', label: 'KCG’s cash discount program for restaurants' },
+    { href: '/services/payment-processing', label: 'Payment processing and the Edge Program' },
+  ],
 };
 
 export const processingCostsGuide: Guide = {
@@ -63,5 +66,9 @@ export const processingCostsGuide: Guide = {
     { question: 'Is ACH a card payment?', answer: 'ACH moves money between bank accounts through the ACH Network. Check authorization and timing with your provider.' },
   ],
   related: ['dual-pricing-laws', 'california-dual-pricing', 'connecticut-dual-pricing', 'new-york-dual-pricing', 'surcharge-notice', 'surcharge-vs-cash-discount', 'zero-fee-processing'],
-  links: [{ href: '/services/payment-processing', label: 'Payment processing services' }, { href: '#guide-contact', label: 'Request a free statement audit' }],
+  links: [
+    { href: '/services/payment-processing', label: 'Payment processing services' },
+    { href: '/pricing', label: 'Fluid Pay plan price and other costs to check' },
+    { href: '#guide-contact', label: 'Request a free statement audit' },
+  ],
 };

@@ -1,5 +1,6 @@
 {
   "buildCommand": "npm run build",
+  "trailingSlash": false,
   "redirects": [
     {
       "source": "/(.*)",
@@ -10,6 +11,21 @@
         }
       ],
       "destination": "https://www.keystoneconsultingg.com/$1",
+      "permanent": true
+    },
+    {
+      "source": "/index.html",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/:page(about|pricing|services|work|privacy|terms|guides|restaurants|grocery|healthcare|ecommerce|salons|auto-repair|gas-stations|high-risk|nonprofits|b2b|real-estate|retail).html",
+      "destination": "/:page",
+      "permanent": true
+    },
+    {
+      "source": "/:section(services|guides)/:slug([a-z0-9-]+).html",
+      "destination": "/:section/:slug",
       "permanent": true
     },
     {

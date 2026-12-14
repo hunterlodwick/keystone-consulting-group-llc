@@ -28,8 +28,8 @@ export const DISAMBIGUATION = 'Payments, websites and AI consulting firm operate
 export const ORGANIZATION_ID = SITE + '/#organization';
 const areaServed = { '@type': 'Country', name: 'United States' };
 
-/** Page <title> helper: full brand name when the whole title fits in 60 characters, otherwise "KCG". */
-export function brandTitle(base: string, max = 60) {
+/** Use the full company name when it fits the public title budget. */
+export function brandTitle(base: string, max = 65) {
   const full = `${base} | ${BRAND_NAME}`;
   return full.length <= max ? full : `${base} | KCG`;
 }
@@ -50,6 +50,10 @@ export function organizationNode(full = false) {
   if (!full) return slim;
   return {
     ...slim,
+    subjectOf: {
+      '@type': 'WebSite', '@id': SITE + '/#website', name: BRAND_NAME, url: SITE,
+      publisher: { '@id': ORGANIZATION_ID },
+    },
     image: LOGO_URL,
     description: 'Keystone Consulting Group LLC (KCG) helps small and mid-size businesses with payment processing, websites, AI automation and Google Business Profile and local SEO. It is a Montana limited liability company operated from Utah and serves clients nationwide.',
     disambiguatingDescription: DISAMBIGUATION,
