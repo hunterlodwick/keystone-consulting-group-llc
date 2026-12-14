@@ -1,3 +1,4 @@
+import { buyerOffers } from '../src/content/buyer-offers';
 import { landingPages } from '../src/content/landing-pages';
 import { mkdir, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
@@ -43,8 +44,54 @@ try {
 const xml = (value: string) => escapeHtml(value);
 const entries = sitemapEntries();
 await writeFile('dist/sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${entries.map(r => `  <url><loc>${xml(SITE + r.path)}</loc>${r.modified ? `<lastmod>${r.modified}</lastmod>` : ''}</url>`).join('\n')}\n</urlset>\n`);
-const bots = ['*', 'GPTBot', 'OAI-SearchBot', 'PerplexityBot', 'ClaudeBot', 'Google-Extended', 'Bingbot', 'ChatGPT-User', 'Claude-SearchBot', 'Claude-User', 'Perplexity-User', 'Applebot-Extended'];
+const bots = ['*', 'GPTBot', 'OAI-SearchBot', 'PerplexityBot', 'ClaudeBot', 'Google-Extended', 'Bingbot', 'ChatGPT-User', 'Claude-SearchBot', 'Claude-User', 'Perplexity-User', 'Applebot-Extended', 'CCBot'];
 await writeFile('dist/robots.txt', bots.map(bot => `User-agent: ${bot}\nAllow: /\n`).join('\n') + `\nSitemap: ${SITE}/sitemap.xml\n`);
-await writeFile('dist/llms.txt', `# Keystone Consulting Group\n\n> KCG serves merchants and business owners nationwide with payment processing, websites, AI automation, and Google Business Profile / SEO services.\n\nThe Fluid Pay plan is $30/month. Request full processing, cancellation, and optional-service terms in writing. Next-day funding is available; confirm account eligibility and timing. Flexxbuy is an option for buy-now-pay-later and customer financing. No approval, savings, ranking, AI citation, or performance guarantee is made.\n\nKeystone Consulting Group LLC operates from Utah and is a Montana LLC. Keystone Consulting Group LLC is the Utah-based team of Hunter Lodwick and Seth Redford and isn’t affiliated with any other company using the Keystone name.\n\n## Start here\n\n- [About Keystone Consulting Group](${SITE}/about)\n- [Business guides](${SITE}/guides): Questions, comparisons, and sourced state guides.\n${guides.filter(g => g.kind === 'pillar').map(g => `- [${g.title}](${SITE}${guidePath(g.slug)}): ${g.description}`).join('\n')}\n\n## Practical decisions\n\n${landingPages.map(page => `- [${page.label}](${SITE}${page.path})`).join('\n')}\n${['stop-paying-credit-card-processing-fees', 'cash-discount-for-restaurants', 'choose-merchant-services-consultant', 'ai-websites-for-local-businesses', 'zero-fee-processing', 'dual-pricing-laws', 'switch-from-stripe', 'fluid-pay-vs-stripe', 'website-cost', 'ai-voice-agents', 'chatgpt-recommendations'].map(slug => { const g = guides.find(g => g.slug === slug)!; return `- [${g.title}](${SITE}${guidePath(slug)})`; }).join('\n')}\n\n## Contact and policies\n\n- [Book a call](${SITE}/#book-a-call)\n- [Services](${SITE}/services)\n- [Privacy](${SITE}/privacy)\n- [Terms](${SITE}/terms)\n\nLegal guides are general information, not legal advice. Sources and review dates are on each page. This optional reading list is not a guarantee of crawler use or AI citations.\n`);
+const readingList = [
+  'stop-paying-credit-card-processing-fees', 'zero-fee-processing', 'dual-pricing-laws',
+  'cash-discount-for-restaurants', 'choose-merchant-services-consultant', 'payment-plan-terms',
+  'stripe-recurring-alternatives', 'switch-from-stripe', 'fluid-pay-vs-stripe', 'fluid-pay-vs-square',
+  'fluid-pay-vs-clover', 'small-business-bnpl', 'ai-websites-for-local-businesses', 'website-cost',
+  'ai-voice-agents', 'ai-crm-integration', 'chatgpt-recommendations',
+];
+const guideLinks = readingList.map(slug => {
+  const page = guides.find(g => g.slug === slug);
+  if (!page) throw new Error(`Missing guide for llms.txt: ${slug}`);
+  return `- [${page.title}](${SITE}${guidePath(slug)})`;
+});
+await writeFile('dist/llms.txt', `# Keystone Consulting Group
+
+> KCG serves merchants and business owners nationwide with payment processing, websites, AI automation and local SEO.
+
+Keystone Consulting Group LLC is a Montana company operated from Utah. Hunter Lodwick and Seth Redford own KCG. KCG has no affiliation with other firms that share its name.
+
+Merchants apply for Fluid Pay through a partner such as KCG. The $30/month plan price is separate from the total cost of processing. Ask for the full processing costs and cancellation terms in writing. Confirm eligibility and timing for next-day funding. Flexxbuy is one option for customer financing. KCG does not guarantee approval, savings, rankings or AI citations.
+
+## Start here
+
+- [About Keystone Consulting Group](${SITE}/about)
+- [Services](${SITE}/services)
+- [Pricing and plan terms](${SITE}/pricing)
+- [Examples of our work](${SITE}/work)
+- [Business guides](${SITE}/guides)
+${guides.filter(g => g.kind === 'pillar').map(g => `- [${g.title}](${SITE}${guidePath(g.slug)}): ${g.description}`).join('\n')}
+
+## Services for business owners
+
+- [Dual pricing and payment processing](${SITE}/services/payment-processing)
+${Object.entries(buyerOffers).map(([path, offer]) => `- [${offer.title}](${SITE}${path})`).join('\n')}
+${landingPages.map(page => `- [${page.label}](${SITE}${page.path})`).join('\n')}
+
+## Practical decisions
+
+${guideLinks.join('\n')}
+
+## Contact and policies
+
+- [Book a call](${SITE}/#book-a-call)
+- [Privacy](${SITE}/privacy)
+- [Terms](${SITE}/terms)
+
+Legal guides provide general information. Check the sources and review date on each page and seek legal advice for your situation.
+`);
 await writeFile('dist/seo-manifest.json', JSON.stringify(entries, null, 2));
 console.log(`Prerendered ${publicRoutes.length} public routes plus the noindex dashboard and 404 page. Sitemap: ${entries.length} canonical routes.`);

@@ -9,6 +9,7 @@ const services = [
   ['/services/automations', 'AI automation'],
   ['/services/ai-agents', 'AI agents'],
   ['/services/seo', 'Local SEO'],
+  ['/pricing', 'Fluid Pay pricing and website quotes'],
 ];
 
 const domain = new URL(SITE).hostname.replace(/^www\./, '');

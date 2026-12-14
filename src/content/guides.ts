@@ -27,6 +27,7 @@ export type Guide = {
   links?: { href: string; label: string }[];
   legal?: boolean; stateTable?: boolean;
   verdict?: string;
+  checklist?: string[];
   table?: GuideTable;
   tables?: (GuideTable & { title: string; rowSources: SourceId[][] })[];
 };
@@ -52,7 +53,7 @@ const pillars: Guide[] = [
     related: ['dual-pricing-laws', 'switch-from-stripe', 'next-day-funding', 'embedded-checkout', 'small-business-bnpl', 'fluid-pay-vs-stripe'],
   },
   {
-    slug: 'business-websites', reviewed: '2026-12-07', kind: 'pillar', topic: 'websites', title: 'Choose a website around the next customer decision',
+    slug: 'business-websites', reviewed: '2026-12-07', kind: 'pillar', topic: 'websites', title: 'How do I choose a website for my business?',
     description: 'Plan a small business website around scope, ownership, enquiries, booking and a practical launch review.',
     answer: 'Start a business website project by deciding what a visitor needs to understand and do: request an estimate, book a visit, or buy. Then define the pages and content. Agree who owns and maintains the site and which integrations it needs. Ask for a written scope and a working demonstration of the enquiry path before approving launch.',
     sources: ['googleAI', 'checkout'],
@@ -66,7 +67,7 @@ const pillars: Guide[] = [
     related: ['website-cost', 'website-scope', 'website-ownership', 'website-leads', 'embedded-checkout'],
   },
   {
-    slug: 'ai-automation', seoTitle: 'AI Automation and Voice Agents for Business', reviewed: '2026-12-07', kind: 'pillar', topic: 'automation', title: 'Evaluate AI automation and voice agents for your business',
+    slug: 'ai-automation', reviewed: '2026-12-07', kind: 'pillar', topic: 'automation', title: 'How do I evaluate AI automation and voice agents?',
     description: 'Choose an AI pilot, test voice-agent handoffs, control CRM access and evaluate outcomes before expanding.',
     answer: 'Choose an AI automation project by finding a repeated task with clear inputs, an approved response, and a person who can handle exceptions. For voice agents, start with a narrow inbound workflow and test it against realistic calls. Decide what success means before expanding access or allowing actions without review.',
     sources: ['nist'],

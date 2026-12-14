@@ -47,7 +47,7 @@ function Card({ page }: { page: Guide }) {
 }
 const capitalize = (text: string) => text.charAt(0).toUpperCase() + text.slice(1);
 function StateVerdicts() {
-  return <section className="guide-section"><h2>At a glance: seven states</h2><p>Each row summarizes the state guide linked in the first column and the primary law it cites. Card-network rules apply in every state, including Visa’s ban on surcharging debit and prepaid cards.</p><div className="guide-table-scroll" tabIndex={0} role="region" aria-label="State pricing rules at a glance"><table><thead><tr><th scope="col">State</th><th scope="col">Cash discount / dual pricing</th><th scope="col">Credit-card surcharge</th><th scope="col">Primary law</th></tr></thead><tbody>{stateDetails.map(state => <tr key={state.slug}><th scope="row" data-label="State" style={{ whiteSpace: 'nowrap' }}><a href={guidePath(`${state.slug}-dual-pricing`)}>{state.name}</a></th><td data-label="Cash discount / dual pricing">{capitalize(state.cashDiscount)}</td><td data-label="Credit-card surcharge">{capitalize(state.surcharge)}</td><td data-label="Primary law">{state.law}<Citations ids={state.sources.filter(id => id !== 'visa')} /></td></tr>)}</tbody></table></div></section>;
+  return <section className="guide-section"><h2>At a glance: {stateDetails.length} states</h2><p>Each row summarizes the state guide linked in the first column and the primary law it cites. Card-network rules apply in every state, including Visa’s ban on surcharging debit and prepaid cards.</p><div className="guide-table-scroll" tabIndex={0} role="region" aria-label="At a glance: state pricing rules"><table><thead><tr><th scope="col">State</th><th scope="col">Cash discount / dual pricing</th><th scope="col">Credit-card surcharge</th><th scope="col">Primary law</th></tr></thead><tbody>{stateDetails.map(state => <tr key={state.slug}><th scope="row" data-label="State" style={{ whiteSpace: 'nowrap' }}><a href={guidePath(`${state.slug}-dual-pricing`)}>{state.name}</a></th><td data-label="Cash discount / dual pricing">{capitalize(state.cashDiscount)}</td><td data-label="Credit-card surcharge">{capitalize(state.surcharge)}</td><td data-label="Primary law">{state.law}<Citations ids={state.sources.filter(id => id !== 'visa')} /></td></tr>)}</tbody></table></div></section>;
 }
 function StateTable() {
   return <section className="guide-section"><h2>State-by-state research map</h2><p>This is a research map, not a fifty-state legal clearance. The linked states have verified distinctions. Other entries are not separately reviewed and must not be read as permission to surcharge.</p><div className="guide-table-scroll" tabIndex={0} role="region" aria-label="State research table"><table><thead><tr><th scope="col">State or district</th><th scope="col">Verified distinction or review status</th></tr></thead><tbody>{stateNames.map(name => {
@@ -84,8 +84,10 @@ export default function GuidesPage({ path }: { path: string }) {
         <div className="guide-eyebrow"><BookOpen size={16} aria-hidden="true" /> KCG field guide · Nationwide</div>
         <h1>{page?.title ?? hubTitle}</h1>
         {page?.verdict && <div className="guide-verdict"><strong>{page.verdict}</strong></div>}
+        {page?.checklist && <ol className="mt-4 list-decimal space-y-2 pl-6">{page.checklist.map(step => <li key={step}>{step}</li>)}</ol>}
         {topTable && <GuideTableView table={topTable} label={topTable.title} reviewed={guideReviewed(page)} />}
         <p className="guide-answer" data-answer-first={Boolean(page)}>{page?.answer ?? hubDescription}</p>
+        {page?.table?.title && <GuideTableView table={page.table} label={page.table.title} reviewed={guideReviewed(page)} />}
         <Cta />
         <div className="guide-meta">By Keystone Consulting Group <span aria-hidden="true">·</span> Last reviewed <time dateTime={guideReviewed(page)}>{guideReviewed(page)}</time></div>
         {page && <Citations ids={page.sources} />}
@@ -99,7 +101,7 @@ export default function GuidesPage({ path }: { path: string }) {
           {page.legal && <aside className="guide-note"><strong>Not legal advice.</strong> This is general information from the linked sources, reviewed {reviewDateFormat.format(new Date(guideReviewed(page)))}. Laws and network rules can change. Have your legal adviser and acquirer review your actual pricing and checkout at each location before implementation.</aside>}
           {page.kind === 'comparison' && !page.tables && <aside className="guide-note"><strong>As of Oct 2026, check current.</strong> Competitor details come from each provider’s public pricing page linked above. Check the features and eligibility for your account. Agreements and charges vary. No comparative savings or performance guarantee is made.</aside>}
           {page.stateTable && <StateVerdicts />}
-          {page.table && <GuideTableView table={page.table} label={page.kind === 'comparison' ? 'Provider comparison' : 'Migration comparison'} />}
+          {page.table && !page.table.title && <GuideTableView table={page.table} label={page.kind === 'comparison' ? 'Provider comparison' : 'Migration comparison'} />}
           {page.tables?.filter(table => table !== topTable).map(table => <div key={table.title}>
             <GuideTableView table={table} label={table.title} reviewed={guideReviewed(page)} />
           </div>)}

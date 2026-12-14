@@ -1440,14 +1440,14 @@
       "hash": "3ee6d19faaeb9eb77adfa439a7d540b527af2297fb0f8ec747e93f025e4bec58"
     },
     {
-      "id": "public.guides.no-contract-processing.16.0",
-      "sourceId": "public.guides.no-contract-processing.16.0",
-      "route": "/guides/no-contract-processing",
+      "id": "public.guides.payment-plan-terms.16.0",
+      "sourceId": "public.guides.payment-plan-terms.16.0",
+      "route": "/guides/payment-plan-terms",
       "title": "What should I check about cancellation and term length in a payment plan?",
       "label": "What should I check about cancellation and term length in a payment plan? — What should I check about cancellation and term length in a payment plan?",
       "heading": "What should I check about cancellation and term length in a payment plan?",
       "parentHeading": "",
-      "href": "/guides/no-contract-processing",
+      "href": "/guides/payment-plan-terms",
       "passage": "Ask for every related agreement before signing and separate the gateway plan from processing costs. Check which terms apply to hardware or optional software. KCG’s Fluid Pay plan is $30/month; that price does not establish equipment or other service terms. Confirm cancellation steps, outstanding charges, and data access in writing before you rely on any summary.",
       "provenance": {
         "kind": "rendered-public-main",
@@ -1457,17 +1457,17 @@
         ],
         "visualException": null
       },
-      "hash": "9e143758f3e394e5dcfeb95ab1801b0a830126006504d8026b2f25709b861909"
+      "hash": "5f7a715af2e9f34c5d594a8dee449a9d7c53071377e00834f1d56dcfdfc02e01"
     },
     {
-      "id": "public.guides.no-contract-processing.33.0",
-      "sourceId": "public.guides.no-contract-processing.33.0",
-      "route": "/guides/no-contract-processing",
+      "id": "public.guides.payment-plan-terms.33.0",
+      "sourceId": "public.guides.payment-plan-terms.33.0",
+      "route": "/guides/payment-plan-terms",
       "title": "What should I check about cancellation and term length in a payment plan?",
       "label": "What should I check about cancellation and term length in a payment plan? — Review each line of the proposal",
       "heading": "Review each line of the proposal",
       "parentHeading": "",
-      "href": "/guides/no-contract-processing#section-1",
+      "href": "/guides/payment-plan-terms#section-1",
       "passage": "Review gateway and processing terms separately. Check the agreements for equipment and any optional integration or support. Ask whether any item has a term, cancellation charge, return condition, or separate provider agreement. A verbal summary is not a substitute for reviewing the complete documents you will accept.",
       "provenance": {
         "kind": "rendered-public-main",
@@ -1477,7 +1477,7 @@
         ],
         "visualException": null
       },
-      "hash": "ff8278ad7ef2a1b42842d8153791dc12452ce1d15027a23c70e4bedcb808e8e0"
+      "hash": "12f8942e77c0dfd3a127562de56eb363b1c77530dbca3e1f770a4c7e1b809a32"
     },
     {
       "id": "public.guides.payment-processing.14.0",

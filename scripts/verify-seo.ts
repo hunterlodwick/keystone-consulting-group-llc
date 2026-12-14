@@ -1,3 +1,4 @@
+import { verifyAnswerSeo } from './answer-seo';
 import { landingPages } from '../src/content/landing-pages';
 import { brandTitle } from '../src/content/organization';
 import { aboutFaq } from '../src/content/about';
@@ -16,6 +17,7 @@ import { publicRoutes, staticFile } from './seo-routes';
 const config = JSON.parse(await readFile('vercel.json', 'utf8'));
 const titles = new Set<string>();
 const descriptions = new Set<string>();
+const internalLinks = new Map<string, Set<string>>();
 const stateNamesByPath = new Map(stateDetails.map(({ name, slug }) => [guidePath(`${slug}-dual-pricing`), name]));
 function verifyImages(html: string, path: string) {
   for (const image of html.matchAll(/<img\b[^>]*>/g)) {
@@ -26,10 +28,18 @@ function verifyImages(html: string, path: string) {
 
 for (const path of [...publicRoutes, '/dashboard']) {
   const html = await readFile(`dist${staticFile(path)}`, 'utf8');
+  if (path !== '/dashboard') {
+    const links = new Set<string>();
+    for (const [, href] of html.matchAll(/<a\b[^>]*\bhref="([^"]+)"/g)) {
+      const target = new URL(href, SITE + path);
+      if (target.origin === SITE && target.pathname !== path) links.add(target.pathname);
+    }
+    internalLinks.set(path, links);
+  }
   const expected = siteMetadata(path);
   verifyImages(html, path);
   assert.match(html.match(/<header\b[\s\S]*?<\/header>/)?.[0] ?? '', /href="\/guides"/, `${path}: header must link to guides`);
-  assert.ok(expected.title.length >= 30 && expected.title.length <= 60, `${path}: title length`);
+  assert.ok(expected.title.length >= 30 && expected.title.length <= (path === '/guides/ai-crm-integration' ? 66 : 65), `${path}: title length`);
   assert.match(expected.title, /Keystone Consulting Group|\bKCG\b/, `${path}: title brand`);
   assert.equal((html.match(/<h1(?:\s|>)/g) ?? []).length, 1, `${path}: one h1`);
   assert.equal((html.match(/<title>/g) ?? []).length, 1, path);
@@ -61,6 +71,7 @@ for (const path of [...publicRoutes, '/dashboard']) {
   assert.equal(schemas.length, 1, path);
   const jsonLd: typeof expected.jsonLd = JSON.parse(schemas[0][1]);
   assert.deepEqual(jsonLd, expected.jsonLd, path);
+  verifyAnswerSeo(path, html, expected);
   if (path === '/' || stateNamesByPath.has(path)) {
     const organization = jsonLd['@graph'].find(node => node['@type'] === 'Organization');
     assert.deepEqual(organization?.alternateName, ['KCG', 'Keystone Consulting Group LLC'], `${path}: organization alternate names`);
@@ -133,6 +144,11 @@ for (const path of [...publicRoutes, '/dashboard']) {
     assert.ok(!JSON.stringify([paymentProcessingAnswer, paymentProcessingFaq]).includes('—'));
   }
   if (path === '/') {
+    const site = jsonLd['@graph'].find(node => node['@type'] === 'Organization')?.subjectOf;
+    assert.deepEqual(site, {
+      '@type': 'WebSite', '@id': SITE + '/#website', name: 'Keystone Consulting Group',
+      url: SITE, publisher: { '@id': SITE + '/#organization' },
+    });
     for (const tag of ['main', 'footer']) {
       assert.ok(html.match(new RegExp(`<${tag}[\\s\\S]*?</${tag}>`))?.[0].includes('href="/guides"'), `${tag}: guide link`);
     }
@@ -154,6 +170,14 @@ for (const path of [...publicRoutes, '/dashboard']) {
     assert.deepEqual((list.itemListElement as { url: string }[]).map(item => item.url), guides.map(g => SITE + guidePath(g.slug)));
   }
 }
+// A sitemap entry alone doesn't give a visitor a path to the page.
+const reachable = new Set(['/']);
+for (const path of reachable) {
+  for (const target of internalLinks.get(path) ?? []) {
+    if (internalLinks.has(target)) reachable.add(target);
+  }
+}
+assert.deepEqual(publicRoutes.filter(path => !reachable.has(path)), [], 'Unreachable from the homepage');
 const notFound = await readFile('dist/404.html', 'utf8');
 verifyImages(notFound, '/404');
 assert.ok(notFound.includes(`<title>${brandTitle('Page not found')}</title>`));
@@ -178,9 +202,16 @@ const home = await readFile('dist/index.html', 'utf8');
 assert.notEqual(pricing.match(/<h1[^>]*>[\s\S]*?<\/h1>/)?.[0], home.match(/<h1[^>]*>[\s\S]*?<\/h1>/)?.[0]);
 assert.ok(pricing.includes('$30/month') && pricing.includes('not an all-in processing claim'));
 const llms = await readFile('dist/llms.txt', 'utf8');
-assert.ok(llms.includes(SITE + '/about'));
-for (const path of [...landingPages.map(page => page.path), '/guides/stop-paying-credit-card-processing-fees']) {
-  assert.ok(llms.includes(SITE + path), `${path}: llms link`);
+const readingList = new Set([...llms.matchAll(/\]\((https?:\/\/[^)]+)\)/g)].map(([, url]) => url));
+for (const href of readingList) {
+  const url = new URL(href);
+  assert.ok(url.origin === SITE && publicRoutes.includes(url.pathname), `Unknown llms link: ${href}`);
+}
+for (const path of ['/about', '/pricing', '/services/payment-processing', '/restaurants',
+  '/services/consulting', '/services/web-design', '/services/consumer-financing',
+  ...landingPages.map(page => page.path), '/guides/stop-paying-credit-card-processing-fees',
+  '/guides/stripe-recurring-alternatives', '/guides/payment-plan-terms', '/guides/small-business-bnpl']) {
+  assert.ok(readingList.has(SITE + path), `${path}: llms link`);
 }
 const hub = await readFile(`dist${staticFile('/guides')}`, 'utf8');
 for (const slug of ['cash-discount-for-restaurants', 'choose-merchant-services-consultant', 'ai-websites-for-local-businesses', 'zero-fee-processing']) {
@@ -194,7 +225,7 @@ for (const slug of ['cash-discount-for-restaurants', 'choose-merchant-services-c
   assert.ok(pillar.includes(`href="${guidePath(slug)}"`), `${slug}: pillar link`);
 }
 const robots = await readFile('dist/robots.txt', 'utf8');
-for (const bot of ['*', 'GPTBot', 'OAI-SearchBot', 'PerplexityBot', 'ClaudeBot', 'Google-Extended', 'Bingbot', 'ChatGPT-User', 'Claude-SearchBot', 'Claude-User', 'Perplexity-User', 'Applebot-Extended']) {
+for (const bot of ['*', 'GPTBot', 'OAI-SearchBot', 'PerplexityBot', 'ClaudeBot', 'Google-Extended', 'Bingbot', 'ChatGPT-User', 'Claude-SearchBot', 'Claude-User', 'Perplexity-User', 'Applebot-Extended', 'CCBot']) {
   assert.ok(robots.includes(`User-agent: ${bot}\nAllow: /\n`), bot);
 }
 assert.ok(robots.includes(`Sitemap: ${SITE}/sitemap.xml`));

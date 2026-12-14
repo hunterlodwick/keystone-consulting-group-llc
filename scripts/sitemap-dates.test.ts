@@ -22,6 +22,23 @@ test('only actual calendar dates are accepted', () => {
   assert.equal(isContentDate('2024-02-29'), true);
 });
 
+test('a local content edit cannot inherit a stale fallback date', () => {
+  const fallback = '2026-11-30';
+  for (const shallow of ['true', 'false']) {
+    const dirty = (args: string[]) => args[0] === 'rev-parse' ? shallow : ' M page.tsx';
+    assert.equal(sourceDate('page.tsx', dirty, fallback), undefined);
+  }
+  assert.equal(sourceDate('page.tsx', () => { throw new Error('no git'); }, fallback), fallback);
+  assert.equal(sourceDate('page.tsx', args => args[0] === 'rev-parse' ? 'true' : '', fallback), fallback);
+});
+
+test('an edit to one buyer offer does not date unrelated services and industries', () => {
+  const entries = sitemapEntries();
+  for (const path of ['/grocery', '/services/bpo']) {
+    assert.equal(entries.find(entry => entry.path === path)!.modified, undefined);
+  }
+});
+
 test('editorial dates survive without relying on the build day', () => {
   const entries = sitemapEntries();
   const datesByPath = new Map(entries.map(entry => [entry.path, entry.modified]));

@@ -1,3 +1,5 @@
+import { buyerOffer } from '../content/buyer-offers';
+import { BuyerFaq } from './BuyerFaq';
 import { landingPages } from '../content/landing-pages';
 import { paymentProcessingAnswer, paymentProcessingFaq, paymentProcessingGuides } from '../content/payment-processing';
 import React, { useEffect } from 'react';
@@ -2016,6 +2018,8 @@ export { SERVICES_DETAIL };
 
 // Deep content is opt-in; the original renderer below remains the fallback.
 function DeepServiceContent({ service, onOpenModal }: { service: ServiceDetail; onOpenModal: (title: string, content: React.ReactNode) => void }) {
+  const path = `/services/${service.id}`;
+  const offer = buyerOffer(path);
   const webCta = service.id === 'web-design' ? ctaFor(service.id, service.title) : undefined;
   const heading = 'font-serif text-3xl md:text-4xl text-white leading-tight';
   const prose = 'text-offwhite/80 leading-relaxed';
@@ -2024,9 +2028,9 @@ function DeepServiceContent({ service, onOpenModal }: { service: ServiceDetail; 
       <style>{`[data-theme="dark"] [data-deep-service] .text-teal { color: #66B2B2; }`}</style>
       <header className="max-w-6xl mx-auto px-6 md:px-12">
         <a href="/services" className="inline-flex items-center min-h-11 text-teal underline underline-offset-4 mb-6">All services</a>
-        <h1 className="font-serif text-4xl sm:text-5xl md:text-7xl text-white leading-tight mb-6 break-words">{service.title}</h1>
-        {service.id !== 'crm' && <p className="text-teal text-xl md:text-2xl mb-5">{service.tagline}</p>}
-        <p className={`${prose} text-lg max-w-3xl`}>{service.heroDesc}</p>
+        <h1 className="font-serif text-4xl sm:text-5xl md:text-7xl text-white leading-tight mb-6 break-words">{offer?.title ?? service.title}</h1>
+        {!offer && service.id !== 'crm' && <p className="text-teal text-xl md:text-2xl mb-5">{service.tagline}</p>}
+        <p className={`${prose} text-lg max-w-3xl`}>{offer?.answer ?? service.heroDesc}</p>
         {webCta && <button onClick={() => onOpenModal(webCta.hero, <ContactForm />)} className="inline-flex items-center gap-3 px-6 py-4 mt-7 bg-teal text-white font-medium rounded-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-teal">{webCta.hero}<ArrowRight aria-hidden="true" className="w-4 h-4" /></button>}
         {service.heroNote && <p className="text-offwhite/70 max-w-3xl mt-4 text-sm leading-relaxed">{service.heroNote}</p>}
         <nav aria-label="On this page" className="flex flex-wrap gap-x-6 gap-y-1 border-y border-white/10 py-3 mt-9 mb-10 text-sm">
@@ -2053,6 +2057,7 @@ function DeepServiceContent({ service, onOpenModal }: { service: ServiceDetail; 
         <p key={page.path} className="mx-auto mt-6 max-w-6xl px-6 md:px-12"><a href={page.path} className="text-teal underline">{page.label}</a></p>
       )}
 
+      <BuyerFaq path={path} />
       {service.problem && <section className="max-w-6xl mx-auto px-6 md:px-12 py-16 md:py-24 grid md:grid-cols-[1fr_1.5fr] gap-8 md:gap-16">
         <h2 className={heading}>{service.id === 'web-design' ? 'The site is there. The enquiries are another matter.' : 'The work keeps landing back on your desk.'}</h2>
         <div className="space-y-5">{service.problem.map(p => <p key={p} className={prose}>{p}</p>)}</div>

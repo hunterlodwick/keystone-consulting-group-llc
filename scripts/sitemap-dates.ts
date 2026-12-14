@@ -2,6 +2,7 @@ import { execFileSync } from 'node:child_process';
 import { readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { buyerOffer } from '../src/content/buyer-offers';
 import { guides, guidePath, guideReviewed } from '../src/content/guides';
 import { existingRoutes, newRoutes } from './seo-routes';
 
@@ -25,25 +26,33 @@ const readGit: GitReader = args => execFileSync('git', args, { encoding: 'utf8',
 
 // A shallow checkout can report its boundary commit as a file's last change.
 // Missing history, untracked files and local edits therefore get no git date.
-export function sourceDate(file: string, git: GitReader = readGit): string | undefined {
+export function sourceDate(file: string, git: GitReader = readGit, fallback?: string): string | undefined {
   try {
-    if (git(['rev-parse', '--is-shallow-repository']) !== 'false') return;
+    const shallow = git(['rev-parse', '--is-shallow-repository']) !== 'false';
     if (git(['status', '--porcelain', '--', file])) return;
+    if (shallow) return fallback;
     const date = git(['log', '-1', '--format=%cs', '--', file]);
     return isContentDate(date) ? date : undefined;
   } catch {
-    return undefined;
+    return fallback;
   }
 }
 
 export function sitemapEntries() {
   const dates = new Map<string, string | undefined>();
   const fromSource = (file: string) => {
-    if (!dates.has(file)) dates.set(file, sourceDate(file) ?? bakedDate(file));
+    if (!dates.has(file)) dates.set(file, sourceDate(file, readGit, bakedDate(file)));
     return dates.get(file);
   };
   return [
-    ...existingRoutes.map(({ path, file }) => ({ path, modified: fromSource(file) })),
+    ...existingRoutes.map(({ path, file }) => {
+      // A restaurant edit in the shared template says nothing about the grocery page.
+      // Only publish a date when we can trace it to the page's content.
+      if (buyerOffer(path)) return { path, modified: fromSource('src/content/buyer-offers.ts') };
+      if (path === '/services/payment-processing') return { path, modified: fromSource('src/content/payment-processing.ts') };
+      const sharedTemplate = file === 'src/pages/IndustryPageTemplate.tsx' || file === 'src/pages/ServicesPage.tsx';
+      return { path, modified: sharedTemplate ? undefined : fromSource(file) };
+    }),
     ...newRoutes.map(path => {
       const guide = guides.find(page => guidePath(page.slug) === path);
       // Existing editorial dates remain available even in builds without .git.

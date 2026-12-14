@@ -6,6 +6,8 @@ import { publicRoutes, staticFile } from './seo-routes';
 import { SITE } from '../src/content/guides';
 
 const config = JSON.parse(readFileSync('vercel.json', 'utf8')) as {
+  trailingSlash: boolean;
+  redirects: { source: string; destination: string; permanent: boolean; has?: unknown[] }[];
   rewrites: { source: string; destination: string }[];
 };
 const dist = process.env.DIST ?? ['.scratch-dist', 'dist'].find(path => existsSync(join(path, 'sitemap.xml')));
@@ -20,6 +22,27 @@ function routePattern(source: string) {
 }
 
 const rewrites = config.rewrites.map(rewrite => ({ ...rewrite, pattern: routePattern(rewrite.source) }));
+
+test('HTML aliases redirect to clean public paths without catching canonical or API requests', () => {
+  assert.equal(config.trailingSlash, false);
+  // Only the path-only HTML redirects, with named, constrained segments.
+  const redirects = config.redirects.filter(r => !r.has && r.source.endsWith('.html')).map(rule => {
+    assert.equal(rule.permanent, true);
+    const source = rule.source.slice(0, -5).replace(/:(\w+)\(([^)]+)\)/g, '(?<$1>$2)');
+    return { ...rule, pattern: new RegExp('^' + source + '\\.html$') };
+  });
+  for (const path of publicRoutes) {
+    const file = staticFile(path);
+    const matches = redirects.filter(rule => rule.pattern.test(file));
+    assert.equal(matches.length, 1, file);
+    const { pattern, destination } = matches[0];
+    const groups = pattern.exec(file)!.groups;
+    assert.equal(destination.replace(/:(\w+)/g, (_, key) => groups![key]), path, file);
+  }
+  for (const path of [...publicRoutes, '/404.html', '/api/contact', '/api/widget', '/api/booking/book']) {
+    assert.ok(!redirects.some(rule => rule.pattern.test(path)), path);
+  }
+});
 
 test('unknown public paths have no matching rewrite', () => {
   for (const path of ['/zzz-not-a-page', '/guides/not-a-guide', '/services/not-a-service']) {
