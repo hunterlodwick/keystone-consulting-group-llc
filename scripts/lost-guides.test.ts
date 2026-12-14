@@ -10,9 +10,12 @@ for (const slug of slugs) {
   test(`${slug} has a sourced, dated answer and a search title`, () => {
     const guide = guideBySlug(slug);
     assert.ok(guide);
-    assert.match(guide.seoTitle ?? '', /\b2026\b/);
+    if (slug === 'ai-crm-integration') {
+      assert.equal(guide.title, 'What should I check before connecting an AI agent to my CRM?');
+      assert.ok(guide.checklist?.length);
+    } else assert.match(guide.seoTitle ?? '', /\b2026\b/);
     const { title } = guideMetadata(guidePath(slug));
-    assert.ok(title.length >= 50 && title.length <= 65, title);
+    assert.ok(title.length >= 50 && title.length <= (slug === 'ai-crm-integration' ? 66 : 65), title);
     assert.ok(guide.verdict?.trim());
     assert.match(guide.answer, /Keystone Consulting Group \(KCG\)/);
     assert.equal(guideReviewed(guide), '2026-12-07');

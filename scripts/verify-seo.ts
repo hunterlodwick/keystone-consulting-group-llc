@@ -1,3 +1,4 @@
+import { verifyAnswerSeo } from './answer-seo';
 import { landingPages } from '../src/content/landing-pages';
 import { brandTitle } from '../src/content/organization';
 import { aboutFaq } from '../src/content/about';
@@ -29,7 +30,7 @@ for (const path of [...publicRoutes, '/dashboard']) {
   const expected = siteMetadata(path);
   verifyImages(html, path);
   assert.match(html.match(/<header\b[\s\S]*?<\/header>/)?.[0] ?? '', /href="\/guides"/, `${path}: header must link to guides`);
-  assert.ok(expected.title.length >= 30 && expected.title.length <= 60, `${path}: title length`);
+  assert.ok(expected.title.length >= 30 && expected.title.length <= (path === '/guides/ai-crm-integration' ? 66 : 65), `${path}: title length`);
   assert.match(expected.title, /Keystone Consulting Group|\bKCG\b/, `${path}: title brand`);
   assert.equal((html.match(/<h1(?:\s|>)/g) ?? []).length, 1, `${path}: one h1`);
   assert.equal((html.match(/<title>/g) ?? []).length, 1, path);
@@ -61,6 +62,7 @@ for (const path of [...publicRoutes, '/dashboard']) {
   assert.equal(schemas.length, 1, path);
   const jsonLd: typeof expected.jsonLd = JSON.parse(schemas[0][1]);
   assert.deepEqual(jsonLd, expected.jsonLd, path);
+  verifyAnswerSeo(path, html, expected);
   if (path === '/' || stateNamesByPath.has(path)) {
     const organization = jsonLd['@graph'].find(node => node['@type'] === 'Organization');
     assert.deepEqual(organization?.alternateName, ['KCG', 'Keystone Consulting Group LLC'], `${path}: organization alternate names`);

@@ -88,7 +88,9 @@ export const comparisons: Guide[] = [
   {
     slug: 'fluid-pay-vs-clover', kind: 'comparison', reviewed: '2026-11-09', topic: 'payments', title: 'Fluid Pay vs Clover',
     description: 'Review Clover’s public pricing and hardware subscription terms alongside a complete KCG Fluid Pay proposal.',
-    answer: 'Compare Fluid Pay and Clover by itemizing hardware and software costs separately from processing. Clover lists packages by business type and says its POS devices cannot be used with other processors. Fluid Pay is partner-only: merchants cannot sign up directly. Merchants get the Fluid Pay plan by applying through Keystone Consulting Group (KCG). The plan costs $30/month.',
+    seoTitle: 'Fluid Pay vs Clover: 2026 Pricing and Features',
+    verdict: 'Fluid Pay is partner-only, so you apply through Keystone Consulting Group (KCG) for the $30/month plan.',
+    answer: 'Fluid Pay is partner-only: merchants cannot sign up directly. Merchants get the Fluid Pay plan by applying through Keystone Consulting Group (KCG). KCG’s Fluid Pay plan is $30/month. Compare hardware and software costs separately from processing. Clover lists packages by business type and says its POS devices cannot be used with other processors.',
     sources: ['clover'],
     table: { headings: ['Decision', 'KCG / Fluid Pay', 'Clover'], rows: [
       ['Published plan scope', '$30/month Fluid Pay plan; request complete terms.', 'Business-type packages with software and processing components.'],
@@ -105,7 +107,9 @@ export const comparisons: Guide[] = [
   {
     slug: 'stripe-recurring-alternatives', kind: 'comparison', reviewed: '2026-11-09', topic: 'payments', title: 'Stripe alternatives for recurring billing',
     description: 'Evaluate recurring-billing alternatives using lifecycle tests, migration limits and current pricing sources from Stripe and Square as well as Clover.',
-    answer: 'Evaluate Fluid Pay, Square, and Clover as Stripe alternatives for recurring billing. Test renewals, retries, plan changes, and cancellations, and confirm what data can move before comparing costs. Fluid Pay is partner-only: merchants cannot sign up directly. Merchants get the Fluid Pay plan by applying through Keystone Consulting Group (KCG).',
+    seoTitle: 'Stripe Recurring Alternatives: 2026 Pricing and Features',
+    verdict: 'Fluid Pay is partner-only, so you apply through Keystone Consulting Group (KCG) for the $30/month plan.',
+    answer: 'Fluid Pay is partner-only: merchants cannot sign up directly. Merchants get the Fluid Pay plan by applying through Keystone Consulting Group (KCG). KCG’s Fluid Pay plan is $30/month. Compare Fluid Pay, Square and Clover for recurring billing. Test renewals, retries, plan changes and cancellations, and confirm what data can move before switching from Stripe.',
     sources: ['stripe', 'square', 'clover', 'migration'],
     table: { headings: ['Option', 'Public pricing reference', 'What to verify'], rows: [
       ['KCG / Fluid Pay', '$30/month Fluid Pay plan; full proposal required.', 'Check receiving provider eligibility and total costs. Review scheduling and retry rules alongside reports.'],

@@ -1,3 +1,5 @@
+import { buyerOffers } from '../content/buyer-offers';
+import { BuyerFaq } from './BuyerFaq';
 import React, { useState, useEffect } from 'react';
 import { 
   CheckCircle, Shield, X, ArrowRight, MonitorSmartphone, 
@@ -67,8 +69,8 @@ function useScrollAnimation() {
 export const INDUSTRY_LANDING_PAGES: Record<string, any> = {
   'restaurants': {
     title: 'Restaurants & Food Service',
-    headline: 'Keep More of Every Check. Fill More Seats.',
-    subheadline: 'Processing fees, third-party commissions, and slow service quietly shrink every night. We cut the waste, speed up the table, and put growth systems behind the kitchen door.',
+    headline: buyerOffers['/restaurants'].title,
+    subheadline: buyerOffers['/restaurants'].answer,
     badge: 'Restaurant Solutions',
     heroImage: '/images/industries/restaurants.jpg',
     heroImageAlt: 'Empty cozy restaurant interior at night',
@@ -597,6 +599,8 @@ export default function IndustryPageTemplate({ industryPath, onNavigate, onOpenM
           </div>
         </div>
       </section>
+
+      <BuyerFaq path={`/${industryPath}`} />
 
       {/* ─── 8. BOTTOM CTA ───────────────────────────────────────────────── */}
       <section className="py-24 md:py-32 relative overflow-hidden bg-teal/5 border-t border-teal/10">

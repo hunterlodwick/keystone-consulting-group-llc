@@ -3,18 +3,17 @@ import type { Guide } from './guides';
 export const restaurantGuide: Guide = {
   slug: 'cash-discount-for-restaurants', kind: 'question', topic: 'payments', reviewed: '2026-12-07', legal: true,
   title: 'How does a cash discount program work for a restaurant?',
-  seoTitle: 'Cash Discount Programs for Restaurants Explained',
   description: 'See how a restaurant can show cash and card prices on menus, signs, checkout screens and receipts. Review tips, split checks, takeout orders and refunds.',
   verdict: 'With a restaurant cash discount, diners see the card price before ordering and pay a lower price if they choose cash.',
   answer: 'Keystone Consulting Group uses Payments Hub in the Edge Program to show a card price and a lower cash price before payment. Ask us to review what diners see at each step, from the menu to the terminal and the final receipt.',
   sources: ['restaurantCT', 'restaurantNY', 'restaurantVisa'],
   tables: [{
-    title: 'Cash and card prices in a restaurant',
+    title: 'At a glance: restaurant cash and card prices',
     headings: ['Where it appears', 'What the customer sees', 'What to check'],
     rows: [
       ['Menu', 'The card price and the cash price.', 'Match the menu at the table, at the counter and online.'],
       ['Door and counter', 'A sign explaining the two prices.', 'Put the sign where people can read it before ordering. Show the actual prices on the menu.'],
-      ['Checkout screen', 'The total for the selected payment method.', 'Test the screen with the menu prices and let the diner confirm the total before paying.'],
+      ['Checkout screen', 'The total for the selected payment method.', 'For a $50 card total, check that the screen shows $50 for card and the lower posted price for cash.'],
       ['Receipt', 'The price applied to the payment.', 'Compare the receipt with the total the diner approved.'],
     ],
     rowSources: [['restaurantNY', 'restaurantCT', 'restaurantVisa'], ['restaurantNY', 'restaurantCT'], ['restaurantCT'], ['restaurantNY']],
@@ -44,11 +43,11 @@ export const processingCostsGuide: Guide = {
   answer: 'Keystone Consulting Group reviews merchant statements and compares payment options for small businesses. Start by checking which customers can pay another way, what your current agreement costs, and which state, card network and processor rules apply where you accept payments.',
   sources: ['ct', 'visa', 'mastercardMerchant', 'ach', 'adyen'],
   tables: [{
-    title: 'Ways to reduce or avoid card processing costs',
+    title: 'At a glance: ways to reduce card processing costs',
     headings: ['Strategy', 'How it works', 'Who it suits', 'Limits and rules to check'],
     rows: [
       ['Dual pricing', 'Post a card price and a lower cash price so customers can choose before paying.', 'Merchants that accept cash and can show both prices clearly.', 'Check state rules and have the processor review each checkout.'],
-      ['Surcharge', 'Add a charge to eligible credit card payments where permitted.', 'Merchants able to disclose the charge and distinguish eligible cards.', 'Check state law and network caps. Confirm notice and disclosure requirements. Visa and Mastercard exclude debit and prepaid cards.'],
+      ['Surcharge', 'Add a charge to eligible credit card payments where permitted.', 'Merchants able to disclose the charge and distinguish eligible cards.', 'Check state law, notice and disclosure rules. Visa limits US credit surcharges to the lower of the applicable merchant discount rate or 3%. Visa and Mastercard exclude debit and prepaid cards.'],
       ['ACH', 'Move a payment between bank accounts through the ACH Network.', 'Businesses whose customers can pay invoices or recurring bills by bank transfer.', 'Confirm authorization, timing, returns and ACH pricing with the provider.'],
       ['Interchange-plus', 'The processor passes through interchange and adds its own markup. Network costs can also apply.', 'Merchants who want to see the markup separately from underlying card costs.', 'Compare total cost using your actual card mix. Card processing costs still apply.'],
       ['Statement review', 'Read the charges on a recent statement and compare them with the agreement and a written quote.', 'Owners who want a baseline before changing how they accept payments.', 'Include recurring, gateway and equipment costs when comparing.'],

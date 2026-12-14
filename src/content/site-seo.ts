@@ -1,3 +1,4 @@
+import { buyerOffer, buyerOffers } from './buyer-offers';
 import { landingPages } from './landing-pages';
 import { paymentProcessingFaq } from './payment-processing';
 import { guideBySlug, SITE } from './guides';
@@ -8,6 +9,7 @@ import { brandTitle, founderNodes, organizationNode } from './organization';
 
 // Titles and descriptions reuse the corresponding pages' existing hero copy.
 const pageCopy: Record<string, [string, string]> = {
+  ...Object.fromEntries(Object.entries(buyerOffers).map(([path, offer]) => [path, [offer.title, offer.answer]] as const)),
   ...Object.fromEntries(landingPages.map(page => [page.path, [page.seoTitle, page.description]])),
   [AI_HUB.path]: [AI_HUB.title, AI_HUB.description],
   ...Object.fromEntries(AI_AGENTS.map((agent) => [agent.path, [agent.title, agent.description]] as const)),
@@ -47,10 +49,6 @@ const pageCopy: Record<string, [string, string]> = {
     "Dual Pricing Payment Processing",
     "Keystone Consulting Group reviews your merchant statement, compares interchange-plus and dual pricing, and checks cash discount checkout with your processor."
   ],
-  "/services/web-design": [
-    "Website Builds",
-    "Most sites sit there looking nice while the phone stays quiet. We build the other kind. The kind that stops the scroll, answers questions at 2 AM, and books the appointment before you ever pick up the phone."
-  ],
   "/services/crm": [
     "Custom CRM for Small Service Businesses and Trades",
     "Get a custom CRM for small service businesses from Keystone Consulting Group. Keep quotes, customer history and follow-up together in your team’s pipeline."
@@ -58,10 +56,6 @@ const pageCopy: Record<string, [string, string]> = {
   "/services/automations": [
     "AI Implementations",
     "Every hour someone spends copying data between tools is an hour nobody spent selling. We hand the busywork to AI agents so your people can do the things only people can do."
-  ],
-  "/services/consulting": [
-    "Consulting Services",
-    "You can have customers, capable staff and a full calendar while every decision still comes back to you. We find where time and money leak, choose the changes worth making, and put them in an order your team can deliver. Advisory work should end in decisions you can act on."
   ],
   "/services/prep-to-sell": [
     "Prep To Sell",
@@ -79,10 +73,6 @@ const pageCopy: Record<string, [string, string]> = {
     "BPO Services",
     "You already paid to make the phone ring. When nobody can answer or follow up, that opportunity may disappear before you finish the job in front of you. We arrange business process outsourcing for inbound lead handling, appointment setting and quote follow-up, with clear rules for what the person answering can promise."
   ],
-  "/services/consumer-financing": [
-    "Consumer Financing",
-    "A customer can want the work and still be unable to pay the whole invoice today. We help you evaluate pay-over-time options and fit an application flow into quoting or checkout. Customers see the available terms, and your staff understand what approval and funding actually mean before promising a start date."
-  ],
   "/services/business-loans": [
     "Business Loans",
     "Steady demand does not always arrive with the cash needed to fulfil it. We help you assess working capital or funding for equipment and expansion, match the request to suitable products, and organise the paperwork. The right money should support the business through repayment. Clearing an immediate cash shortage is only the start."
@@ -90,10 +80,6 @@ const pageCopy: Record<string, [string, string]> = {
   "/services/pos-placement": [
     "POS Placement",
     "Replace the outdated terminal slowing your line without writing a check for hardware. We put modern payment equipment in your business at no upfront cost. Free install, free training. You process with KCG, and the equipment stays. We explain the processing commitment before you decide."
-  ],
-  "/restaurants": [
-    "Restaurants & Food Service",
-    "Processing fees, third-party commissions, and slow service quietly shrink every night. We cut the waste, speed up the table, and put growth systems behind the kitchen door."
   ],
   "/grocery": [
     "Grocery & Supermarkets",
@@ -165,7 +151,7 @@ export function siteMetadata(path: string) {
     graph.push({ '@type': 'BreadcrumbList', itemListElement: crumbs.map((c, i) => ({ '@type': 'ListItem', position: i + 1, ...c })) });
   }
   const pageFaq = path === '/about' ? aboutFaq : path === '/services/payment-processing'
-    ? paymentProcessingFaq : landingPages.find(page => page.path === path)?.faq;
+    ? paymentProcessingFaq : buyerOffer(path)?.faq ?? landingPages.find(page => page.path === path)?.faq;
   if (pageFaq) graph.push({
     '@type': 'FAQPage',
     '@id': canonical + (path === '/services/payment-processing' ? '#payment-faq' : '#faq'),
