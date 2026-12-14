@@ -77,7 +77,7 @@ export const examples: Example[] = [
   example('/guides/new-jersey-dual-pricing','What does the New Jersey dual pricing guide say about disclosure?', 'cannot exceed actual processing cost'),
   example('/guides/new-york-dual-pricing','What does the New York dual pricing guide say about total prices?', 'total credit-card price','two-tier pricing with the total credit-card price posted alongside the cash price'),
   example('/guides/next-day-funding','What is next-day funding?', 'not an unconditional deposit guarantee','batch cutoff, weekends, bank timing'),
-  example('/guides/no-contract-processing','What should I check about cancellation and term length in a payment plan?', 'separate the gateway plan from processing costs','outstanding charges, and data access'),
+  example('/guides/payment-plan-terms','What should I check about cancellation and term length in a payment plan?', 'separate the gateway plan from processing costs','outstanding charges, and data access'),
   example('/guides/payment-processing','A business owner’s guide to payment processing: what should I compare?', 'full written agreement','confirm eligibility and cancellation terms in writing'),
   example('/guides/recurring-billing-checklist','What should I check before choosing recurring billing?', 'failed payments, plan changes, and cancellation','moved later'),
   example('/guides/service-area-profile','Can a service-area business use Google Business Profile?', 'without a customer-facing storefront should generally hide its address','unstaffed virtual offices'),

@@ -210,7 +210,7 @@ for (const href of readingList) {
 for (const path of ['/about', '/pricing', '/services/payment-processing', '/restaurants',
   '/services/consulting', '/services/web-design', '/services/consumer-financing',
   ...landingPages.map(page => page.path), '/guides/stop-paying-credit-card-processing-fees',
-  '/guides/stripe-recurring-alternatives', '/guides/no-contract-processing', '/guides/small-business-bnpl']) {
+  '/guides/stripe-recurring-alternatives', '/guides/payment-plan-terms', '/guides/small-business-bnpl']) {
   assert.ok(readingList.has(SITE + path), `${path}: llms link`);
 }
 const hub = await readFile(`dist${staticFile('/guides')}`, 'utf8');

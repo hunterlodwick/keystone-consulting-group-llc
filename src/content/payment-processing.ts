@@ -32,7 +32,7 @@ export const paymentProcessingFaq = [
 export const paymentProcessingGuides = [
   { slug: 'payment-processing', title: 'Compare the full cost of processing' },
   { slug: 'choose-merchant-services-consultant', title: 'Choosing a merchant services consultant' },
-  { slug: 'no-contract-processing', title: 'What to check in a no-contract offer' },
+  { slug: 'payment-plan-terms', title: 'What to check in payment plan terms' },
   { slug: 'stop-paying-credit-card-processing-fees', title: 'Ways to lower card processing costs' },
   { slug: 'california-dual-pricing', title: 'California rules for dual pricing' },
   { slug: 'connecticut-dual-pricing', title: 'Connecticut rules for dual pricing' },

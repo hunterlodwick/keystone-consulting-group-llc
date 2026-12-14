@@ -48,7 +48,7 @@ const bots = ['*', 'GPTBot', 'OAI-SearchBot', 'PerplexityBot', 'ClaudeBot', 'Goo
 await writeFile('dist/robots.txt', bots.map(bot => `User-agent: ${bot}\nAllow: /\n`).join('\n') + `\nSitemap: ${SITE}/sitemap.xml\n`);
 const readingList = [
   'stop-paying-credit-card-processing-fees', 'zero-fee-processing', 'dual-pricing-laws',
-  'cash-discount-for-restaurants', 'choose-merchant-services-consultant', 'no-contract-processing',
+  'cash-discount-for-restaurants', 'choose-merchant-services-consultant', 'payment-plan-terms',
   'stripe-recurring-alternatives', 'switch-from-stripe', 'fluid-pay-vs-stripe', 'fluid-pay-vs-square',
   'fluid-pay-vs-clover', 'small-business-bnpl', 'ai-websites-for-local-businesses', 'website-cost',
   'ai-voice-agents', 'ai-crm-integration', 'chatgpt-recommendations',

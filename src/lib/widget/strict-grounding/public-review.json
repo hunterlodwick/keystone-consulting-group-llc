@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "reviewer": "Astra (original source review); independent Codex source-review agents (homepage, Payments, Work and follow-up refreshes; not human, legal, vendor, or release approval)",
-  "basis": "Visible public prose and concrete workflow depth; approvals and renderer inputs pinned. Independent homepage review 36fffd2c2a2e refreshed the App pin and four homepage ID/digest mappings. Independent Payments review 193ab9880637 refreshed four source pins and added the one public Payments route without new evidence approval. Independent Work review 7589ec5ef715 refreshed only the WorkPage source pin and three positional IDs/digests for existing, unchanged passages; no new portfolio evidence was approved. Existing claims were not recertified. Independent homepage Client Results review b2cc9dd0c4ff refreshed only the App source pin and four existing homepage IDs/digests after checking unchanged visible passages and links; no new evidence was approved. Independent portfolio deep-link and hero graphic review e2750e811fda refreshed two source pins and four existing homepage positional IDs/digests. All reviewed meaning, anchors and Work approvals remain unchanged. No new evidence was approved. Independent exact-reference homepage review 956214f70115 refreshed only the App and CSS source pins and four existing homepage IDs/digests for identical visible passages and citation anchors; only ordinals and the homepage title prefix changed. No new evidence was approved. Independent desktop CSS alignment review 09c3ebc6961f refreshed only the CSS source pin; all rendered candidate records are byte-identical. Independent light-mode menu contrast review 415a1d2605f8 refreshed only the CSS source pin; all rendered candidates and approvals are unchanged. Independent photo framing review 2fa8ceae147b refreshed only the App, IndustryPageTemplate, and ServicesPage source pins; all routes, extracted passages, and evidence approvals are unchanged. Independent screenshot-only exception review 8c41e1af1f7e refreshed only the ServicesPage source pin; the rendered public evidence was byte-identical. Independent AEO week-5 source-pin refresh on 2026-11-30 (Hunter approval t2957u) updated seven source pins (guide-comparisons.ts, guide-questions.ts, guide-sources.ts, guide-states.ts, site-seo.ts, GuidesPage.tsx, ServicesPage.tsx) for verdict-first state pages, payment-processing FAQ schema, and answer-first comparison layout. No new evidence approvals were added; previously approved widget passages were left unchanged. Independent AEO week-6 source-pin refresh on 2026-12-07 (Hunter approval t3543u: \"Just do what you need to to fix and improve and push live\") updated 8 source pins (guide-comparisons.ts, guide-questions.ts, guide-seo.ts, guide-sources.ts, guide-states.ts, site-seo.ts, GuidesPage.tsx, ServicesPage.tsx) for query-matching state guide titles, brand name in home and payment titles and Organization alternateName, a December 2026 legal re-review of the seven state guides and five payment-rule guides (Connecticut notice requirement, Colorado and Massachusetts total-price notes, pending network settlement note), Fluid Pay signup FAQs, and copy edits that removed list-rhythm tells (one ServicesPage sentence reworded without changing meaning). No new evidence approvals were added; previously approved widget passages were left unchanged.",
+  "basis": "Visible public prose and concrete workflow depth; approvals and renderer inputs pinned. Independent homepage review 36fffd2c2a2e refreshed the App pin and four homepage ID/digest mappings. Independent Payments review 193ab9880637 refreshed four source pins and added the one public Payments route without new evidence approval. Independent Work review 7589ec5ef715 refreshed only the WorkPage source pin and three positional IDs/digests for existing, unchanged passages; no new portfolio evidence was approved. Existing claims were not recertified. Independent homepage Client Results review b2cc9dd0c4ff refreshed only the App source pin and four existing homepage IDs/digests after checking unchanged visible passages and links; no new evidence was approved. Independent portfolio deep-link and hero graphic review e2750e811fda refreshed two source pins and four existing homepage positional IDs/digests. All reviewed meaning, anchors and Work approvals remain unchanged. No new evidence was approved. Independent exact-reference homepage review 956214f70115 refreshed only the App and CSS source pins and four existing homepage IDs/digests for identical visible passages and citation anchors; only ordinals and the homepage title prefix changed. No new evidence was approved. Independent desktop CSS alignment review 09c3ebc6961f refreshed only the CSS source pin; all rendered candidate records are byte-identical. Independent light-mode menu contrast review 415a1d2605f8 refreshed only the CSS source pin; all rendered candidates and approvals are unchanged. Independent photo framing review 2fa8ceae147b refreshed only the App, IndustryPageTemplate, and ServicesPage source pins; all routes, extracted passages, and evidence approvals are unchanged. Independent screenshot-only exception review 8c41e1af1f7e refreshed only the ServicesPage source pin; the rendered public evidence was byte-identical. Independent AEO week-5 source-pin refresh on 2026-11-30 (Hunter approval t2957u) updated seven source pins (guide-comparisons.ts, guide-questions.ts, guide-sources.ts, guide-states.ts, site-seo.ts, GuidesPage.tsx, ServicesPage.tsx) for verdict-first state pages, payment-processing FAQ schema, and answer-first comparison layout. No new evidence approvals were added; previously approved widget passages were left unchanged. Independent AEO week-6 source-pin refresh on 2026-12-07 (Hunter approval t3543u: \"Just do what you need to to fix and improve and push live\") updated 8 source pins (guide-comparisons.ts, guide-questions.ts, guide-seo.ts, guide-sources.ts, guide-states.ts, site-seo.ts, GuidesPage.tsx, ServicesPage.tsx) for query-matching state guide titles, brand name in home and payment titles and Organization alternateName, a December 2026 legal re-review of the seven state guides and five payment-rule guides (Connecticut notice requirement, Colorado and Massachusetts total-price notes, pending network settlement note), Fluid Pay signup FAQs, and copy edits that removed list-rhythm tells (one ServicesPage sentence reworded without changing meaning). No new evidence approvals were added; previously approved widget passages were left unchanged. AEO week-7 source-pin refresh on 2026-12-14, approved by Hunter Lodwick 2026-12-14 (chat, 9:30 AM MST): updated 7 source pins (guide-comparisons.ts, guide-questions.ts, guides.ts, site-seo.ts, GuidesPage.tsx, IndustryPageTemplate.tsx, ServicesPage.tsx) for buyer-intent titles, answers and FAQs, at-a-glance tables, question-matching guide titles, internal links, and the rename of the guide /guides/no-contract-processing to /guides/payment-plan-terms (permanent redirect from the old URL) so that no no-contract wording remains on the site. Only the two existing approved passages of that guide were re-keyed to the new route, with unchanged text. No new evidence approvals were added, and no guard check was weakened.",
   "sourceHashes": {
     "scripts/seo-routes.ts": "bdae409ed1a2b2b03110a55fece2ac41ff3532272693cb1bf2f41db09a569a29",
     "scripts/strict-grounding-breadth/extract.py": "e26299411eed5a9b68f05e3425e89591c0909e05734aeac7baf38003731cbbf4",
@@ -9,19 +9,19 @@
     "scripts/strict-grounding-breadth/render.tsx": "96edb6811504c63d6d46821bba80f00fcac3ce2495978560192610d3e84b1663",
     "src/App.tsx": "2e5d72b407d1a043a45ddf43f144463b7f32cc301442984bc4597ca64051dcd8",
     "src/content/ai-agents.ts": "ad8ea387c569f94da8ccaae2a62da0cdea8ee9da335804d12353f97da8dedc7b",
-    "src/content/guide-comparisons.ts": "b593791458c2748eef120bd59e73bd4c132d3c9ac25b7914fe856ff78e50e07f",
-    "src/content/guide-questions.ts": "88632af96965c0e9095933e23343f81fd2abe4abda93c6fd087651e1ff28b1a6",
+    "src/content/guide-comparisons.ts": "a361705bf50831248924ece51c7fcf47aa34a49393457514d02c62c6ad1cf5bb",
+    "src/content/guide-questions.ts": "fbef66b3ba28444526ada037cb2e0aaa1df397bb20c90260c64ade556934850c",
     "src/content/guide-seo.ts": "adc75f23a85df4d6dbdfb5c3975328a72eee6c159199dce954a94d4cd97d02e1",
     "src/content/guide-sources.ts": "def388f549dcc96fb8b3f2a79f271f3837109ebad696e3c5748ea7735ab15ef7",
     "src/content/guide-states.ts": "f7e703660a7f91b5da3d9033133c5c78e38e7ede9d57e49874e8daab7e91d4c4",
-    "src/content/guides.ts": "84f6b6832153323cb96dc2d321f05b8edff3aadceb353781b1c23ec0b1de97d9",
-    "src/content/site-seo.ts": "fc9f9509c318537e72e28e0b43a759234f7a0917573463fdc0a5952353a3074d",
+    "src/content/guides.ts": "30c1ff270e62657cc493cb2c12d5e233020c8888f222e4c507935dd41cbb36e2",
+    "src/content/site-seo.ts": "cc5cfd9cd165e6f9aafacc87eb2fd6831dc6b5b0c36ad3c5b58c574c3cfeb1b5",
     "src/index.css": "4ba4cc94f50d1bf50d65cb0e2437b975db55c16603f3fd14fcfb023a944817ae",
     "src/pages/AiAgentsPage.tsx": "a2b1ea5f6c4c86d9332e9bbe780bc384a6cd18d588fbd82bef6892179d4032b6",
-    "src/pages/GuidesPage.tsx": "9508921cbd28c931ad2e2a230d616a0de099e36b2d5e48bd5828d3add2add9a3",
-    "src/pages/IndustryPageTemplate.tsx": "da8e7d8fc48bb5e838019fee4186665fb749f6dbf066a01794e9b83d901dc798",
+    "src/pages/GuidesPage.tsx": "ff8069cb5b60d441a5de1866e0f50a3a35fd6f78f0803344288e4bda67a060cc",
+    "src/pages/IndustryPageTemplate.tsx": "cc33d8a0aa8ad34d74407e947f193bcfde7d7ecc6b75bec72bc28df947ffe469",
     "src/pages/LegalPage.tsx": "20490788e065801ced1d02a40218f666fe800d62c8c475e14c2515a7e0b779df",
-    "src/pages/ServicesPage.tsx": "73ca5db2a772fa5aad296b535b9d735eb90b9074d8aedca9f59d11d9d0186d02",
+    "src/pages/ServicesPage.tsx": "ac5ccf98c1f0921319b418b8f2744bda542c0c8ac90493279f63bde9111b16a6",
     "src/pages/WorkPage.tsx": "cb178989ed600b0edc4b4718cc67d6a1c13e000ae703629cfadb04059b14702b"
   },
   "routes": [
@@ -62,7 +62,7 @@
     "/guides/new-jersey-dual-pricing",
     "/guides/new-york-dual-pricing",
     "/guides/next-day-funding",
-    "/guides/no-contract-processing",
+    "/guides/payment-plan-terms",
     "/guides/payment-processing",
     "/guides/recurring-billing-checklist",
     "/guides/service-area-profile",
@@ -543,14 +543,14 @@
       "reason": "Concrete visible workflow, constraints or worked example; retained whole semantic blocks and verified canonical/real-anchor citation."
     },
     {
-      "id": "public.guides.no-contract-processing.16.0",
-      "hash": "9e143758f3e394e5dcfeb95ab1801b0a830126006504d8026b2f25709b861909",
+      "id": "public.guides.payment-plan-terms.16.0",
+      "hash": "5f7a715af2e9f34c5d594a8dee449a9d7c53071377e00834f1d56dcfdfc02e01",
       "decision": "approved",
       "reason": "Concrete visible workflow, constraints or worked example; retained whole semantic blocks and verified canonical/real-anchor citation."
     },
     {
-      "id": "public.guides.no-contract-processing.33.0",
-      "hash": "ff8278ad7ef2a1b42842d8153791dc12452ce1d15027a23c70e4bedcb808e8e0",
+      "id": "public.guides.payment-plan-terms.33.0",
+      "hash": "12f8942e77c0dfd3a127562de56eb363b1c77530dbca3e1f770a4c7e1b809a32",
       "decision": "approved",
       "reason": "Concrete visible workflow, constraints or worked example; retained whole semantic blocks and verified canonical/real-anchor citation."
     },

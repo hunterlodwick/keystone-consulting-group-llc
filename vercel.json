@@ -14,6 +14,16 @@
       "permanent": true
     },
     {
+      "source": "/guides/no-contract-processing",
+      "destination": "/guides/payment-plan-terms",
+      "permanent": true
+    },
+    {
+      "source": "/guides/no-contract-processing.html",
+      "destination": "/guides/payment-plan-terms",
+      "permanent": true
+    },
+    {
       "source": "/index.html",
       "destination": "/",
       "permanent": true
@@ -273,8 +283,8 @@
       "destination": "/guides/embedded-checkout.html"
     },
     {
-      "source": "/guides/no-contract-processing",
-      "destination": "/guides/no-contract-processing.html"
+      "source": "/guides/payment-plan-terms",
+      "destination": "/guides/payment-plan-terms.html"
     },
     {
       "source": "/guides/website-cost",

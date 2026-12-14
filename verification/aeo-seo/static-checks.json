@@ -1,6 +1,6 @@
 {
-  "checkedAt": "2026-11-09T16:42:42.574Z",
-  "base": "http://127.0.0.1:4180",
+  "checkedAt": "2026-12-14T16:36:49.542Z",
+  "base": "http://127.0.0.1:4187",
   "routes": [
     {
       "path": "/",
@@ -12,7 +12,25 @@
       "formPresent": false
     },
     {
+      "path": "/pricing",
+      "status": 200,
+      "staticMatch": true,
+      "jsonLd": true,
+      "metadata": true,
+      "noJavaScriptContent": true,
+      "formPresent": false
+    },
+    {
       "path": "/services",
+      "status": 200,
+      "staticMatch": true,
+      "jsonLd": true,
+      "metadata": true,
+      "noJavaScriptContent": true,
+      "formPresent": false
+    },
+    {
+      "path": "/about",
       "status": 200,
       "staticMatch": true,
       "jsonLd": true,
@@ -40,6 +58,15 @@
     },
     {
       "path": "/terms",
+      "status": 200,
+      "staticMatch": true,
+      "jsonLd": true,
+      "metadata": true,
+      "noJavaScriptContent": true,
+      "formPresent": false
+    },
+    {
+      "path": "/services/payment-processing",
       "status": 200,
       "staticMatch": true,
       "jsonLd": true,
@@ -139,6 +166,78 @@
     },
     {
       "path": "/services/pos-placement",
+      "status": 200,
+      "staticMatch": true,
+      "jsonLd": true,
+      "metadata": true,
+      "noJavaScriptContent": true,
+      "formPresent": false
+    },
+    {
+      "path": "/services/website-and-payment-processing",
+      "status": 200,
+      "staticMatch": true,
+      "jsonLd": true,
+      "metadata": true,
+      "noJavaScriptContent": true,
+      "formPresent": false
+    },
+    {
+      "path": "/services/aeo",
+      "status": 200,
+      "staticMatch": true,
+      "jsonLd": true,
+      "metadata": true,
+      "noJavaScriptContent": true,
+      "formPresent": false
+    },
+    {
+      "path": "/services/ai-voice-receptionist",
+      "status": 200,
+      "staticMatch": true,
+      "jsonLd": true,
+      "metadata": true,
+      "noJavaScriptContent": true,
+      "formPresent": false
+    },
+    {
+      "path": "/services/ai-agents",
+      "status": 200,
+      "staticMatch": true,
+      "jsonLd": true,
+      "metadata": true,
+      "noJavaScriptContent": true,
+      "formPresent": false
+    },
+    {
+      "path": "/services/openai-dot",
+      "status": 200,
+      "staticMatch": true,
+      "jsonLd": true,
+      "metadata": true,
+      "noJavaScriptContent": true,
+      "formPresent": false
+    },
+    {
+      "path": "/services/claude-duet",
+      "status": 200,
+      "staticMatch": true,
+      "jsonLd": true,
+      "metadata": true,
+      "noJavaScriptContent": true,
+      "formPresent": false
+    },
+    {
+      "path": "/services/grok-bot",
+      "status": 200,
+      "staticMatch": true,
+      "jsonLd": true,
+      "metadata": true,
+      "noJavaScriptContent": true,
+      "formPresent": false
+    },
+    {
+      "path": "/services/meta-muse",
       "status": 200,
       "staticMatch": true,
       "jsonLd": true,
@@ -309,6 +408,15 @@
       "formPresent": true
     },
     {
+      "path": "/guides/stop-paying-credit-card-processing-fees",
+      "status": 200,
+      "staticMatch": true,
+      "jsonLd": true,
+      "metadata": true,
+      "noJavaScriptContent": true,
+      "formPresent": true
+    },
+    {
       "path": "/guides/choose-merchant-services-consultant",
       "status": 200,
       "staticMatch": true,
@@ -426,7 +534,7 @@
       "formPresent": true
     },
     {
-      "path": "/guides/no-contract-processing",
+      "path": "/guides/payment-plan-terms",
       "status": 200,
       "staticMatch": true,
       "jsonLd": true,
@@ -678,14 +786,15 @@
       "formPresent": false
     }
   ],
-  "sitemapRoutes": 74,
-  "existingRoutes": 28,
-  "internalLinks": 347,
+  "sitemapRoutes": 86,
+  "existingRoutes": 39,
+  "internalLinks": 374,
   "internalLinksChecked": [
     "/",
-    "/#about",
     "/#book-a-call",
     "/#calculator",
+    "/#find-your-starting-point",
+    "/about",
     "/auto-repair",
     "/b2b",
     "/dashboard",
@@ -748,6 +857,7 @@
     "/guides/cash-discount-for-restaurants#section-2",
     "/guides/cash-discount-for-restaurants#section-3",
     "/guides/cash-discount-for-restaurants#section-4",
+    "/guides/cash-discount-for-restaurants#section-5",
     "/guides/chatgpt-recommendations",
     "/guides/chatgpt-recommendations#faq",
     "/guides/chatgpt-recommendations#guide-contact",
@@ -766,12 +876,15 @@
     "/guides/colorado-dual-pricing#section-1",
     "/guides/colorado-dual-pricing#section-2",
     "/guides/colorado-dual-pricing#section-3",
+    "/guides/colorado-dual-pricing#section-4",
     "/guides/connecticut-dual-pricing",
     "/guides/connecticut-dual-pricing#faq",
     "/guides/connecticut-dual-pricing#guide-contact",
     "/guides/connecticut-dual-pricing#section-1",
     "/guides/connecticut-dual-pricing#section-2",
     "/guides/connecticut-dual-pricing#section-3",
+    "/guides/connecticut-dual-pricing#section-4",
+    "/guides/connecticut-dual-pricing#section-5",
     "/guides/dual-pricing-laws",
     "/guides/dual-pricing-laws#faq",
     "/guides/dual-pricing-laws#guide-contact",
@@ -837,6 +950,7 @@
     "/guides/massachusetts-dual-pricing#section-1",
     "/guides/massachusetts-dual-pricing#section-2",
     "/guides/massachusetts-dual-pricing#section-3",
+    "/guides/massachusetts-dual-pricing#section-4",
     "/guides/measure-ai-pilot",
     "/guides/measure-ai-pilot#faq",
     "/guides/measure-ai-pilot#guide-contact",
@@ -859,11 +973,11 @@
     "/guides/next-day-funding#guide-contact",
     "/guides/next-day-funding#section-1",
     "/guides/next-day-funding#section-2",
-    "/guides/no-contract-processing",
-    "/guides/no-contract-processing#faq",
-    "/guides/no-contract-processing#guide-contact",
-    "/guides/no-contract-processing#section-1",
-    "/guides/no-contract-processing#section-2",
+    "/guides/payment-plan-terms",
+    "/guides/payment-plan-terms#faq",
+    "/guides/payment-plan-terms#guide-contact",
+    "/guides/payment-plan-terms#section-1",
+    "/guides/payment-plan-terms#section-2",
     "/guides/payment-processing",
     "/guides/payment-processing#faq",
     "/guides/payment-processing#guide-contact",
@@ -886,6 +1000,11 @@
     "/guides/small-business-bnpl#guide-contact",
     "/guides/small-business-bnpl#section-1",
     "/guides/small-business-bnpl#section-2",
+    "/guides/stop-paying-credit-card-processing-fees",
+    "/guides/stop-paying-credit-card-processing-fees#faq",
+    "/guides/stop-paying-credit-card-processing-fees#guide-contact",
+    "/guides/stop-paying-credit-card-processing-fees#section-1",
+    "/guides/stop-paying-credit-card-processing-fees#section-2",
     "/guides/stripe-recurring-alternatives",
     "/guides/stripe-recurring-alternatives#faq",
     "/guides/stripe-recurring-alternatives#guide-contact",
@@ -896,6 +1015,7 @@
     "/guides/surcharge-cap#guide-contact",
     "/guides/surcharge-cap#section-1",
     "/guides/surcharge-cap#section-2",
+    "/guides/surcharge-cap#section-3",
     "/guides/surcharge-debit-cards",
     "/guides/surcharge-debit-cards#faq",
     "/guides/surcharge-debit-cards#guide-contact",
@@ -947,6 +1067,7 @@
     "/healthcare",
     "/high-risk",
     "/nonprofits",
+    "/pricing",
     "/privacy",
     "/real-estate",
     "/restaurants",
@@ -964,6 +1085,9 @@
     "/services#prep-to-sell",
     "/services#seo",
     "/services#web-design",
+    "/services/aeo",
+    "/services/ai-agents",
+    "/services/ai-voice-receptionist",
     "/services/automations",
     "/services/automations#questions",
     "/services/automations#the-process",
@@ -981,6 +1105,7 @@
     "/services/business-loans#the-process",
     "/services/business-loans#the-value",
     "/services/business-loans#what-we-build",
+    "/services/claude-duet",
     "/services/consulting",
     "/services/consulting#build-includes",
     "/services/consulting#questions",
@@ -1005,11 +1130,17 @@
     "/services/google-business#the-process",
     "/services/google-business#the-value",
     "/services/google-business#what-we-build",
+    "/services/grok-bot",
+    "/services/meta-muse",
+    "/services/openai-dot",
+    "/services/payment-processing",
+    "/services/payment-processing#statement-review",
     "/services/pos-placement",
     "/services/pos-placement#questions",
     "/services/pos-placement#the-process",
     "/services/pos-placement#the-value",
     "/services/pos-placement#what-we-build",
+    "/services/prep-to-sell",
     "/services/prep-to-sell#build-includes",
     "/services/prep-to-sell#questions",
     "/services/prep-to-sell#the-process",
@@ -1027,8 +1158,12 @@
     "/services/web-design#the-process",
     "/services/web-design#the-value",
     "/services/web-design#what-we-build",
+    "/services/website-and-payment-processing",
     "/terms",
-    "/work"
+    "/work",
+    "/work#ensign-properties",
+    "/work#ironwood-motorsports",
+    "/work#prism-silks"
   ],
   "externalActions": "No forms submitted, external requests blocked in browser"
 }

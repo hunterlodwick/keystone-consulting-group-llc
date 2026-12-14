@@ -31,8 +31,8 @@ test('buyer offers and guide questions match the rendered pages', () => {
 test('buyers can reach prices and decision guides from the relevant page body', () => {
   const paths = {
     '/about': ['/pricing'],
-    '/pricing': ['/guides/stripe-recurring-alternatives', '/guides/switch-from-stripe', '/guides/no-contract-processing'],
-    '/services/payment-processing': ['/guides/payment-processing', '/guides/choose-merchant-services-consultant', '/guides/no-contract-processing', '/guides/stripe-recurring-alternatives'],
+    '/pricing': ['/guides/stripe-recurring-alternatives', '/guides/switch-from-stripe', '/guides/payment-plan-terms'],
+    '/services/payment-processing': ['/guides/payment-processing', '/guides/choose-merchant-services-consultant', '/guides/payment-plan-terms', '/guides/stripe-recurring-alternatives'],
     '/services/consulting': ['/guides/choose-merchant-services-consultant', '/services/payment-processing#statement-review'],
     '/services/web-design': ['/guides/ai-websites-for-local-businesses', '/work', '/pricing'],
     '/services/consumer-financing': ['/guides/small-business-bnpl'],
@@ -51,7 +51,7 @@ test('buyers can reach prices and decision guides from the relevant page body', 
 });
 
 for (const slug of [
-  'surcharge-vs-cash-discount', 'no-contract-processing', 'cash-discount-for-restaurants',
+  'surcharge-vs-cash-discount', 'payment-plan-terms', 'cash-discount-for-restaurants',
   'zero-fee-processing', 'stop-paying-credit-card-processing-fees', 'next-day-funding', 'dual-pricing-laws',
 ]) {
   test(`${slug} renders an at-a-glance table with figures`, () => {

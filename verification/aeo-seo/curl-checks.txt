@@ -1,38 +1,46 @@
 /
-<h1 class="font-serif text-5xl md:text-6xl lg:text-7xl leading-[1.1] text-white mb-6">Stop Losing Money<br/><span class="block mt-2">to Hidden Fees.</span></h1>
-<title>Stop Losing Money to Hidden Fees | KCG</title>
+<h1 id="kcg-home-title"><span>More profit.</span> <span>More customers.</span> <span>Less busywork.</span></h1>
+<title>Payments, Websites and AI | Keystone Consulting Group</title>
 <meta name="description" content="We audit your processing statements, show you exactly where the money is leaking, and fix it. Then we reinvest those savings into websites and systems that make the phone ring." />
 <link rel="canonical" href="https://www.keystoneconsultingg.com/" />
 JSON-LD parses: true
 HTTP_STATUS=200
 
+/about
+<h1>About Keystone Consulting Group</h1>
+<title>About the Company and Owners | Keystone Consulting Group</title>
+<meta name="description" content="Keystone Consulting Group LLC is a Montana company operated from Utah. Meet its owners and learn about its payments, websites, AI and local SEO services." />
+<link rel="canonical" href="https://www.keystoneconsultingg.com/about" />
+JSON-LD parses: true
+HTTP_STATUS=200
+
 /services
 <h1 class="font-serif text-5xl md:text-6xl lg:text-7xl text-white mb-6 leading-[1.1]">Turn Savings Into<br/><span class="text-teal">Something That Pays You Back.</span></h1>
-<title>Services: Turn Savings Into Something That Pays You Back | KCG</title>
+<title>Payments, Websites and AI Services | Keystone Consulting Group</title>
 <meta name="description" content="Once we find the money you&#39;re overpaying, these are the systems we put it into. One connected growth engine, not a random menu of add-ons." />
 <link rel="canonical" href="https://www.keystoneconsultingg.com/services" />
 JSON-LD parses: true
 HTTP_STATUS=200
 
 /services/web-design
-<h1 class="font-serif text-4xl sm:text-5xl md:text-7xl text-white leading-tight mb-6 break-words">Website Builds</h1>
-<title>Website Builds | KCG</title>
-<meta name="description" content="Most sites sit there looking nice while the phone stays quiet. We build the other kind. The kind that stops the scroll, answers questions at 2 AM, and books the appointment before you ever pick up the phone." />
+<h1 class="font-serif text-4xl sm:text-5xl md:text-7xl text-white leading-tight mb-6 break-words">Websites with AI Chat for Local Businesses</h1>
+<title>Websites with AI Chat for Local Businesses | KCG</title>
+<meta name="description" content="KCG builds websites for local businesses with optional AI chat or voice support. The assistant can answer approved questions and book on a connected calendar." />
 <link rel="canonical" href="https://www.keystoneconsultingg.com/services/web-design" />
 JSON-LD parses: true
 HTTP_STATUS=200
 
 /restaurants
-<h1 class="font-serif text-4xl md:text-5xl lg:text-6xl text-white mb-6 max-w-4xl mx-auto leading-[1.1]">Keep More of Every Check. Fill More Seats.</h1>
-<title>Restaurants &amp; Food Service | KCG</title>
-<meta name="description" content="Processing fees, third-party commissions, and slow service quietly shrink every night. We cut the waste, speed up the table, and put growth systems behind the kitchen door." />
+<h1 class="font-serif text-4xl md:text-5xl lg:text-6xl text-white mb-6 max-w-4xl mx-auto leading-[1.1]">Cash Discount Program for Restaurants</h1>
+<title>Cash Discount Program for Restaurants | Keystone Consulting Group</title>
+<meta name="description" content="KCG helps restaurants offer a cash discount through the Edge Program. We check that diners see both prices before they order and pay the right total." />
 <link rel="canonical" href="https://www.keystoneconsultingg.com/restaurants" />
 JSON-LD parses: true
 HTTP_STATUS=200
 
 /work
 <h1 class="font-serif text-5xl md:text-6xl lg:text-7xl text-white mb-6 leading-[1.1] text-balance">Selected Work</h1>
-<title>Selected Work | KCG</title>
+<title>Selected Work | Keystone Consulting Group</title>
 <meta name="description" content="Websites and custom software that make the phone ring, fill the calendar, and keep customers finding you on Google. Built for small businesses that can&#39;t afford to wait." />
 <link rel="canonical" href="https://www.keystoneconsultingg.com/work" />
 JSON-LD parses: true
@@ -55,17 +63,49 @@ JSON-LD parses: true
 HTTP_STATUS=200
 
 /guides/switch-from-stripe
-<h1>How do I switch from Stripe without losing recurring billing?</h1>
-<title>How do I switch from Stripe without losing recurring billing? | KCG</title>
-<meta name="description" content="Treat switching from Stripe as two migrations: payment credentials and billing logic." />
+<h1>How to switch from Stripe without losing recurring billing</h1>
+<title>Switch From Stripe and Keep Recurring Billing | KCG</title>
+<meta name="description" content="To switch from Stripe without losing recurring billing, confirm that your new processor can receive eligible saved cards, then rebuild and test subscription schedules before stopping Stripe billing." />
 <link rel="canonical" href="https://www.keystoneconsultingg.com/guides/switch-from-stripe" />
 JSON-LD parses: true
 HTTP_STATUS=200
 
 /guides/california-dual-pricing
-<h1>California: dual pricing and credit-card surcharge rules</h1>
-<title>California: dual pricing and credit-card surcharge rules | KCG</title>
-<meta name="description" content="SB 478 distinguishes unavoidable fees from optional card fees; credit-only payment makes the fee mandatory." />
+<h1>Is dual pricing legal in California?</h1>
+<title>Is dual pricing legal in California? 2026 Guide | KCG</title>
+<meta name="description" content="Cash discounts and dual pricing are allowed in California if the discount is offered to all buyers. Credit-card surcharges are restricted. Reviewed Dec 2026." />
 <link rel="canonical" href="https://www.keystoneconsultingg.com/guides/california-dual-pricing" />
+JSON-LD parses: true
+HTTP_STATUS=200
+
+/guides/stop-paying-credit-card-processing-fees
+<h1>How to stop paying credit card processing fees (2026)</h1>
+<title>Stop Paying Credit Card Processing Fees (2026) | KCG</title>
+<meta name="description" content="Compare dual pricing, credit card surcharges, ACH, interchange-plus and statement review. See who each option suits and which rules to check before a switch." />
+<link rel="canonical" href="https://www.keystoneconsultingg.com/guides/stop-paying-credit-card-processing-fees" />
+JSON-LD parses: true
+HTTP_STATUS=200
+
+/services/website-and-payment-processing
+<h1>Website design and payment processing from one company</h1>
+<title>Website Design and Payment Processing Together | KCG</title>
+<meta name="description" content="Work with one team to build your small business website and set up payment processing. Plan the checkout, test customer payments and review dual pricing." />
+<link rel="canonical" href="https://www.keystoneconsultingg.com/services/website-and-payment-processing" />
+JSON-LD parses: true
+HTTP_STATUS=200
+
+/services/aeo
+<h1>Get your business recommended by ChatGPT</h1>
+<title>Get Your Business Recommended by ChatGPT Search | KCG</title>
+<meta name="description" content="Keystone Consulting Group reviews how AI search can find your website and helps publish clear answers about your services, coverage and how customers can book." />
+<link rel="canonical" href="https://www.keystoneconsultingg.com/services/aeo" />
+JSON-LD parses: true
+HTTP_STATUS=200
+
+/services/ai-voice-receptionist
+<h1>AI voice receptionist for HVAC and pest control companies</h1>
+<title>AI Voice Agents for Small Service Businesses | KCG</title>
+<meta name="description" content="Keystone Consulting Group builds AI voice receptionists for HVAC and pest control companies that answer calls, capture job details and route urgent requests." />
+<link rel="canonical" href="https://www.keystoneconsultingg.com/services/ai-voice-receptionist" />
 JSON-LD parses: true
 HTTP_STATUS=200

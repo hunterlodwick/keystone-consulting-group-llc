@@ -38,7 +38,7 @@
     "/guides/new-jersey-dual-pricing",
     "/guides/new-york-dual-pricing",
     "/guides/next-day-funding",
-    "/guides/no-contract-processing",
+    "/guides/payment-plan-terms",
     "/guides/payment-processing",
     "/guides/recurring-billing-checklist",
     "/guides/service-area-profile",
@@ -5799,9 +5799,9 @@
       ]
     },
     {
-      "id": "guides-no-contract-processing#overview",
-      "route": "/guides/no-contract-processing",
-      "href": "/guides/no-contract-processing",
+      "id": "guides-payment-plan-terms#overview",
+      "route": "/guides/payment-plan-terms",
+      "href": "/guides/payment-plan-terms",
       "pageTitle": "What should I check about cancellation and term length in a payment plan?",
       "section": "overview",
       "text": "Breadcrumb Home Guides Payment processing What should I check about cancellation and term length in a payment plan? KCG field guide · Nationwide What should I check about cancellation and term length in a payment plan? Ask for every related agreement before signing and separate the gateway plan, processing, hardware, and optional software. KCG’s Fluid Pay plan is $30/month; that price does not establish equipment or other service terms. Confirm cancellation steps, outstanding charges, and data access in writing before you rely on any summary. Free Profit Leak Analysis Book a call By Keystone Consulting Group Last reviewed 2026-10-28 Sources: Stripe payment data export",
@@ -5812,9 +5812,9 @@
       ]
     },
     {
-      "id": "guides-no-contract-processing#review-each-line-of-the-proposal",
-      "route": "/guides/no-contract-processing",
-      "href": "/guides/no-contract-processing",
+      "id": "guides-payment-plan-terms#review-each-line-of-the-proposal",
+      "route": "/guides/payment-plan-terms",
+      "href": "/guides/payment-plan-terms",
       "pageTitle": "What should I check about cancellation and term length in a payment plan?",
       "section": "review-each-line-of-the-proposal",
       "text": "Review each line of the proposal Separate the gateway plan, merchant processing, hardware, optional integrations, and support. Ask whether any item has a term, cancellation charge, return condition, or separate provider agreement. A verbal summary is not a substitute for reviewing the complete documents you will accept.",
@@ -5825,9 +5825,9 @@
       ]
     },
     {
-      "id": "guides-no-contract-processing#plan-an-orderly-exit",
-      "route": "/guides/no-contract-processing",
-      "href": "/guides/no-contract-processing",
+      "id": "guides-payment-plan-terms#plan-an-orderly-exit",
+      "route": "/guides/payment-plan-terms",
+      "href": "/guides/payment-plan-terms",
       "pageTitle": "What should I check about cancellation and term length in a payment plan?",
       "section": "plan-an-orderly-exit",
       "text": "Plan an orderly exit Ask how to export business records, handle outstanding refunds, and move recurring billing. Stripe’s export documentation is one example of why these responsibilities need separate planning: card-data transfers do not include subscription objects or history. Sources: Stripe payment data export Bring your business, not a guess. Talk through your payment setup, website, or next automation. Free Profit Leak Analysis",
@@ -5838,9 +5838,9 @@
       ]
     },
     {
-      "id": "guides-no-contract-processing#frequently-asked-questions",
-      "route": "/guides/no-contract-processing",
-      "href": "/guides/no-contract-processing#faq",
+      "id": "guides-payment-plan-terms#frequently-asked-questions",
+      "route": "/guides/payment-plan-terms",
+      "href": "/guides/payment-plan-terms#faq",
       "pageTitle": "What should I check about cancellation and term length in a payment plan?",
       "section": "frequently-asked-questions",
       "text": "Frequently asked questions Is the Fluid Pay plan $30/month? Yes. That is KCG’s owner-confirmed plan price. Ask for a full proposal to understand all applicable processing and optional costs. Does a short summary replace written terms? No. Ask for the agreement and exact cancellation terms for each service, including equipment if it is separate.",
@@ -5851,9 +5851,9 @@
       ]
     },
     {
-      "id": "guides-no-contract-processing#related-reading",
-      "route": "/guides/no-contract-processing",
-      "href": "/guides/no-contract-processing",
+      "id": "guides-payment-plan-terms#related-reading",
+      "route": "/guides/payment-plan-terms",
+      "href": "/guides/payment-plan-terms",
       "pageTitle": "What should I check about cancellation and term length in a payment plan?",
       "section": "related-reading",
       "text": "Related reading A business owner’s guide to payment processing KCG / Fluid Pay vs Clover: separate hardware from processing In this guide On this page Review each line of the proposal Plan an orderly exit Frequently asked questions",
@@ -5864,9 +5864,9 @@
       ]
     },
     {
-      "id": "guides-no-contract-processing#put-the-answer-to-work",
-      "route": "/guides/no-contract-processing",
-      "href": "/guides/no-contract-processing",
+      "id": "guides-payment-plan-terms#put-the-answer-to-work",
+      "route": "/guides/payment-plan-terms",
+      "href": "/guides/payment-plan-terms",
       "pageTitle": "What should I check about cancellation and term length in a payment plan?",
       "section": "put-the-answer-to-work",
       "text": "Put the answer to work. Talk through the details for your business. Explore KCG services A practical next step",
@@ -5877,9 +5877,9 @@
       ]
     },
     {
-      "id": "guides-no-contract-processing#let-s-talk-through-your-next-decision",
-      "route": "/guides/no-contract-processing",
-      "href": "/guides/no-contract-processing#guide-contact",
+      "id": "guides-payment-plan-terms#let-s-talk-through-your-next-decision",
+      "route": "/guides/payment-plan-terms",
+      "href": "/guides/payment-plan-terms#guide-contact",
       "pageTitle": "What should I check about cancellation and term length in a payment plan?",
       "section": "let-s-talk-through-your-next-decision",
       "text": "Let’s talk through your next decision. KCG serves merchants and business owners nationwide. Request a Free Profit Leak Analysis or bring a question about your website, automation, or search visibility. Prefer a conversation? Book a call Please do not send card details or other sensitive information. Privacy policy",
@@ -5890,12 +5890,12 @@
       ]
     },
     {
-      "id": "guides-no-contract-processing#summary",
-      "route": "/guides/no-contract-processing",
-      "href": "/guides/no-contract-processing",
+      "id": "guides-payment-plan-terms#summary",
+      "route": "/guides/payment-plan-terms",
+      "href": "/guides/payment-plan-terms",
       "pageTitle": "What should I check about cancellation and term length in a payment plan?",
       "section": "summary",
-      "text": "Page summary for What should I check about cancellation and term length in a payment plan? (/guides/no-contract-processing). Breadcrumb Home Guides Payment processing What should I check about cancellation and term length in a payment plan? KCG field guide · Nationwide What should I check about cancellation and term length in a payment plan? Ask for every related agreement before signing and separate the gateway plan, processing, hardware, and optional software. KCG’s Fluid Pay plan is $30/month; that price does not est",
+      "text": "Page summary for What should I check about cancellation and term length in a payment plan? (/guides/payment-plan-terms). Breadcrumb Home Guides Payment processing What should I check about cancellation and term length in a payment plan? KCG field guide · Nationwide What should I check about cancellation and term length in a payment plan? Ask for every related agreement before signing and separate the gateway plan, processing, hardware, and optional software. KCG’s Fluid Pay plan is $30/month; that price does not est",
       "kind": "summary",
       "topics": [
         "summary",
