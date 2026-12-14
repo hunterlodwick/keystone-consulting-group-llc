@@ -1408,16 +1408,16 @@
       "heading": "What is next-day funding?",
       "parentHeading": "",
       "href": "/guides/next-day-funding",
-      "passage": "Next-day funding generally describes access to eligible payment proceeds on the next business day, subject to the provider’s settlement and payout process. KCG offers next-day funding availability, not an unconditional deposit guarantee. Confirm eligibility, batch cutoff, weekends, bank timing, and any holds in writing before using a deposit date for cash-flow planning.",
+      "passage": "Next-day funding means eligible proceeds can be available the next business day under the provider’s payout schedule. KCG offers next-day funding availability, not an unconditional deposit guarantee. Confirm eligibility, batch cutoff, weekends, bank timing, and any holds in writing before using a deposit date for cash-flow planning.",
       "provenance": {
         "kind": "rendered-public-main",
         "ordinal": 16,
         "blocks": [
-          "Next-day funding generally describes access to eligible payment proceeds on the next business day, subject to the provider’s settlement and payout process. KCG offers next-day funding availability, not an unconditional deposit guarantee. Confirm eligibility, batch cutoff, weekends, bank timing, and any holds in writing before using a deposit date for cash-flow planning."
+          "Next-day funding means eligible proceeds can be available the next business day under the provider’s payout schedule. KCG offers next-day funding availability, not an unconditional deposit guarantee. Confirm eligibility, batch cutoff, weekends, bank timing, and any holds in writing before using a deposit date for cash-flow planning."
         ],
         "visualException": null
       },
-      "hash": "2457fdb639fcb0ee5705cb3fa957189f60ce14ff19c87ef818755476e505d13a"
+      "hash": "aed0ab0e7d76715bb528217a02dd6834e15cbe17c776447959d0d185a95e109c"
     },
     {
       "id": "public.guides.next-day-funding.33.0",
@@ -1443,9 +1443,9 @@
       "id": "public.guides.payment-plan-terms.16.0",
       "sourceId": "public.guides.payment-plan-terms.16.0",
       "route": "/guides/payment-plan-terms",
-      "title": "What should I check about cancellation and term length in a payment plan?",
-      "label": "What should I check about cancellation and term length in a payment plan? — What should I check about cancellation and term length in a payment plan?",
-      "heading": "What should I check about cancellation and term length in a payment plan?",
+      "title": "How do I check payment plan terms and cancellation?",
+      "label": "How do I check payment plan terms and cancellation? — How do I check payment plan terms and cancellation?",
+      "heading": "How do I check payment plan terms and cancellation?",
       "parentHeading": "",
       "href": "/guides/payment-plan-terms",
       "passage": "Ask for every related agreement before signing and separate the gateway plan from processing costs. Check which terms apply to hardware or optional software. KCG’s Fluid Pay plan is $30/month; that price does not establish equipment or other service terms. Confirm cancellation steps, outstanding charges, and data access in writing before you rely on any summary.",
@@ -1457,14 +1457,14 @@
         ],
         "visualException": null
       },
-      "hash": "5f7a715af2e9f34c5d594a8dee449a9d7c53071377e00834f1d56dcfdfc02e01"
+      "hash": "6025a8f2ee3b69eab8d6bc90ebf8c205225479789d55f55cda0bc65357501315"
     },
     {
       "id": "public.guides.payment-plan-terms.33.0",
       "sourceId": "public.guides.payment-plan-terms.33.0",
       "route": "/guides/payment-plan-terms",
-      "title": "What should I check about cancellation and term length in a payment plan?",
-      "label": "What should I check about cancellation and term length in a payment plan? — Review each line of the proposal",
+      "title": "How do I check payment plan terms and cancellation?",
+      "label": "How do I check payment plan terms and cancellation? — Review each line of the proposal",
       "heading": "Review each line of the proposal",
       "parentHeading": "",
       "href": "/guides/payment-plan-terms#section-1",
@@ -1477,7 +1477,7 @@
         ],
         "visualException": null
       },
-      "hash": "12f8942e77c0dfd3a127562de56eb363b1c77530dbca3e1f770a4c7e1b809a32"
+      "hash": "09ee749bdfc62e1a603f1c358dc999c86a98232480daaffd4f438e5fb6b8cd5e"
     },
     {
       "id": "public.guides.payment-processing.14.0",
@@ -1649,17 +1649,17 @@
       "heading": "Stripe alternatives for recurring billing",
       "parentHeading": "",
       "href": "/guides/stripe-recurring-alternatives",
-      "passage": "Evaluate Fluid Pay, Square, and Clover as Stripe alternatives for recurring billing. Test renewals, retries, plan changes, and cancellations, and confirm what data can move before comparing costs. Fluid Pay is partner-only: merchants cannot sign up directly. Merchants get the Fluid Pay plan by applying through Keystone Consulting Group (KCG). As of Oct 2026, check current. Competitor details come from each provider’s public pricing page linked above. Check the features and eligibility for your account. Agreements and charges vary. No comparative savings or performance guarantee is made.",
+      "passage": "Fluid Pay is partner-only: merchants cannot sign up directly. Merchants get the Fluid Pay plan by applying through Keystone Consulting Group (KCG). KCG’s Fluid Pay plan is $30/month. Compare Fluid Pay, Square and Clover for recurring billing. Test renewals, retries, plan changes and cancellations, and confirm what data can move before switching from Stripe. As of Oct 2026, check current. Competitor details come from each provider’s public pricing page linked above. Check the features and eligibility for your account. Agreements and charges vary. No comparative savings or performance guarantee is made.",
       "provenance": {
         "kind": "rendered-public-main",
         "ordinal": 16,
         "blocks": [
-          "Evaluate Fluid Pay, Square, and Clover as Stripe alternatives for recurring billing. Test renewals, retries, plan changes, and cancellations, and confirm what data can move before comparing costs. Fluid Pay is partner-only: merchants cannot sign up directly. Merchants get the Fluid Pay plan by applying through Keystone Consulting Group (KCG).",
+          "Fluid Pay is partner-only: merchants cannot sign up directly. Merchants get the Fluid Pay plan by applying through Keystone Consulting Group (KCG). KCG’s Fluid Pay plan is $30/month. Compare Fluid Pay, Square and Clover for recurring billing. Test renewals, retries, plan changes and cancellations, and confirm what data can move before switching from Stripe.",
           "As of Oct 2026, check current. Competitor details come from each provider’s public pricing page linked above. Check the features and eligibility for your account. Agreements and charges vary. No comparative savings or performance guarantee is made."
         ],
         "visualException": null
       },
-      "hash": "e815100cbad3d0576513de48d59023399dfe0338e60b59a18d7cb3a3c06b974b"
+      "hash": "d196b2707c9aac9f94ed264a112ce92217f532970048a5a4a1a0cf78e9e8ef53"
     },
     {
       "id": "public.guides.stripe-recurring-alternatives.62.0",

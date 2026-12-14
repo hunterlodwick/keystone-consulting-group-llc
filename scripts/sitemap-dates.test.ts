@@ -39,6 +39,21 @@ test('an edit to one buyer offer does not date unrelated services and industries
   }
 });
 
+test('buyer-offer and payment-processing routes keep baked dates in shallow or git-less builds', () => {
+  const readers = [
+    () => { throw new Error('no git'); },
+    (args: string[]) => args[0] === 'rev-parse' ? 'true' : '',
+  ];
+  for (const git of readers) {
+    const entries = sitemapEntries(git);
+    const datesByPath = new Map(entries.map(entry => [entry.path, entry.modified]));
+    for (const path of ['/restaurants', '/services/consulting', '/services/web-design', '/services/consumer-financing', '/services/payment-processing']) {
+      const modified = datesByPath.get(path);
+      assert.ok(modified && isContentDate(modified), `Expected baked date for ${path}, got ${modified}`);
+    }
+  }
+});
+
 test('editorial dates survive without relying on the build day', () => {
   const entries = sitemapEntries();
   const datesByPath = new Map(entries.map(entry => [entry.path, entry.modified]));

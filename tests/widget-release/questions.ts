@@ -82,7 +82,7 @@ export const examples: Example[] = [
   example('/guides/recurring-billing-checklist','What should I check before choosing recurring billing?', 'failed payments, plan changes, and cancellation','moved later'),
   example('/guides/service-area-profile','Can a service-area business use Google Business Profile?', 'without a customer-facing storefront should generally hide its address','unstaffed virtual offices'),
   example('/guides/small-business-bnpl','Can a small business offer buy-now-pay-later?', 'Review the terms and merchant costs. Ask how funding and refunds work.','Do not promise every customer approval'),
-  example('/guides/stripe-recurring-alternatives','Stripe alternatives for recurring billing: a buyer’s checklist', 'Test renewals, retries, plan changes, and cancellations'),
+  example('/guides/stripe-recurring-alternatives','Stripe alternatives for recurring billing: a buyer’s checklist', 'Test renewals, retries, plan changes and cancellations'),
   example('/guides/surcharge-cap','How much can a business surcharge a credit card?', 'lower of the applicable merchant discount rate or 3%','State restrictions and cross-brand conditions'),
   example('/guides/surcharge-debit-cards','Can I surcharge debit cards?', 'Selecting credit at the terminal does not turn a debit card into a credit card','debit and prepaid payments receive no surcharge'),
   example('/guides/surcharge-notice','Do I need to register or give notice before surcharging?', 'written requirements before announcing a start date'),

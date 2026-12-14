@@ -1,5 +1,7 @@
 {
+  "src/content/buyer-offers.ts": "2026-12-14",
   "src/content/landing-pages.ts": "2026-12-07",
+  "src/content/payment-processing.ts": "2026-12-14",
   "src/App.tsx": "2026-11-30",
   "src/content/guides.ts": "2026-11-18",
   "src/pages/AiAgentsPage.tsx": "2026-11-18",

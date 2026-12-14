@@ -38,10 +38,10 @@ export function sourceDate(file: string, git: GitReader = readGit, fallback?: st
   }
 }
 
-export function sitemapEntries() {
+export function sitemapEntries(git: GitReader = readGit) {
   const dates = new Map<string, string | undefined>();
   const fromSource = (file: string) => {
-    if (!dates.has(file)) dates.set(file, sourceDate(file, readGit, bakedDate(file)));
+    if (!dates.has(file)) dates.set(file, sourceDate(file, git, bakedDate(file)));
     return dates.get(file);
   };
   return [

@@ -532,7 +532,7 @@
     },
     {
       "id": "public.guides.next-day-funding.16.0",
-      "hash": "2457fdb639fcb0ee5705cb3fa957189f60ce14ff19c87ef818755476e505d13a",
+      "hash": "aed0ab0e7d76715bb528217a02dd6834e15cbe17c776447959d0d185a95e109c",
       "decision": "approved",
       "reason": "Concrete visible workflow, constraints or worked example; retained whole semantic blocks and verified canonical/real-anchor citation."
     },
@@ -544,13 +544,13 @@
     },
     {
       "id": "public.guides.payment-plan-terms.16.0",
-      "hash": "5f7a715af2e9f34c5d594a8dee449a9d7c53071377e00834f1d56dcfdfc02e01",
+      "hash": "6025a8f2ee3b69eab8d6bc90ebf8c205225479789d55f55cda0bc65357501315",
       "decision": "approved",
       "reason": "Concrete visible workflow, constraints or worked example; retained whole semantic blocks and verified canonical/real-anchor citation."
     },
     {
       "id": "public.guides.payment-plan-terms.33.0",
-      "hash": "12f8942e77c0dfd3a127562de56eb363b1c77530dbca3e1f770a4c7e1b809a32",
+      "hash": "09ee749bdfc62e1a603f1c358dc999c86a98232480daaffd4f438e5fb6b8cd5e",
       "decision": "approved",
       "reason": "Concrete visible workflow, constraints or worked example; retained whole semantic blocks and verified canonical/real-anchor citation."
     },
@@ -604,7 +604,7 @@
     },
     {
       "id": "public.guides.stripe-recurring-alternatives.16.0",
-      "hash": "e815100cbad3d0576513de48d59023399dfe0338e60b59a18d7cb3a3c06b974b",
+      "hash": "d196b2707c9aac9f94ed264a112ce92217f532970048a5a4a1a0cf78e9e8ef53",
       "decision": "approved",
       "reason": "Concrete visible workflow, constraints or worked example; retained whole semantic blocks and verified canonical/real-anchor citation."
     },
